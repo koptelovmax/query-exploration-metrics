@@ -1,0 +1,330 @@
+{
+  "version": 3,
+  "id": "20261203T141118Z_ae3656f39cb8",
+  "corpus": [
+    "Arenas",
+    "ESW",
+    "Crossfilter",
+    "SQLshare",
+    "CypherBench",
+    "CypherTurn",
+    "GQLBench",
+    "Graphiti",
+    "MindTheQuery",
+    "SM3",
+    "SpCQL",
+    "SynthCypher",
+    "Text2Cypher_2024",
+    "zograscope"
+  ],
+  "groupes": {
+    "Arenas": "exploratoire",
+    "ESW": "exploratoire",
+    "Crossfilter": "exploratoire",
+    "SQLshare": "exploratoire",
+    "CypherBench": "non_exploratoire",
+    "CypherTurn": "exploratoire",
+    "GQLBench": "non_exploratoire",
+    "Graphiti": "non_exploratoire",
+    "MindTheQuery": "non_exploratoire",
+    "SM3": "non_exploratoire",
+    "SpCQL": "non_exploratoire",
+    "SynthCypher": "non_exploratoire",
+    "Text2Cypher_2024": "non_exploratoire",
+    "zograscope": "non_exploratoire"
+  },
+  "features": [
+    "aggregation",
+    "explicit_filter_block_count",
+    "filter_literal_count",
+    "filtered_attribute_count",
+    "filtered_attributes_by_literal_type.boolean",
+    "filtered_attributes_by_literal_type.temporal",
+    "filtered_attributes_by_literal_type.text",
+    "filtered_attributes_without_literal_type",
+    "max_pattern_path_length",
+    "numeric_literal_filter_count",
+    "observed_literal_type_count",
+    "projection_block_count",
+    "projection_literal_count",
+    "projection_reference_count",
+    "projection_width",
+    "string_literal_count",
+    "total_aggregation_block_count",
+    "total_equality_filter_count",
+    "total_existence_filter_count",
+    "total_filter_count",
+    "total_inequality_filter_count",
+    "total_membership_filter_count",
+    "total_ordering_filter_count",
+    "total_other_filter_count",
+    "total_pattern_length",
+    "total_presence_filter_count",
+    "total_projection_width",
+    "total_text_filter_count"
+  ],
+  "extractions": {
+    "Arenas": {
+      "objet": "2fd892320ec3761196e75fba0126fd59d1ddd8743535323caadf4ca8a07cd72d",
+      "manifest_sha256": "f118fbbadd1c75fa8a1a0fced420b961f0b68e3cbd8ab505892b315b1b307a69",
+      "source": {
+        "nom": "Arenas",
+        "langage": "SPARQL",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "bcb46f2953482dc4ffbef4815bcc7b71acac6b2792b21b760ac827a303026bd7"
+      }
+    },
+    "ESW": {
+      "objet": "629bdc366b475f90b3108d93c3070deaca53b73a7276e513fb1ba7cc7491b3b5",
+      "manifest_sha256": "8e7c4c5074f12a2e9d6a6cb07b75d8dc7b3b66e84a98e49521fa6f9e932be43f",
+      "source": {
+        "nom": "ESW",
+        "langage": "SPARQL",
+        "format": "blocs",
+        "prefixes": {
+          "sc": "http://schema.org/"
+        },
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "83ea52e8a4ddecb823e8572c7946d07dd99d3cade47dcdfd9ce74df977e64e57"
+      }
+    },
+    "Crossfilter": {
+      "objet": "bf8df63bce4d26224fbf182c37009ed5d5f2c70b8249c04eda5166c4ce03d585",
+      "manifest_sha256": "f6abd870c11fb300e8edf2b623d558d62a288b9cdb74e12f5dfded899ccdac6c",
+      "source": {
+        "nom": "Crossfilter",
+        "langage": "SQL",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "fa7236f8e12b62131ae1d9aee448b8cc38ffcb6e2458a4628adee66e74bb0fe9"
+      }
+    },
+    "SQLshare": {
+      "objet": "30a496c1beec6a120f0319b78ef7beaf1def393dbedf8faa572b3b9023971463",
+      "manifest_sha256": "fdbd9805c58a59de36f188fe97c0e60218c3a6c124937ef84263d7495aaffdd5",
+      "source": {
+        "nom": "SQLshare",
+        "langage": "SQL",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": "tsql",
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "f3d9a27a4a87686f90cc661a3dbd91e382c3725d4653b3bae961a427b61391fa"
+      }
+    },
+    "CypherBench": {
+      "objet": "8d3e2c60adb38b69eaea21c17b1e86438765bb368dc2a7a0bdeebf165032b7d7",
+      "manifest_sha256": "77e14144db6059c0ff6cc843961599b9485e123f7a21375435a24a7f2d56150c",
+      "source": {
+        "nom": "CypherBench",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "aca7e9e74a4766dcdaf7eeb31ce3a5fd23e717cc69ed0f92c09a1ddc1d142aa3"
+      }
+    },
+    "CypherTurn": {
+      "objet": "f493aed954d73bb3126a4c5624ac3175f04cd3d170b11c71e303f320cf638d39",
+      "manifest_sha256": "2ad19f094110b1f76421e7244aba069c88b5499a114cd9eeb51a80a7e835bdaa",
+      "source": {
+        "nom": "CypherTurn",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "63128ecb09dcff742f8acd2aed65973818c62ff8b55c73846ea3213973d57fdc"
+      }
+    },
+    "GQLBench": {
+      "objet": "b693d58bdf391f48a78caff1810b62710fa3363ec1c35dcf8c65f3c7b6d550ec",
+      "manifest_sha256": "6c38b051f1de749a2939c0db91d4792725615a643eb0d07d5292faa48f2c3cb6",
+      "source": {
+        "nom": "GQLBench",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "f8b08725265a423752c9d119d587d6a83220ac11d0a4d527b89d40ca7a636c57"
+      }
+    },
+    "Graphiti": {
+      "objet": "074b7803fd4f1bd5f2cabb0826c423315baefb76b633d1ef2058f36f76d01a11",
+      "manifest_sha256": "6381489661e6b9bb49baa4db82a4f3ed9b9f4d7ab04ce086d5f01c1e2c7404f7",
+      "source": {
+        "nom": "Graphiti",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "e700ce9648145b7c6113e9f38b62997b2da7573b4a4e35cbedb4df681e046252"
+      }
+    },
+    "MindTheQuery": {
+      "objet": "a9edb7d8ecdcd0822c9bf01535bf0c1cc2fb531e3ffda9d44878a9cf5d743f84",
+      "manifest_sha256": "7dea2acf8940281a66d1205eab4b0a3dc6082007c1ee2db3499a9cc29c80a219",
+      "source": {
+        "nom": "MindTheQuery",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "13064ce3ad821b250467cda6c0eafdd483e6139c60fd0a78c21352a0b3afd7be"
+      }
+    },
+    "SM3": {
+      "objet": "55ef328380e5ca3cef4aafa334d0284b0fb74d1b43d1b4c5ebe8146b52b05387",
+      "manifest_sha256": "d47c7d437a00b5d87cb5a5b06cd512103c4ebef50057424915f66cf8165fabef",
+      "source": {
+        "nom": "SM3",
+        "langage": "Cypher",
+        "format": "une_par_ligne",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "9064787f14309953fbe6150f5f6e9bae0c1a74dccb61ec8ccf800664183538c6"
+      }
+    },
+    "SpCQL": {
+      "objet": "bf9cbf7c22ce7d75cfade3ec55383d253856f5cb5dd08c518b7e0ee7bf575876",
+      "manifest_sha256": "d55e0f91777c302a8a88e62cdc9ea0ea2808e1ad85ca1cad3d76af21a05570ee",
+      "source": {
+        "nom": "SpCQL",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "2f7a220439677ce870f079bf68c6ba6bdc01c6710b3523728e40804a7b1b59b1"
+      }
+    },
+    "SynthCypher": {
+      "objet": "62f5ce5b09b043a106fdb1af417f60aed580862d381e9ab1beaa94917ba5efc2",
+      "manifest_sha256": "486c3d630181a368dec57a8bbd5b5876c0612eb27ee715e7b8ddc8e218a7d8e3",
+      "source": {
+        "nom": "SynthCypher",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "b8d1a7579a1ce9b71e04a1bab9bc8d18ace3605a97e8b815f3a7f637c893640c"
+      }
+    },
+    "Text2Cypher_2024": {
+      "objet": "33eb42378afaada9137798f360b79b531c5ea09cf92a9264ae0d5160f4459347",
+      "manifest_sha256": "541e8a5603d7f66c425a7b891622dcd83f9f9fe076cd8c7a5caf988743dd4b57",
+      "source": {
+        "nom": "Text2Cypher_2024",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "f4a89cf2b020a98ce4360cb582ad35c20c90dd3d9530948e523b745d304ce5e4"
+      }
+    },
+    "zograscope": {
+      "objet": "670b472d4000a336e98cb0f2cac785c2db7e8f6d43c485356500cb232330d638",
+      "manifest_sha256": "1c54142c686b0b563e8fc61e06ff76c9811b141e3426e91b90fce4e2529a7cfb",
+      "source": {
+        "nom": "zograscope",
+        "langage": "Cypher",
+        "format": "blocs",
+        "prefixes": {},
+        "dialect": null,
+        "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+        "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+        "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:",
+        "sha256_fichier": "9b4150e30d58011064a385319413384ee93988d90859e359f48130e14431a199"
+      }
+    }
+  },
+  "empreintes": {
+    "corpus_config_utilisee.json": "fdc5f870925e11f013e8872608af8fe72a42b0bc7fefb054c45f7250e5dd4019",
+    "features_config_utilisee.json": "408e96b8707768666815e0350f54b949c8774c1d200d36652cc5452a90f96877",
+    "mesures.npz": "0733db9aeda05e26a81dce89b0693ae879dbfd053c53f745990a920d0812093d",
+    "Donnees/bilan.csv": "7b07ea81d2457d4453bd630c1aee8ef47c0c5242dab3ccf9dde405b4f9e04f02",
+    "Donnees/couverture.csv": "36a623f8ae1a6da1bf599eae6e7ae4961cad1235daa7d6550b1c9e5fd141cfa1",
+    "Donnees/distributions.csv": "4f34651dc2225c46f2dab50daf81085d79586983d93aaca91790ecc440f51d92",
+    "Gini/gini_couverture.csv": "ee3a4c4f2b884df52d1e6f067f53656ea7c7cc76d1c8207bff737a49724c1c7e",
+    "Gini/support.csv": "5b66b794fce4f2466ef590e675d99a3850b32267571f3ab955e99acc3936c21a"
+  },
+  "code": {
+    "pipeline_dolap.py": "ddbde05cf615e4668f1547273f9c54f069824ef88d6c63c295a4bd57c8a0e123",
+    "lancer_dolap.py": "bde8ef7f74cf112574a241489541fe9197ef50f6301907d5375ff92e64fae9b7",
+    "cache_extraction.py": "8bfa36a63a455ca0fe7ecb04818f221771dabec1e2f7c23d9f746706d9a08bc5",
+    "corpus_config.py": "f2af0565b4a7b757fd6cadeb9374e10d89cdcc6b31a46673a6eeee2c8f4617c2",
+    "features_config.py": "7d655623225e41acb3d0492b9aa2702a816488255c8438791f15c33f3757657a",
+    "ensembles_dolap.py": "c787ca1bb51468fefa9a75ff031968754e449b96a46c885b9b6331f6b79db385",
+    "fichiers_dolap.py": "8465d66175b062f75a4263bc2764f08d819858a532d0a7609f23e264aa2f5c9a",
+    "analyser_gini_corpus.py": "0354f6b407f073f60308154f25c6ab44cb155dfdd269373d157c12a219b24d3d",
+    "comparer_corpus_sans_doublons.py": "251f576e833fbf1c9c578f43b9ede18bf4bb73bdbbb9511f1df34e2eb928d821",
+    "rapporter_distributions_features.py": "e9960e08b45268c14847213b66d6ab52c9264d5b84d070ae2ae46e91524f8a9a",
+    "evaluer_ensemble.py": "5642223440c8adca5c557725820f200a3393395185ea0ecb26a2df6675fb4c26",
+    "tracer_heatmap_ensemble.py": "518502dbccb64b8c42f7f07889a4f873107cfaca2b4accac7f12e00f3170e2c7",
+    "query_features/__init__.py": "b3468d9c9a8a7c66d8c67a614012019fc8aa8f74b29eb2c73538440a34058190",
+    "query_features/_grammar/Cypher5Lexer.py": "d48bfad3fda66ca99343ab50de2276bf574d1ff237f4e8c14d5fe0cdfeeef3af",
+    "query_features/_grammar/Cypher5Parser.py": "cdff2894d7502496a44598e80e7fd6e7913d06d3a3d53ec205877b2528c071af",
+    "query_features/_grammar/__init__.py": "8d5a2adf391dfea650473f31817779a4e1ed63d1257338d6ab2fa7dda51e378e",
+    "query_features/common.py": "ce44d2691cf2c306651a90d2fb5c1a1b52c5ba54c61e8d101bb7d37edc9093b6",
+    "query_features/cypher.py": "4435047d4d9dc927041807f4bc933ec9a1788e17f9baeee0ff053d8195e554c1",
+    "query_features/pattern_length.py": "14980d4da8728244b94035e91834b479fd5df8c4c8a306578519ab69e1515944",
+    "query_features/sparql.py": "e1c09b8d9d9a6e7ba89fbd9d979c657290602e9595abfb43cb346e1b64f9b806",
+    "query_features/sql.py": "6013575da676475297ad9d87f603017f8b6ad715a373a4adc4742046200e1e69",
+    "query_features/structure.py": "169497fe634adde17262327b07a513a0895fb7134d52951d023fb4047ae90341"
+  },
+  "python": "3.14.7",
+  "bibliotheques": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "sqlglot": "30.33.0",
+    "rdflib": "7.6.0",
+    "pyparsing": "3.3.2",
+    "antlr4-python3-runtime": "4.13.2"
+  },
+  "js": "divergence base 2 pour M, racine de la moyenne pour affichage",
+  "gini": "fréquences normalisées sur support commun",
+  "critere_score": "hybride",
+  "score": "B-(W_E+W_N)/4-max(W_E,W_N)/2",
+  "regle_eligibilite": "au moins une valeur connue dans chaque corpus",
+  "secondes_pipeline": 18.000633165996987
+}

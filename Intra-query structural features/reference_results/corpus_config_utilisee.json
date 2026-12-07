@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "instructions": "Modifier inclure et exploratoire. Tous les corpus actifs participent à une seule expérience.",
+  "corpus": [
+    {
+      "nom": "Arenas",
+      "fichier": "Arenas.txt",
+      "fichiers_alternatifs": [
+        "Arenas(2).txt"
+      ],
+      "inclure": true,
+      "exploratoire": true,
+      "langage": "SPARQL",
+      "format": "blocs",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "ESW",
+      "fichier": "ESW.txt",
+      "fichiers_alternatifs": [
+        "ESW(2).txt"
+      ],
+      "inclure": true,
+      "exploratoire": true,
+      "langage": "SPARQL",
+      "format": "blocs",
+      "prefixes": {
+        "sc": "http://schema.org/"
+      },
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "Crossfilter",
+      "fichier": "Crossfilter.txt",
+      "fichiers_alternatifs": [
+        "Crossfilter(1).txt"
+      ],
+      "inclure": true,
+      "exploratoire": true,
+      "langage": "SQL",
+      "format": "blocs",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "SQLshare",
+      "fichier": "SQLshare.txt",
+      "inclure": true,
+      "exploratoire": true,
+      "langage": "SQL",
+      "format": "blocs",
+      "dialect": "tsql"
+    },
+    {
+      "nom": "CypherBench",
+      "fichier": "CypherBench.txt",
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Catégorie non exploratoire initiale à vérifier scientifiquement avant publication.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "CypherTurn",
+      "fichier": "CypherTurn.txt",
+      "fichiers_alternatifs": [
+        "CypherTurn(1).txt"
+      ],
+      "inclure": true,
+      "exploratoire": true,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Classification non exploratoire par défaut, A REVOIR : contient des sessions multi-persona de navigation, possiblement exploratoires.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "GQLBench",
+      "fichier": "GQLBench.txt",
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Catégorie non exploratoire initiale à vérifier scientifiquement avant publication.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "Graphiti",
+      "fichier": "Graphiti.txt",
+      "fichiers_alternatifs": [
+        "Graphiti(2).txt"
+      ],
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "MindTheQuery",
+      "fichier": "MindTheQuery.txt",
+      "fichiers_alternatifs": [
+        "MindTheQuery(1).txt"
+      ],
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "SM3",
+      "fichier": "SM3.txt",
+      "fichiers_alternatifs": [
+        "SM3(1).txt"
+      ],
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "une_par_ligne"
+    },
+    {
+      "nom": "SpCQL",
+      "fichier": "SpCQL.txt",
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Catégorie non exploratoire initiale à vérifier scientifiquement avant publication.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "SynthCypher",
+      "fichier": "SynthCypher.txt",
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Catégorie non exploratoire initiale à vérifier scientifiquement avant publication.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "Text2Cypher_2024",
+      "fichier": "Text2Cypher_2024.txt",
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "commentaire": "Catégorie non exploratoire initiale à vérifier scientifiquement avant publication.",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    },
+    {
+      "nom": "zograscope",
+      "fichier": "zograscope.txt",
+      "fichiers_alternatifs": [
+        "zograscope(1).txt"
+      ],
+      "inclure": true,
+      "exploratoire": false,
+      "langage": "Cypher",
+      "format": "blocs",
+      "separateur_requete_regex": "-{5,}\\s*QUERY\\s*:\\s*(.*?)\\s*-{5,}",
+      "separateur_section_regex": "={5,}\\s*(?:SESSION|FILE)\\s*:\\s*(.*?)\\s*={5,}",
+      "metadonnees_regex": "(?:DATASET|SPLIT|WORKER)\\s*:"
+    }
+  ]
+}

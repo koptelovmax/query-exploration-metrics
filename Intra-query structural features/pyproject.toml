@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dolap-query-features"
+version = "0.4.2"
+description = "Schema-free feature extraction from SQL, SPARQL and Cypher queries"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+readme = "README.md"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["query_features", "query_features.*"]
+
+[tool.setuptools.package-data]
+"query_features._grammar" = ["*.g4", "LICENSE.txt", "NOTICE.txt"]
+
+[tool.ruff]
+line-length = 105
+exclude = ["query_features/_grammar"]

@@ -1,0 +1,70 @@
+{
+  "experience": "20261203T141118Z_ae3656f39cb8",
+  "ordre_heatmap": [
+    "Arenas",
+    "ESW",
+    "Crossfilter",
+    "SQLshare",
+    "CypherTurn",
+    "CypherBench",
+    "GQLBench",
+    "Graphiti",
+    "MindTheQuery",
+    "SM3",
+    "SpCQL",
+    "SynthCypher",
+    "Text2Cypher_2024",
+    "zograscope"
+  ],
+  "groupes": {
+    "Arenas": "exploratoire",
+    "ESW": "exploratoire",
+    "Crossfilter": "exploratoire",
+    "SQLshare": "exploratoire",
+    "CypherBench": "non_exploratoire",
+    "CypherTurn": "exploratoire",
+    "GQLBench": "non_exploratoire",
+    "Graphiti": "non_exploratoire",
+    "MindTheQuery": "non_exploratoire",
+    "SM3": "non_exploratoire",
+    "SpCQL": "non_exploratoire",
+    "SynthCypher": "non_exploratoire",
+    "Text2Cypher_2024": "non_exploratoire",
+    "zograscope": "non_exploratoire"
+  },
+  "couverture_par_feature_et_corpus": {
+    "filtered_attributes_by_literal_type.text": {
+      "Arenas": 1.0,
+      "ESW": 1.0,
+      "Crossfilter": 1.0,
+      "SQLshare": 0.9967019219833959,
+      "CypherBench": 1.0,
+      "CypherTurn": 1.0,
+      "GQLBench": 1.0,
+      "Graphiti": 1.0,
+      "MindTheQuery": 1.0,
+      "SM3": 1.0,
+      "SpCQL": 1.0,
+      "SynthCypher": 1.0,
+      "Text2Cypher_2024": 1.0,
+      "zograscope": 1.0
+    }
+  },
+  "critere_score": "hybride",
+  "index": 1,
+  "methode": "js",
+  "type": "optimum_cardinalite",
+  "cardinalite": 1,
+  "features": [
+    "filtered_attributes_by_literal_type.text"
+  ],
+  "B": 0.5042100293039333,
+  "W_E": 0.04904243689202176,
+  "W_N": 0.24872469876148345,
+  "M": 0.30540589600981527,
+  "score_moyen": 0.30540589600981527,
+  "optimum_cardinalite": true,
+  "optimum_global": true,
+  "borne_superieure": 0.30540589600981527,
+  "representant_global": true
+}

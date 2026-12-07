@@ -1,0 +1,2439 @@
+========== FILE : academic/1.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (N1:N$DOC {ID: 0})-[R1:E$HAS]->(N2:N$TERM)-[R2:E$IN]->(N3:N$DOC) RETURN N3.ID, COUNT(*)
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (DOC1:N$DOC {ID: 0})-[HAS:E$HAS]->(TERM:N$TERM)-[R:E$IN]->(DOC2:N$DOC) WITH DOC2.ID AS DOCID, COUNT(*) AS COUNT RETURN DOCID, COUNT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (STARTDOC:N$DOC {ID: 0})-[R1:E$HAS]->(TERM:N$TERM)-[R2:E$IN]->(RELATEDDOC:N$DOC) WITH RELATEDDOC, COUNT(*) AS COUNT RETURN RELATEDDOC.ID AS DOCID, COUNT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (d1:N$DOC {ID: 0})-[:E$HAS]->(t:N$TERM)<-[:E$HAS]-(d2:N$DOC) RETURN d2.ID AS DOCID, COUNT(t) AS TermCount
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (d1:N$DOC)-[:E$HAS]->(t:N$TERM)<-[:E$HAS]-(d2:N$DOC) WHERE d1.ID = 0 RETURN d2.ID AS DocID, COUNT(*) AS Count
+
+
+========== FILE : academic/2.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (N1: N$DOC {ID: 0})-[R1: E$HAS]->(N2)-[R2: E$IN]->(N3) RETURN N3.ID, SUM(R1.FRE * R2.FRE)
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (D1:N$DOC)<-[DT1:E$IN]-(T:N$TERM)-[DT2:E$IN]->(D2:N$DOC) WHERE D1.ID = 0 WITH D1, D2, DT1, DT2, T MATCH (D1)-[:E$INCLUDE]->(A1:N$AUTHOR)<-[:E$INCLUDE]-(D2) RETURN DT2.DOCID AS DOCID, SUM(DT1.FRE * DT2.FRE) AS CALCULATED_VALUE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (D1:N$DOC)-[R1:E$HAS]->(T:N$TERM)<-[R2:E$HAS]-(D2:N$DOC) WHERE D1.ID = 0 AND D1.ID <> D2.ID RETURN D2.ID AS DOCUMENTID, SUM(R1.FRE * R2.FRE) / (ABS(D1.YEAR - D2.YEAR) + 1) AS SCORE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (d1:N$DOC {ID: 0})-[:E$HAS]->(t:N$TERM)<-[:E$HAS]-(d2:N$DOC) WITH d1, d2, t MATCH (d1)-[rel1:E$HAS]->(t), (d2)-[rel2:E$HAS]->(t) RETURN d2.ID AS DOCID, SUM(rel1.FRE * rel2.FRE) AS FRE_SUM
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (d1:N$DOC {ID: 0})-[:E$HAS]->(t:N$TERM)<-[:E$HAS]-(d2:N$DOC) MATCH (d1)-[r1:E$HAS]->(t) MATCH (d2)-[r2:E$HAS]->(t) WITH d2.ID AS docID, SUM(r1.FRE * r2.FRE) AS totalFrequency RETURN docID, totalFrequency
+
+
+========== FILE : academic/3.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (T1 {ID: 1})-[R1:E$IN]->(D) WITH D MATCH (T2 {ID: 2})-[R2:E$IN]->(D) WITH D MATCH (T3 {ID: 3})-[R3:E$IN]->(D) WITH D MATCH (D)-[R:E$INCLUDE]->(A) WITH A.ID, COUNT(A) AS COUNT RETURN A.ID, COUNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (A:N$AUTHOR)-[:E$PUBLISH]->(D:N$DOC)-[:E$HAS]->(T1:N$TERM) WHERE T1.ID = 1 WITH A, D MATCH (D)-[:E$HAS]->(T2:N$TERM) WHERE T2.ID = 2 WITH A, D MATCH (D)-[:E$HAS]->(T3:N$TERM) WHERE T3.ID = 3 RETURN A.ID AS AUTHORID, COUNT(*) AS COUNT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (TERM1:N$TERM {ID: 1})-[:E$IN]->(DOC:N$DOC), (TERM2:N$TERM {ID: 2})-[:E$IN]->(DOC), (TERM3:N$TERM {ID: 3})-[:E$IN]->(DOC) MATCH (DOC)-[:E$INCLUDE]->(AUTHOR:N$AUTHOR) RETURN AUTHOR.ID AS AUTHORID, COUNT(DISTINCT DOC) AS DOCUMENTCOUNT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (t1:N$TERM {ID: 1})-[:E$IN]->(d:N$DOC)-[:E$HAS]->(t2:N$TERM {ID: 2}) MATCH (t3:N$TERM {ID: 3})-[:E$IN]->(d) WITH d MATCH (d)-[:E$INCLUDE]->(a:N$AUTHOR) RETURN a.ID AS AUTHORID, COUNT(d) AS count
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (term1:N$TERM {ID: 1})<-[:E$HAS]-(doc:N$DOC), (term2:N$TERM {ID: 2})<-[:E$HAS]-(doc), (term3:N$TERM {ID: 3})<-[:E$HAS]-(doc), (doc)-[:E$INCLUDE]->(author:N$AUTHOR) WITH author.ID AS AUTHORID, COUNT(DISTINCT doc) AS DocCount RETURN AUTHORID, DocCount
+
+
+========== FILE : academic/4.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (T1 {ID: 1})-[R1:E$IN]->(D) WITH D MATCH (T2 {ID: 2})-[R2:E$IN]->(D) WITH D MATCH (T3 {ID: 3})-[R3:E$IN]->(D) WITH D MATCH (D)-[R:E$INCLUDE]->(T) WITH T.ID, SUM(R.FRE) AS AGG RETURN T.ID, AGG
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (DOC:N$DOC)-[INCLUDE:E$INCLUDE]->(AUTHOR:N$AUTHOR), (TERM1:N$TERM {ID: 1})-[IN1:E$IN]->(DOC), (TERM2:N$TERM {ID: 2})-[IN2:E$IN]->(DOC), (TERM3:N$TERM {ID: 3})-[IN3:E$IN]->(DOC) WITH AUTHOR.ID AS AUTHORID, SUM(INCLUDE.FRE) AS TOTALFREQUENCY RETURN AUTHORID, TOTALFREQUENCY
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (T1:N$TERM {ID: 1})<-[:E$HAS]-(D:N$DOC)-[:E$HAS]->(T2:N$TERM {ID: 2}), (D)-[:E$HAS]->(T3:N$TERM {ID: 3}) WITH D MATCH (D)-[INC:E$INCLUDE]->(A:N$AUTHOR) RETURN A.ID, SUM(INC.FRE) AS TOTALFREQUENCY
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (t1:N$TERM {ID: 1})-[:E$IN]->(d:N$DOC)-[:E$HAS]->(t2:N$TERM {ID: 2}), (t2)-[:E$IN]->(d)-[:E$HAS]->(t3:N$TERM {ID: 3}), (d)-[include:E$INCLUDE]->(a:N$AUTHOR) WITH a.ID AS AUTHORID, include.FRE AS FRE RETURN AUTHORID, SUM(FRE) AS total_frequency
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (t1:N$TERM {ID: 1})<-[:E$HAS]-(d:N$DOC), (t2:N$TERM {ID: 2})<-[:E$HAS]-(d), (t3:N$TERM {ID: 3})<-[:E$HAS]-(d) MATCH (d)-[inc:E$INCLUDE]->(a:N$AUTHOR) WITH a.ID AS AUTHORID, SUM(inc.FRE) AS TOTAL_FRE RETURN AUTHORID, TOTAL_FRE
+
+
+========== FILE : academic/5.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (A1 {ID: 1})-[R1:E$PUBLISH]->(D)-[R2:E$HAS]->(T)-[R3:E$IN]->(D2)-[R4:E$INCLUDE]->(A2) RETURN A2.ID, SUM(R2.FRE * R3.FRE)
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (A:N$AUTHOR)-[P:E$PUBLISH]->(D:N$DOC) WHERE A.ID = 1 WITH A, D MATCH (D)-[R:E$INCLUDE]->(A2:N$AUTHOR) WITH A, A2, D MATCH (D)<-[R1:E$IN]-(T1:N$TERM)-[R2:E$IN]->(D2:N$DOC) WITH A, A2, D, SUM(R1.FRE * R2.FRE) AS SCORE RETURN A2.ID AS AUTHORID, SCORE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (a1:N$AUTHOR)-[e1:E$PUBLISH]->(d1:N$DOC)-[h1:E$HAS]->(t:N$TERM), (d2:N$DOC)-[h2:E$HAS]->(t)-[h3:E$IN]->(d3:N$DOC)-[e2:E$INCLUDE]->(a2:N$AUTHOR) WHERE a1.ID = 1 WITH a2.ID AS AuthorID, h1.FRE * h2.FRE AS Product RETURN AuthorID, SUM(Product) AS Total
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (a1:N$AUTHOR {ID: 1})-[:E$PUBLISH]->(d1:N$DOC)-[:E$HAS]->(t:N$TERM)<-[:E$HAS]-(d2:N$DOC)<-[:E$PUBLISH]-(a2:N$AUTHOR) MATCH (d1)-[h1:E$HAS]->(t)<-[h2:E$HAS]-(d2) RETURN a2.ID AS AUTHORID, SUM(h1.FRE * h2.FRE) AS FRE_SUM
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (author1:N$AUTHOR)-[:E$PUBLISH]->(doc1:N$DOC)-[r1:E$HAS]->(term:N$TERM)<-[r2:E$HAS]-(doc2:N$DOC)<-[:E$PUBLISH]-(author2:N$AUTHOR) WHERE author1.ID = 1 WITH author2.ID AS AuthorID, r1.FRE AS FRE1, r2.FRE AS FRE2 WITH AuthorID, SUM(FRE1 * FRE2) AS FrequencyProduct RETURN AuthorID, FrequencyProduct
+
+
+========== FILE : academic/6.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (C1:N$CONCEPT {CID: 1})-[R1:E$CS]->(P1:N$PA)-[R2:E$SP]->(S:N$SENTENCE) WITH S MATCH (S)<-[R3:E$SP]-(P2:N$PA)<-[R4:E$CS]-(C2:N$CONCEPT) RETURN C2.CID, COUNT(*)
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (N_CONCEPT:N$CONCEPT)-[E_CS:E$CS]->(N_PA:N$PA)-[E_SP:E$SP]->(N_SENTENCE:N$SENTENCE) WHERE N_CONCEPT.CID = 1 WITH N_CONCEPT, COUNT(*) AS COUNT RETURN N_CONCEPT.CID AS CID, COUNT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (C2:N$CONCEPT)-[CS2:E$CS]->(P2:N$PA)-[SP2:E$SP]->(S2:N$SENTENCE) MATCH (C1:N$CONCEPT)-[CS1:E$CS]->(P1:N$PA)-[SP1:E$SP]->(S1:N$SENTENCE) WHERE C1.CID = 1 AND S2.SID = S1.SID WITH C2.CID AS CID, COUNT(*) AS COUNT RETURN CID, COUNT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (c1:N$CONCEPT {CID: 1})-[:E$CS]->(p1:N$PA)-[:E$SP]->(s1:N$SENTENCE) WITH COLLECT(s1.SID) AS sids MATCH (c2:N$CONCEPT)-[e2:E$CS]->(p2:N$PA)-[e3:E$SP]->(s2:N$SENTENCE) WHERE s2.SID IN sids RETURN c2.CID, COUNT(*)
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (c1:N$CONCEPT {CID: 1})-[:E$CS]->(pa1:N$PA)-[:E$SP]->(s:N$SENTENCE) WITH COLLECT(s.SID) AS sids MATCH (c:N$CONCEPT)-[:E$CS]->(pa:N$PA)-[:E$SP]->(s2:N$SENTENCE) WHERE s2.SID IN sids RETURN c.CID, COUNT(DISTINCT s2.SID)
+
+
+========== FILE : academic/7.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (A: N$ADMISSIONS)-[:E$ADMISSIONS_DOCTORS]->(B: N$DOCTORS), (A: N$ADMISSIONS)-[:E$ADMISSIONS_PATIENTS]->(C: N$PATIENTS) WHERE B.SPECIALITY = 'INTERNAL MEDCINE' AND C.NAME = 'TOSAHWI AYELEN' RETURN A.ADMI_DATE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (A:N$ADMISSIONS)-[:E$ADMISSIONS_DOCTORS]->(B:N$DOCTORS), (A)-[:E$ADMISSIONS_PATIENTS]->(C:N$PATIENTS) WHERE B.SPECIALITY = 'INTERNAL MEDCINE' AND C.NAME = 'TOSAHWI AYELEN' RETURN A.ADMI_DATE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (A:N$ADMISSIONS)-[:E$ADMISSIONS_DOCTORS]->(B:N$DOCTORS), (A)-[:E$ADMISSIONS_PATIENTS]->(C:N$PATIENTS) WHERE B.SPECIALITY = 'INTERNAL MEDICINE' AND C.NAME = 'TOSAHWI AYELEN' RETURN A.ADMI_DATE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (a:N$ADMISSIONS)-[r1:E$ADMISSIONS_DOCTORS]->(d:N$DOCTORS), (a)-[r2:E$ADMISSIONS_PATIENTS]->(p:N$PATIENTS) WHERE d.SPECIALITY = 'INTERNAL MEDICINE' AND p.NAME = 'TOSAHWI AYELEN' RETURN a.ADMI_DATE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (adm:N$ADMISSIONS)-[:E$ADMISSIONS_DOCTORS]->(doc:N$DOCTORS), (adm)-[:E$ADMISSIONS_PATIENTS]->(pat:N$PATIENTS) WHERE doc.SPECIALITY = 'INTERNAL MEDICINE' AND pat.NAME = 'TOSAHWI AYELEN' RETURN adm.ADMI_DATE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (A:ADMISSIONS), (B:DOCTORS), (C:PATIENTS) WHERE (A.DOC_NO = B.DOCTORNO AND A.PAT_NO = C.PATNO AND B.SPECIALITY = 'INTERNAL MEDCINE' AND C.NAME = 'TOSAHWI AYELEN') RETURN A.ADMI_DATE
+
+
+========== FILE : calcite/123.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t5:N$EMPNULLABLES)-[:E$WORK_AT2]->(:N$DEPT {DEPTNO: 20}) WHERE t5.SAL > 1000 WITH t5.SAL, t5.SAL = 4 AS f9, COUNT(*) AS NUM MATCH (t2:N$EMPNULLABLES)-[:E$WORK_AT2]->(:N$DEPT {DEPTNO: 20}) WHERE t2.SAL > 1000 AND t2.SAL = t5.SAL OR f9 WITH t2.SAL, t5.SAL, f9, COUNT(*) AS NUM WHERE t5.SAL = t2.SAL WITH t2.SAL, t5.SAL, f9 MATCH (t0:N$EMPNULLABLES)-[:E$WORK_AT2]->(:N$DEPT {DEPTNO: 20}) WHERE t0.SAL > 1000 AND t0.SAL = t5.SAL AND (t0.SAL = 4) = f9 RETURN t0.SAL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (t0:N$EMPNULLABLES)-[r2:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 20 AND t0.SAL > 1000  WITH t0, t0.SAL AS SAL0, t0.SAL = 4 AS f9 MATCH (t2:N$EMPNULLABLES)-[r3:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 20 AND t2.SAL > 1000  WITH t0, t2, t0.SAL AS SAL0, t2.SAL AS SAL2, t0.SAL = 4 AS f9 MATCH (t5:N$EMPNULLABLES)-[r4:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 20 AND t5.SAL > 1000  WITH t0, t2, t5, t0.SAL AS SAL0, t2.SAL AS SAL2, t5.SAL AS SAL5, t0.SAL = 4 AS f9 WHERE t2.SAL = t5.SAL OR f9 RETURN t0.SAL
+
+
+========== FILE : calcite/140.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP1:N$EMP)-[:E$WORK_AT1]->(DEPT1:N$DEPT) WITH EMP1.JOB, DEPT1.DEPTNO, COUNT(*) AS NUM RETURN EMP1.JOB AS JOB, DEPT1.DEPTNO AS DEPTNO UNION ALL MATCH (EMP2:N$EMP)-[:E$WORK_AT1]->(DEPT2:N$DEPT) WITH EMP2.JOB, DEPT2.DEPTNO, COUNT(*) RETURN EMP2.JOB AS JOB, DEPT2.DEPTNO AS DEPTNO
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) RETURN e.JOB AS JOB, d.DEPTNO AS C UNION ALL MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) RETURN e.JOB AS JOB, d.DEPTNO AS C
+
+
+========== FILE : calcite/167.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (DEPT4:N$DEPT) RETURN DEPT4.NAME, DEPT4.DEPTNO UNION ALL MATCH (DEPT3:N$DEPT) WITH DEPT3.NAME, DEPT3.DEPTNO, COUNT(*) AS EXPR2 RETURN DEPT3.NAME, DEPT3.DEPTNO UNION ALL MATCH (DEPT2:N$DEPT) WITH DEPT2.NAME, DEPT2.DEPTNO, COUNT(*) AS EXPR2 RETURN DEPT2.NAME, DEPT2.DEPTNO UNION ALL MATCH (DEPT1:N$DEPT) RETURN DEPT1.NAME, DEPT1.DEPTNO
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d:N$DEPT) RETURN d.NAME, d.DEPTNO UNION ALL MATCH (d1:N$DEPT) RETURN d1.NAME, d1.DEPTNO UNION ALL MATCH (d2:N$DEPT) RETURN d2.NAME, d2.DEPTNO UNION ALL MATCH (d3:N$DEPT) RETURN d3.NAME AS NAME, d3.DEPTNO AS DEPTNO
+
+
+========== FILE : calcite/174.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t1:N$EMP)-[:E$WORK_AT1]->(t2:N$DEPT) WITH t2.DEPTNO AS C, t1.ENAME AS ENAME, MIN(t1.SAL) AS Y, MAX(t1.SAL) AS Z, COUNT(t1.MGR) AS R, COUNT(*) AS M, SUM(t1.SAL) AS X RETURN C, MIN(Y), MAX(Z) AS Z, SUM(R), SUM(M) AS N, SUM(X) AS SAL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) WITH d.DEPTNO AS C, e.SAL AS SAL, e.MGR AS MGR, e.ENAME AS ENAME WITH C, ENAME, MIN(SAL) AS Y, MAX(SAL) AS Z, COUNT(MGR) AS R, COUNT(*) AS M, SUM(SAL) AS X RETURN C, MIN(Y) AS MIN_Y, MAX(Z) AS MAX_Z, SUM(R) AS SUM_R, SUM(M) AS SUM_M, SUM(X) AS TOTAL_SAL
+
+
+========== FILE : calcite/2.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$EMP), (t1:N$EMP) WHERE 1 = 2 AND t0.ENAME = t1.ENAME RETURN COUNT(*) AS VOLUME, SUM(t0.SAL) AS C1_SUM_SAL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (t0:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT), (t1:N$EMP) WHERE t0.ENAME = t1.ENAME AND t0.SAL IS NULL RETURN COUNT(*) AS VOLUME, SUM(t0.SAL) AS C1_SUM_SAL
+
+
+========== FILE : calcite/200.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT1:N$DEPT) MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT2:N$DEPT) WITH DEPT1, DEPT2 WHERE DEPT1.DEPTNO = DEPT2.DEPTNO AND DEPT1.DEPTNO > 7 RETURN 1 UNION ALL MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT3:N$DEPT) MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT4:N$DEPT) WITH DEPT3, DEPT4 WHERE DEPT3.DEPTNO = DEPT4.DEPTNO AND DEPT3.DEPTNO > 10 RETURN 1 UNION ALL MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT5:N$DEPT) MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT6:N$DEPT) WHERE DEPT5.DEPTNO = DEPT6.DEPTNO AND DEPT5.DEPTNO > 1 RETURN 1
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (emp1:N$EMP)-[:E$WORK_AT1]->(dept:N$DEPT), (emp2:N$EMP)-[:E$WORK_AT1]->(dept) WHERE dept.DEPTNO > 7 RETURN 1 UNION ALL MATCH (emp1:N$EMP)-[:E$WORK_AT1]->(dept:N$DEPT), (emp2:N$EMP)-[:E$WORK_AT1]->(dept) WHERE dept.DEPTNO > 10 RETURN 1 UNION ALL MATCH (emp1:N$EMP)-[:E$WORK_AT1]->(dept:N$DEPT), (emp2:N$EMP)-[:E$WORK_AT1]->(dept) WHERE dept.DEPTNO > 1 RETURN 1
+
+
+========== FILE : calcite/211.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$EMP) WITH t0.MGR, t0.SAL, MAX(t0.HIREDATE) AS HIREDATE1, SUM(t0.COMM) AS COMM1 MATCH (EMP:N$EMP)-[:E$WORK_AT1]->(DEPT:N$DEPT) WHERE EMP.SAL = t0.SAL RETURN EMP.JOB, t0.MGR, DEPT.DEPTNO, MAX(HIREDATE1) AS HIREDATE1, SUM(COMM1) AS COMM1
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[:E$WORK_AT1]->(d:N$DEPT) WITH e.JOB AS job, d.DEPTNO AS deptno, e.SAL AS sal, e MATCH (e2:N$EMP) WHERE e2.SAL = sal WITH job, deptno, e2.MGR AS mgr, MAX(e2.HIREDATE) AS hiredate1, SUM(e2.COMM) AS comm1 RETURN job, mgr, deptno, hiredate1, comm1
+
+
+========== FILE : calcite/288.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$DEPT) WITH t0.NAME AS NAME, COUNT(*) AS CN, SUM(t0.DEPTNO) AS SM RETURN NAME, SUM(DISTINCT CN), SUM(DISTINCT SM)
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d:N$DEPT) WITH d.NAME AS NAME, COUNT(d) AS CN, SUM(d.DEPTNO) AS SM RETURN NAME, SUM(DISTINCT CN) AS totalCN, SUM(DISTINCT SM) AS totalSM ORDER BY NAME
+
+
+========== FILE : calcite/296.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$EMPNULLABLES)-[:E$WORK_AT2]->(:N$DEPT {DEPTNO: 20}) WITH t0 WHERE t0.SAL > 1000 AND (t0.SAL IS NOT NULL OR t0.SAL IS NULL) RETURN t0.EMPNO, t0.ENAME, t0.JOB, t0.MGR, t0.HIREDATE, t0.SAL, t0.COMM, t0.SLACKER
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPNULLABLES)-[r:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 20 AND e.SAL > 1000 RETURN e.EMPNO AS EMPNO, e.ENAME AS ENAME, e.JOB AS JOB, e.MGR AS MGR, e.HIREDATE AS HIREDATE, e.SAL AS SAL, e.COMM AS COMM, e.SLACKER AS SLACKER
+
+
+========== FILE : calcite/313.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMP)-[:E$WORK_AT1]->(t0:N$DEPT) WHERE t0.DEPTNO < 4 WITH t0 MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT0:N$DEPT) WHERE t0.DEPTNO = DEPT0.DEPTNO AND DEPT0.DEPTNO > 7 RETURN t0.DEPTNO UNION ALL MATCH (:N$EMP)-[:E$WORK_AT1]->(t1:N$DEPT) WHERE t1.DEPTNO < 4 WITH t1 MATCH (:N$EMP)-[:E$WORK_AT1]->(DEPT1:N$DEPT) WHERE t1.DEPTNO = DEPT1.DEPTNO AND DEPT1.DEPTNO > 7 RETURN t1.DEPTNO
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[:E$WORK_AT1]->(d:N$DEPT) WHERE d.DEPTNO < 4 WITH DISTINCT d.DEPTNO AS deptno MATCH (e2:N$EMP)-[:E$WORK_AT1]->(d2:N$DEPT) WHERE d2.DEPTNO = deptno AND d2.DEPTNO > 7 RETURN DISTINCT d2.DEPTNO AS DEPTNO  UNION ALL  MATCH (e3:N$EMP)-[:E$WORK_AT1]->(d3:N$DEPT) WHERE d3.DEPTNO < 4 WITH DISTINCT d3.DEPTNO AS deptno MATCH (e4:N$EMP)-[:E$WORK_AT1]->(d4:N$DEPT) WHERE d4.DEPTNO = deptno AND d4.DEPTNO > 7 RETURN DISTINCT d4.DEPTNO AS DEPTNO
+
+
+========== FILE : calcite/317.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP1:N$EMP)-[:E$WORK_AT1]->(DEPT1:N$DEPT) RETURN EMP1.EMPNO, EMP1.ENAME, EMP1.JOB, EMP1.MGR, EMP1.HIREDATE, EMP1.SAL, EMP1.COMM, DEPT1.DEPTNO, EMP1.SLACKER, 2 AS U UNION ALL MATCH (EMP2:N$EMP)-[:E$WORK_AT1]->(DEPT2:N$DEPT) RETURN EMP2.EMPNO, EMP2.ENAME, EMP2.JOB, EMP2.MGR, EMP2.HIREDATE, EMP2.SAL, EMP2.COMM, DEPT2.DEPTNO, EMP2.SLACKER, 3 AS U
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) RETURN e.EMPNO AS EMPNO, e.ENAME AS ENAME, e.JOB AS JOB, e.MGR AS MGR, e.HIREDATE AS HIREDATE, e.SAL AS SAL, e.COMM AS COMM, d.DEPTNO AS DEPTNO, e.SLACKER AS SLACKER, 2 AS U UNION ALL MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) RETURN e.EMPNO AS EMPNO, e.ENAME AS ENAME, e.JOB AS JOB, e.MGR AS MGR, e.HIREDATE AS HIREDATE, e.SAL AS SAL, e.COMM AS COMM, d.DEPTNO AS DEPTNO, e.SLACKER AS SLACKER, 3 AS U
+
+
+========== FILE : calcite/338.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP:N$EMP)-[:E$WORK_AT1]->(DEPT:N$DEPT) WHERE EMP.SAL = 10 * EMP.COMM AND EMP.ENAME = 'FOO' RETURN EMP.EMPNO + DEPT.DEPTNO AS X, EMP.ENAME, EMP.JOB, EMP.MGR, EMP.HIREDATE, EMP.SAL, EMP.COMM, EMP.SLACKER
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (emp:N$EMP)-[work:E$WORK_AT1]->(dept:N$DEPT) WHERE emp.SAL = 10 * emp.COMM AND emp.ENAME = 'FOO' RETURN emp.EMPNO + dept.DEPTNO AS X, emp.ENAME AS ENAME, emp.JOB AS JOB, emp.MGR AS MGR, emp.HIREDATE AS HIREDATE, emp.SAL AS SAL, emp.COMM AS COMM, emp.SLACKER AS SLACKER;
+
+
+========== FILE : calcite/349.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t4:N$EMP {SAL: 100})-[:E$WORK_AT1]->(t1:N$DEPT) WITH t1.DEPTNO, COUNT(*) AS NUM MATCH (t0:N$EMP)-[:E$WORK_AT1]->(t2:N$DEPT {DEPTNO: 200}) WHERE t2.DEPTNO = t1.DEPTNO RETURN t0.SAL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (emp:N$EMP)-[work1:E$WORK_AT1]->(dept:N$DEPT) MATCH (emp2:N$EMP)-[work2:E$WORK_AT1]->(dept2:N$DEPT) WHERE dept.DEPTNO = 200 AND emp2.SAL = 100 RETURN emp.SAL AS SAL
+
+
+========== FILE : calcite/363.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$EMP {EMPNO: 10})-[:E$WORK_AT1]->(t1:N$DEPT) WHERE t1.DEPTNO + t0.EMPNO = t1.DEPTNO + 5 RETURN t0.EMPNO, t0.ENAME, t0.JOB, t0.MGR, t0.HIREDATE, t0.SAL, t0.COMM, t1.DEPTNO, t0.SLACKER, t1.DEPTNO AS DEPTNO0, t1.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP {EMPNO: 10})-[:E$WORK_AT1]->(d:N$DEPT) WITH e, d, (d.DEPTNO + e.EMPNO) AS f9, (d.DEPTNO + 5) AS f2 WHERE e.EMPNO = d.DEPTNO AND f9 = f2 RETURN e.EMPNO AS EMPNO, e.ENAME AS ENAME, e.JOB AS JOB, e.MGR AS MGR, e.HIREDATE AS HIREDATE, e.SAL AS SAL, e.COMM AS COMM, d.DEPTNO AS DEPTNO0, e.SLACKER AS SLACKER, d.DEPTNO AS DEPTNO, d.NAME AS NAME
+
+
+========== FILE : calcite/378.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP:N$EMP)-[:E$WORK_AT1]->(DEPT:N$DEPT) RETURN DEPT.DEPTNO, COUNT(DISTINCT EMP.ENAME) AS CDE, COUNT(DISTINCT EMP.JOB, EMP.ENAME) AS CDJE, COUNT(DISTINCT DEPT.DEPTNO, EMP.JOB) AS CDDJ, SUM(EMP.SAL) AS S
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[:E$WORK_AT1]->(d:N$DEPT) WITH d.DEPTNO AS DEPTNO, COUNT(DISTINCT e.ENAME) AS CDE, COUNT(DISTINCT e.JOB + e.ENAME) AS CDJE, COUNT(DISTINCT d.DEPTNO + e.JOB) AS CDDJ, SUM(e.SAL) AS S RETURN DEPTNO, CDE, CDJE, CDDJ, S
+
+
+========== FILE : calcite/38.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t0:N$EMPNULLABLES)-[:E$WORK_AT2]->(:N$DEPT {DEPTNO: 20}) WHERE t0.SAL > 1000 AND (t0.SAL IS NULL OR t0.SAL IS NOT NULL) RETURN t0.EMPNO, t0.ENAME, t0.JOB, t0.MGR, t0.HIREDATE, t0.SAL, t0.COMM, t0.SLACKER
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPNULLABLES)-[r:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 20 AND e.SAL > 1000 RETURN e.EMPNO AS EMPNO, e.ENAME AS ENAME, e.JOB AS JOB, e.MGR AS MGR, e.HIREDATE AS HIREDATE, e.SAL AS SAL, e.COMM AS COMM, e.SLACKER AS SLACKER
+
+
+========== FILE : calcite/55.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP:N$EMP)-[:E$WORK_AT1]->(DEPT:N$DEPT) WHERE EMP.SAL > 100 WITH DEPT, COUNT(*) AS NUM RETURN DEPT.DEPTNO, DEPT.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d:N$DEPT)<-[r:E$WORK_AT1]-(e:N$EMP) WHERE e.SAL > 100 WITH d, COUNT(e) AS empCount WHERE empCount > 0 RETURN d.DEPTNO AS DEPTNO, d.NAME AS NAME
+
+
+========== FILE : calcite/59.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t1:N$EMPNULLABLES)-[:E$WORK_AT2]->(t2:N$DEPT) WHERE t2.DEPTNO = 1 RETURN t2.DEPTNO, t1.ENAME UNION ALL MATCH (t3:N$EMPNULLABLES)-[:E$WORK_AT2]->(t4:N$DEPT) WHERE t4.DEPTNO = 1 RETURN t4.DEPTNO, t3.ENAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPNULLABLES)-[r:E$WORK_AT2]->(d:N$DEPT) WHERE d.DEPTNO = 1 RETURN d.DEPTNO, e.ENAME UNION ALL MATCH (e2:N$EMPNULLABLES)-[r2:E$WORK_AT2]->(d2:N$DEPT) WHERE d2.DEPTNO = 1 RETURN d2.DEPTNO AS DEPTNO, e2.ENAME AS ENAME
+
+
+========== FILE : calcite/67.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (t1:N$EMP)-[:E$WORK_AT1]->(t2:N$DEPT) WHERE t2.DEPTNO > 7 WITH t2.DEPTNO AS DEPTNO, COUNT(*) AS EXPR1 MATCH (EMP0:N$EMP)-[:E$WORK_AT1]->(DEPT0:N$DEPT) MATCH (EMP1:N$EMP)-[:E$WORK_AT1]->(DEPT1:N$DEPT) WHERE DEPTNO = DEPT0.DEPTNO AND DEPT0.DEPTNO = DEPT1.DEPTNO RETURN 1
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[r:E$WORK_AT1]->(d:N$DEPT) WHERE d.DEPTNO > 7 WITH d.DEPTNO AS deptNo, COUNT(e) AS expr1 MATCH (e0:N$EMP)-[r0:E$WORK_AT1]->(d0:N$DEPT) MATCH (e1:N$EMP)-[r1:E$WORK_AT1]->(d1:N$DEPT) WHERE deptNo = d0.DEPTNO AND d0.DEPTNO = d1.DEPTNO RETURN 1
+
+
+========== FILE : calcite/77.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (EMP:N$EMP), (DEPT:N$DEPT) WHERE EMP.JOB = DEPT.NAME WITH EMP.JOB AS JOB, DEPT.NAME AS NAME, MIN(EMP.SAL) AS MIN_SAL, MIN(DEPT.DEPTNO) AS MIN_DEPTNO, SUM(EMP.SAL) + 1 AS SUM_SAL_PLUS, MAX(EMP.SAL) AS MAX_SAL, SUM(EMP.SAL) AS SUM_SAL_2, COUNT(*) AS COUNT_SAL, COUNT(EMP.MGR) AS COUNT_MGR RETURN JOB, MIN_SAL, MIN_DEPTNO, SUM_SAL_PLUS, MAX_SAL, SUM_SAL_2, COUNT_SAL, COUNT_MGR
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMP)-[:E$WORK_AT1]->(d:N$DEPT) WHERE e.JOB = d.NAME WITH e.JOB AS job, MIN(e.SAL) AS min_sal, MIN(d.DEPTNO) AS min_deptno, SUM(e.SAL) + 1 AS sum_sal_plus, MAX(e.SAL) AS max_sal, SUM(e.SAL) AS sum_sal_2, COUNT(e) AS count_sal, COUNT(e.MGR) AS count_mgr RETURN job, min_sal, min_deptno, sum_sal_plus, max_sal, sum_sal_2, count_sal, count_mgr
+
+
+========== FILE : leetcode/1045.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (NOPRODUCTS:N$PRODUCT) WITH COUNT(*) AS NOP MATCH (PRODUCT:N$PRODUCT)<-[:E$BOUGHT]-(BASIC:N$CUSTOMER) WITH NOP, BASIC.CUSTOMER_ID AS CUSTOMER_ID, COUNT(DISTINCT PRODUCT.PRODUCT_KEY) AS NOPRODUCTSBOUGHT WITH NOP, CUSTOMER_ID, NOPRODUCTSBOUGHT WHERE NOPRODUCTSBOUGHT = NOP RETURN CUSTOMER_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$PRODUCT) WITH COUNT(p) AS totalProducts MATCH (c:N$CUSTOMER)-[:E$BOUGHT]->(prod:N$PRODUCT) WITH c, COUNT(DISTINCT prod) AS productsBought, totalProducts WITH c, productsBought, totalProducts WHERE productsBought = totalProducts RETURN c.CUSTOMER_ID
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) WITH COUNT(*) AS NOP MATCH (c:N$CUSTOMER)-[:E$BOUGHT]->(p:N$PRODUCT) WITH c.CUSTOMER_ID AS CUSTOMER_ID, COUNT(DISTINCT p.PRODUCT_KEY) AS NOPRODUCTSBOUGHT, NOP WITH CUSTOMER_ID, NOPRODUCTSBOUGHT, NOP WHERE NOPRODUCTSBOUGHT = NOP RETURN CUSTOMER_ID
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (p:N$PRODUCT) WITH COUNT(p) AS NOP MATCH (n:N$CUSTOMER)-[r:E$BOUGHT]->(p:N$PRODUCT) WITH n.CUSTOMER_ID AS CUSTOMER_ID, COUNT(DISTINCT p.PRODUCT_KEY) AS NOPRODUCTSBOUGHT, NOP WITH CUSTOMER_ID, NOPRODUCTSBOUGHT, NOP WHERE NOPRODUCTSBOUGHT = NOP RETURN CUSTOMER_ID
+
+
+========== FILE : leetcode/1050.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$ACTORDIRECTOR) WITH n1.ACTOR_ID, n1.DIRECTOR_ID, COUNT(*) as num WHERE num >= 3 RETURN n1.ACTOR_ID, n1.DIRECTOR_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (n:N$ACTORDIRECTOR) WITH n.ACTOR_ID AS Actor, n.DIRECTOR_ID AS Director, COUNT(*) AS collaborations WHERE collaborations >= 3 RETURN Actor, Director
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (n:N$ACTORDIRECTOR) WITH n.ACTOR_ID AS ACTOR_ID, n.DIRECTOR_ID AS DIRECTOR_ID, COUNT(*) AS count WHERE count >= 3 RETURN ACTOR_ID, DIRECTOR_ID
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (n:N$ACTORDIRECTOR) WITH n.ACTOR_ID AS actor_id, n.DIRECTOR_ID AS director_id, COUNT(*) AS num_entries WHERE num_entries >= 3 RETURN actor_id, director_id
+
+
+========== FILE : leetcode/1075.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (B:N$EMPLOYEE)-[:E$WORK]->(A:N$PROJECT) RETURN A.PROJECT_ID, AVG(B.EXPERIENCE_YEARS) AS AVERAGE_YEARS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (e:N$EMPLOYEE)-[r:E$WORK]->(p:N$PROJECT) WITH p.PROJECT_ID AS ProjectID, AVG(e.EXPERIENCE_YEARS) AS AverageYears RETURN ProjectID, AverageYears
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PROJECT)<-[w:E$WORK]-(e:N$EMPLOYEE) WITH p.PROJECT_ID AS project_id, AVG(e.EXPERIENCE_YEARS) AS average_years RETURN project_id, average_years
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (emp:N$EMPLOYEE)-[:E$WORK]->(proj:N$PROJECT) RETURN proj.PROJECT_ID AS PROJECT_ID, AVG(emp.EXPERIENCE_YEARS) AS AVERAGE_YEARS
+
+
+========== FILE : leetcode/1083.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PRODUCT {PRODUCT_NAME: 'S8'})-[:E$SELL]->(S:N$SALES) WHERE NOT (:N$PRODUCT {PRODUCT_NAME: 'IPHONE'})-[:E$SELL]->(S:N$SALES) RETURN DISTINCT S.BUYER_ID AS BUYER_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$PRODUCT {PRODUCT_NAME: 'S8'})-[e:E$SELL]->(s:N$SALES) WHERE NOT EXISTS { MATCH (p2:N$PRODUCT {PRODUCT_NAME: 'IPHONE'})-[e2:E$SELL]->(s:N$SALES) } RETURN DISTINCT s.BUYER_ID AS BUYER_ID
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT)-[s:E$SELL]->(sale:N$SALES) WHERE p.PRODUCT_NAME = 'S8' AND NOT EXISTS { MATCH (p2:N$PRODUCT)-[s2:E$SELL]->(sale2:N$SALES) WHERE p2.PRODUCT_NAME = 'IPHONE' AND sale2.BUYER_ID = sale.BUYER_ID } RETURN DISTINCT sale.BUYER_ID AS BUYER_ID
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (p:N$PRODUCT)-[:E$SELL]->(s:N$SALES) WHERE p.PRODUCT_NAME = 'S8' AND NOT EXISTS { MATCH (p2:N$PRODUCT)-[:E$SELL]->(s:N$SALES) WHERE p2.PRODUCT_NAME = 'IPHONE' } RETURN DISTINCT s.BUYER_ID
+
+
+========== FILE : leetcode/1084.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT)-[:E$SELL]->(S:N$SALES) WITH P, MIN(S.SALE_DATE) AS MIN_DATE, MAX(S.SALE_DATE) AS MAX_DATE WHERE MIN_DATE >= '2019-01-01' AND MAX_DATE <= '2019-03-31' RETURN P.PRODUCT_ID, P.PRODUCT_NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$PRODUCT)-[e:E$SELL]->(s:N$SALES) WHERE s.SALE_DATE >= '2019-01-01' AND s.SALE_DATE <= '2019-03-31' WITH p, COUNT(DISTINCT s) AS num_sales WHERE num_sales > 0 RETURN p.PRODUCT_ID, p.PRODUCT_NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT)-[s:E$SELL]->(sa:N$SALES) WHERE sa.SALE_DATE >= '2019-01-01' AND sa.SALE_DATE <= '2019-03-31' WITH p, MIN(sa.SALE_DATE) as minDate, MAX(sa.SALE_DATE) as maxDate WHERE minDate >= '2019-01-01' AND maxDate <= '2019-03-31' RETURN p.PRODUCT_ID, p.PRODUCT_NAME
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (p:N$PRODUCT)-[:E$SELL]->(s:N$SALES) WHERE s.SALE_DATE >= '2019-01-01' AND s.SALE_DATE <= '2019-03-31' RETURN p.PRODUCT_ID, p.PRODUCT_NAME
+
+
+========== FILE : leetcode/1132.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (A:N$ACTIONS) WHERE A.EXTRA='SPAM' AND A.ACTION='REPORT' WITH A OPTIONAL MATCH (A)-[E:E$RELATED_TO]->(B:N$REMOVALS) WITH A.ACTION_DATE AS ACTION_DATE, COUNT(DISTINCT B.POST_ID)/COUNT(DISTINCT E.POST_ID) AS FRAC RETURN 100*AVG(FRAC) AS AVERAGE_DAILY_PERCENT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (a:N$ACTIONS) WHERE a.ACTION = 'REPORT' AND a.EXTRA = 'SPAM' WITH a.ACTION_DATE AS date MATCH (a)-[e:E$RELATED_TO]->(:N$REMOVALS) WITH date, COUNT(DISTINCT e.POST_ID) AS reports OPTIONAL MATCH (a)-[e:E$RELATED_TO]->(r:N$REMOVALS) WITH date, reports, COUNT(DISTINCT r.POST_ID) AS removals WHERE removals > 0 RETURN 100 * AVG(removals / reports) AS AVERAGE_DAILY_PERCENT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (a:N$ACTIONS) WHERE a.ACTION = 'REPORT' AND a.EXTRA = 'SPAM' OPTIONAL MATCH (a)-[r:E$RELATED_TO]->(b:N$REMOVALS) WITH a.ACTION_DATE AS action_date, COUNT(DISTINCT b.POST_ID) AS removed_posts, COUNT(DISTINCT r.POST_ID) AS total_posts RETURN 100 * AVG(removed_posts * 1.0 / total_posts) AS AVERAGE_DAILY_PERCENT
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (a:N$ACTIONS) WHERE a.EXTRA = 'SPAM' AND a.ACTION = 'REPORT' OPTIONAL MATCH (a)-[:E$RELATED_TO]->(b:N$REMOVALS) WITH a.ACTION_DATE, COUNT(DISTINCT b.POST_ID) * 1.0 / COUNT(DISTINCT b.POST_ID) AS FRAC WITH AVG(FRAC) AS avg_frac RETURN 100 * avg_frac AS AVERAGE_DAILY_PERCENT
+
+
+========== FILE : leetcode/1251.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (B:N$UNITSSOLD)-[:E$RELATED_TO]->(A:N$PRICES) WHERE A.START_DATE <= B.PURCHASE_DATE AND B.PURCHASE_DATE <= A.END_DATE RETURN B.PRODUCT_ID, SUM((B.UNITS * A.PRICE)) / SUM(B.UNITS) AS AVERAGE_PRICE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (u:N$UNITSSOLD)-[:E$RELATED_TO]->(p:N$PRICES) WHERE u.PURCHASE_DATE >= p.START_DATE AND u.PURCHASE_DATE <= p.END_DATE WITH u.PRODUCT_ID AS ProductID, u.UNITS AS Units, p.PRICE AS Price RETURN ProductID, SUM(Units * Price) / SUM(Units) AS AVERAGE_PRICE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (u:N$UNITSSOLD)-[r:E$RELATED_TO]->(p:N$PRICES) WHERE u.PURCHASE_DATE >= p.START_DATE AND u.PURCHASE_DATE <= p.END_DATE WITH u.PRODUCT_ID AS PRODUCT_ID, SUM(u.UNITS * p.PRICE) AS total_price, SUM(u.UNITS) AS total_units RETURN PRODUCT_ID, total_price / total_units AS AVERAGE_PRICE
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (b:N$UNITSSOLD)-[r:E$RELATED_TO]->(a:N$PRICES) WHERE b.PURCHASE_DATE >= a.START_DATE AND b.PURCHASE_DATE <= a.END_DATE WITH b.PRODUCT_ID AS PRODUCT_ID, SUM(b.UNITS * a.PRICE) AS total_price, SUM(b.UNITS) AS total_units RETURN PRODUCT_ID, (total_price / total_units) AS AVERAGE_PRICE
+
+
+========== FILE : leetcode/1264.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (U1:N$USER)-[F:E$FRIENDSHIP]->(U2:N$USER) MATCH (U3:N$USER)-[L:E$LIKES]->(P1:N$PAGE) WHERE (U1.ID = 1 AND U3.ID = U2.ID) OR (U2.ID =1 AND U3.ID = U1.ID) AND NOT (:N$USER {ID: 1})-[:E$LIKES]->(P1) RETURN DISTINCT L.PAGE_ID AS RECOMMENDED_PAGE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (user:N$USER {ID: 1}) MATCH (user)-[:E$FRIENDSHIP]->(friend:N$USER) MATCH (friend)-[:E$LIKES]->(page:N$PAGE) WHERE NOT EXISTS { MATCH (user)-[:E$LIKES]->(samePage:N$PAGE) WHERE ID = page.ID} RETURN DISTINCT page.ID AS RECOMMENDED_PAGE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (u1:N$USER {ID: 1})-[:E$FRIENDSHIP]->(friend:N$USER)-[:E$LIKES]->(page:N$PAGE) WHERE NOT EXISTS { MATCH (u1)-[:E$LIKES]->(page) } RETURN DISTINCT page.ID AS RECOMMENDED_PAGE
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (user1:N$USER {ID: 1})-[:E$FRIENDSHIP]->(friend:N$USER) MATCH (friend)-[:E$LIKES]->(page:N$PAGE) WHERE NOT EXISTS { MATCH (user1)-[:E$LIKES]->(page) } RETURN DISTINCT page.ID AS RECOMMENDED_PAGE
+
+
+========== FILE : leetcode/1350.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (STUDENTS:N$STUDENTS) WHERE NOT (STUDENTS)-[:E$BELONG_TO]->(:N$DEPARTMENTS) RETURN STUDENTS.ID, STUDENTS.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (s:N$STUDENTS) WHERE NOT EXISTS { MATCH (s)-[:E$BELONG_TO]->(d:N$DEPARTMENTS) } RETURN s.ID, s.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (s:N$STUDENTS) WHERE NOT (s)-[:E$BELONG_TO]->(:N$DEPARTMENTS) RETURN s.ID AS ID, s.NAME AS NAME;
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (s:N$STUDENTS) WHERE NOT EXISTS {   MATCH (s)-[:E$BELONG_TO]->(:N$DEPARTMENTS) } RETURN s.ID, s.NAME
+
+
+========== FILE : leetcode/1378.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (E1:N$EMPLOYEES) OPTIONAL MATCH (E1)<-[:E$IS]-(E2:N$EMPLOYEEUNI) RETURN E2.UNIQUE_ID, E1.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (nemp:N$EMPLOYEES) OPTIONAL MATCH (nuni:N$EMPLOYEEUNI)-[e:E$IS]->(nemp) RETURN nuni.UNIQUE_ID, nemp.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (e1:N$EMPLOYEES) OPTIONAL MATCH (e2:N$EMPLOYEEUNI)-[r:E$IS]->(e1) RETURN e2.UNIQUE_ID AS UNIQUE_ID, e1.NAME AS NAME
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (e1:N$EMPLOYEES) OPTIONAL MATCH (e2:N$EMPLOYEEUNI)-[:E$IS]->(e1) RETURN e2.UNIQUE_ID, e1.NAME
+
+
+========== FILE : leetcode/1398.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (CUSTOMERS:N$CUSTOMERS) WHERE (CUSTOMERS)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'A'}) AND (CUSTOMERS)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'B'}) AND NOT (CUSTOMERS)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'C'}) RETURN CUSTOMERS.CUSTOMER_ID, CUSTOMERS.CUSTOMER_NAME ORDER BY CUSTOMERS.CUSTOMER_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (cust:N$CUSTOMERS)-[:E$HAS]->(ord:N$ORDERS) WHERE EXISTS { MATCH (cust)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'A'}) } AND EXISTS { MATCH (cust)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'B'}) } AND NOT EXISTS { MATCH (cust)-[:E$HAS]->(:N$ORDERS {PRODUCT_NAME: 'C'}) } RETURN cust.CUSTOMER_ID, cust.CUSTOMER_NAME ORDER BY cust.CUSTOMER_ID
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMERS)-[r1:E$HAS]->(o1:N$ORDERS) WHERE o1.PRODUCT_NAME = 'A' WITH DISTINCT c MATCH (c)-[r2:E$HAS]->(o2:N$ORDERS) WHERE o2.PRODUCT_NAME = 'B' WITH DISTINCT c MATCH (c)-[r3:E$HAS]->(o3:N$ORDERS) WHERE o3.PRODUCT_NAME = 'C' WITH DISTINCT c WHERE NOT (c)-[r3]->(o3) RETURN c.CUSTOMER_ID, c.CUSTOMER_NAME ORDER BY c.CUSTOMER_ID
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (c1:N$CUSTOMERS)-[:E$HAS]->(o1:N$ORDERS) WHERE o1.PRODUCT_NAME = 'A' WITH c1.CUSTOMER_ID AS customerA MATCH (c2:N$CUSTOMERS)-[:E$HAS]->(o2:N$ORDERS) WHERE o2.PRODUCT_NAME = 'B' WITH customerA, c2.CUSTOMER_ID AS customerB MATCH (c3:N$CUSTOMERS)-[:E$HAS]->(o3:N$ORDERS) WHERE o3.PRODUCT_NAME = 'C' WITH customerA, customerB, c3.CUSTOMER_ID AS customerC MATCH (cust:N$CUSTOMERS) WHERE cust.CUSTOMER_ID IN customerA AND cust.CUSTOMER_ID IN customerB AND NOT cust.CUSTOMER_ID IN customerC RETURN cust.CUSTOMER_ID, cust.CUSTOMER_NAME ORDER BY cust.CUSTOMER_ID
+
+
+========== FILE : leetcode/1581.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (VISITS:N$VISITS) WHERE NOT (VISITS)-[:E$HAS]->(:N$TRANSACTIONS) RETURN VISITS.CUSTOMER_ID, COUNT(*) AS COUNT_NO_TRANS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (v:N$VISITS) WHERE NOT (v)-[:E$HAS]->(:N$TRANSACTIONS) RETURN v.CUSTOMER_ID AS CUSTOMER_ID, COUNT(v) AS COUNT_NO_TRANS
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (v:N$VISITS) OPTIONAL MATCH (v)-[r:E$HAS]->(t:N$TRANSACTIONS) WITH v, t WHERE t IS NULL RETURN v.CUSTOMER_ID AS CUSTOMER_ID, COUNT(v) AS COUNT_NO_TRANS
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (v:N$VISITS) WHERE NOT EXISTS { MATCH (v)-[:E$HAS]->(:N$TRANSACTIONS) } RETURN v.CUSTOMER_ID, COUNT(v) AS COUNT_NO_TRANS
+
+
+========== FILE : leetcode/1587.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (U:N$USERS)-[:E$HAS]->(T:N$TRANSACTIONS) WITH U, SUM(T.AMOUNT) AS BALANCE WHERE BALANCE > 3 RETURN U.NAME, BALANCE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (u:N$USERS)-[:E$HAS]->(t:N$TRANSACTIONS) WITH u, SUM(t.AMOUNT) AS balance WHERE balance > 3 RETURN u.NAME AS name, balance
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (u:N$USERS)-[e:E$HAS]->(t:N$TRANSACTIONS) WITH u, SUM(t.AMOUNT) AS BALANCE WHERE BALANCE > 3 RETURN u.NAME, BALANCE
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (u:N$USERS)-[:E$HAS]->(t:N$TRANSACTIONS) WITH u, SUM(t.AMOUNT) AS balance WHERE balance > 3 RETURN u.NAME, balance
+
+
+========== FILE : leetcode/1677.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT) OPTIONAL MATCH (P)-[:E$BELONG_TO]->(I:N$INVOICE) RETURN P.NAME AS NAME, SUM(I.REST) AS REST, SUM(I.PAID) AS PAID, SUM(I.CANCELED) AS CANCELED, SUM(I.REFUNDED) AS REFUNDED ORDER BY NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$PRODUCT) OPTIONAL MATCH (p)-[:E$BELONG_TO]->(i:N$INVOICE) RETURN p.NAME AS NAME, SUM(i.REST) AS REST, SUM(i.PAID) AS PAID, SUM(i.CANCELED) AS CANCELED, SUM(i.REFUNDED) AS REFUNDED ORDER BY NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) OPTIONAL MATCH (p)-[r:E$BELONG_TO]->(i:N$INVOICE) RETURN p.NAME AS NAME, SUM(i.REST) AS REST, SUM(i.PAID) AS PAID, SUM(i.CANCELED) AS CANCELED, SUM(i.REFUNDED) AS REFUNDED  ORDER BY p.NAME
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (n1:N$PRODUCT) OPTIONAL MATCH (n1)-[:E$BELONG_TO]->(n2:N$INVOICE) WITH n1.NAME AS NAME, SUM(n2.REST) AS REST, SUM(n2.PAID) AS PAID, SUM(n2.CANCELED) AS CANCELED, SUM(n2.REFUNDED) AS REFUNDED RETURN NAME, REST, PAID, CANCELED, REFUNDED ORDER BY NAME
+
+
+========== FILE : leetcode/1693.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DAILYSALES) RETURN n.DATE_ID AS DATE_ID, n.MAKE_NAME AS MAKE_NAME, COUNT(DISTINCT n.LEAD_ID) AS UNIQUE_LEADS, COUNT(DISTINCT n.PARTNER_ID) AS UNIQUE_PARTNERS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (n:N$DAILYSALES) WITH n.DATE_ID AS DATE_ID, n.MAKE_NAME AS MAKE_NAME, n.LEAD_ID AS LEAD_ID, n.PARTNER_ID AS PARTNER_ID RETURN DATE_ID, MAKE_NAME, COUNT(DISTINCT LEAD_ID) AS UNIQUE_LEADS, COUNT(DISTINCT PARTNER_ID) AS UNIQUE_PARTNERS
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (d:N$DAILYSALES) WITH d.DATE_ID AS DATE_ID, d.MAKE_NAME AS MAKE_NAME, COUNT(DISTINCT d.LEAD_ID) AS UNIQUE_LEADS, COUNT(DISTINCT d.PARTNER_ID) AS UNIQUE_PARTNERS RETURN DATE_ID, MAKE_NAME, UNIQUE_LEADS, UNIQUE_PARTNERS
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (n1:N$DAILYSALES) WITH n1.DATE_ID AS DATE_ID, n1.MAKE_NAME AS MAKE_NAME, COUNT(DISTINCT n1.LEAD_ID) AS UNIQUE_LEADS, COUNT(DISTINCT n1.PARTNER_ID) AS UNIQUE_PARTNERS RETURN DATE_ID, MAKE_NAME, UNIQUE_LEADS, UNIQUE_PARTNERS
+
+
+========== FILE : leetcode/1715.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (B:N$BOXES) OPTIONAL MATCH (B)<-[:E$RELATED_TO]-(C:N$CHESTS) RETURN SUM(B.APPLE_COUNT + C.APPLE_COUNT) AS APPLE_COUNT , SUM(B.ORANGE_COUNT + C.ORANGE_COUNT) AS ORANGE_COUNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (c:N$CHESTS)-[r:E$RELATED_TO]->(b:N$BOXES) RETURN SUM(c.APPLE_COUNT + b.APPLE_COUNT) AS APPLE_COUNT, SUM(c.ORANGE_COUNT + b.ORANGE_COUNT) AS ORANGE_COUNT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (c:N$CHESTS)-[r:E$RELATED_TO]->(b:N$BOXES) RETURN SUM(b.APPLE_COUNT + c.APPLE_COUNT) AS APPLE_COUNT, SUM(b.ORANGE_COUNT + c.ORANGE_COUNT) AS ORANGE_COUNT
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (b:N$BOXES) OPTIONAL MATCH (b)<-[:E$RELATED_TO]-(c:N$CHESTS) RETURN SUM(b.APPLE_COUNT + c.APPLE_COUNT) AS APPLE_COUNT, SUM(b.ORANGE_COUNT + c.ORANGE_COUNT) AS ORANGE_COUNT
+
+
+========== FILE : leetcode/175.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$PERSON) OPTIONAL MATCH (n1:N$PERSON)-[e1:E$LIVE_IN]->(n2:N$ADDRESS) RETURN n1.FIRSTNAME, n1.LASTNAME, n2.CITY, n2.STATE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$PERSON) OPTIONAL MATCH (p:N$PERSON)-[l:E$LIVE_IN]->(a:N$ADDRESS) RETURN p.FIRSTNAME AS FIRSTNAME, p.LASTNAME AS LASTNAME, a.CITY AS CITY, a.STATE AS STATE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (p:N$PERSON) OPTIONAL MATCH (p)-[r:E$LIVE_IN]->(a:N$ADDRESS) RETURN p.FIRSTNAME AS FIRSTNAME, p.LASTNAME AS LASTNAME, a.CITY AS CITY, a.STATE AS STATE
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (p:N$PERSON) OPTIONAL MATCH (p)-[:E$LIVE_IN]->(a:N$ADDRESS) RETURN p.FIRSTNAME AS FIRSTNAME, p.LASTNAME AS LASTNAME, a.CITY AS CITY, a.STATE AS STATE
+
+
+========== FILE : leetcode/183.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$CUSTOMERS) WHERE NOT (n1)-[:E$HAS_ORDER]->(:N$ORDERS) RETURN n1.NAME AS CUSTOMERS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (c:N$CUSTOMERS) WHERE NOT EXISTS { MATCH (c)-[:E$HAS_ORDER]->(:N$ORDERS) } RETURN c.NAME AS CUSTOMERS
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMERS) WHERE NOT EXISTS { MATCH (c)-[:E$HAS_ORDER]->(:N$ORDERS) } RETURN c.NAME AS CUSTOMERS
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (c:N$CUSTOMERS) WHERE NOT EXISTS { MATCH (c)-[:E$HAS_ORDER]->(:N$ORDERS) } RETURN c.NAME AS CUSTOMERS
+
+
+========== FILE : leetcode/577.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$EMPLOYEE) OPTIONAL MATCH (n1)-[:E$HAS]->(n2:N$BONUS) WITH n1, n2 WHERE n2.BONUS < 1000 OR n2.BONUS IS NULL RETURN n1.NAME, n2.BONUS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (e:N$EMPLOYEE) OPTIONAL MATCH (e)-[:E$HAS]->(b:N$BONUS) WHERE b.BONUS < 1000 OR b.BONUS IS NULL RETURN e.NAME, b.BONUS
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE) OPTIONAL MATCH (e)-[r:E$HAS]->(b:N$BONUS) WHERE b.BONUS < 1000 OR b.BONUS IS NULL RETURN e.NAME, b.BONUS
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (n1:N$EMPLOYEE) OPTIONAL MATCH (n1)-[:E$HAS]->(n2:N$BONUS) WHERE n2.BONUS < 1000 OR n2.BONUS IS NULL RETURN n1.NAME, n2.BONUS
+
+
+========== FILE : leetcode/607.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$SALESPERSON)<-[O:E$ORDERS]-(:N$COMPANY) OPTIONAL MATCH (:N$SALESPERSON)<-[O]-(C:N$COMPANY) WITH C, O WHERE C.NAME = 'RED' WITH COLLECT(O.SALES_ID) AS SALES_RED MATCH (n1:N$SALESPERSON) WHERE NOT (n1.SALES_ID IN SALES_RED) RETURN DISTINCT n1.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4) ----------
+MATCH (p:N$SALESPERSON)<-[r:E$ORDERS]-(c:N$COMPANY) WHERE c.NAME = 'RED' WITH DISTINCT p.SALES_ID AS excluded_sales_ids MATCH (sp:N$SALESPERSON) WHERE NOT sp.SALES_ID IN excluded_sales_ids RETURN DISTINCT sp.NAME AS NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4o) ----------
+MATCH (s:N$SALESPERSON) WHERE NOT EXISTS { MATCH (s)<-[:E$ORDERS]-(c:N$COMPANY {NAME: 'RED'}) } RETURN DISTINCT s.NAME AS NAME
+
+---------- QUERY : 4 (index=3 | method=cot) ----------
+MATCH (c:N$COMPANY)-[o:E$ORDERS]->(s:N$SALESPERSON) WHERE c.NAME = 'RED' WITH DISTINCT s.SALES_ID AS redSalesIDs MATCH (sp:N$SALESPERSON) WHERE NOT sp.SALES_ID IN redSalesIDs RETURN DISTINCT sp.NAME AS NAME
+
+
+========== FILE : literature/1.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (ITM:N$ITM) MATCH (ITP:N$ITP)<-[:E$RELATED_TO]-(PUR:N$PUR) WHERE PUR.ODATE > 85 AND ITM.ITEMN = ITP.ITEMN AND ITM.ITEMN > 1 AND ITM.ITEMN < 20 RETURN DISTINCT ITM.ITEMN, PUR.VENDN
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (itm:N$ITM) WHERE itm.ITEMN > 1 AND itm.ITEMN < 20 MATCH (pur:N$PUR)-[:E$RELATED_TO]->(itp:N$ITP) WHERE pur.ODATE > 85 AND itp.ITEMN = itm.ITEMN RETURN itm.ITEMN, pur.VENDN
+
+
+========== FILE : literature/10.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (X:N$USER), (Y:N$PICTURE) WHERE X.CITY = 3 AND X.UID = Y.UID AND Y.SIZE > 1000000 WITH X, COUNT(*) AS CNT RETURN X.UID AS UID, X.UNAME, CNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (x:N$USER), (y:N$PICTURE) WHERE x.UID = y.UID AND x.CITY = 3 AND y.SIZE > 1000000 RETURN x.UID AS UID, x.UNAME AS UNAME, COUNT(*) AS CNT
+
+
+========== FILE : literature/11.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (X:N$USR), (U:N$PIC), (V:N$PIC), (W:N$PIC) WHERE X.USRUID = U.PICUID AND X.USRUID = V.PICUID AND X.USRUID = W.PICUID AND W.PICSIZE = V.PICSIZE AND U IS NOT NULL AND V IS NULL RETURN DISTINCT X.USRUID AS XID, X.USRNAME AS XNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (x:N$USR), (u:N$PIC), (v:N$PIC), (w:N$PIC) WHERE x.USRUID = u.PICUID AND x.USRUID = v.PICUID AND x.USRUID = w.PICUID AND w.PICSIZE = v.PICSIZE AND u.PICUID IS NOT NULL AND v.PICUID IS NULL RETURN DISTINCT x.USRUID AS XID, x.USRNAME AS XNAME
+
+
+========== FILE : literature/14.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (X:N$EMP)-[:E$WORK_AT]->(Y:N$DEPT) WHERE Y.LOC = 3 AND X.EMP = Y.MGR RETURN X.NAME AS XN
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (x:N$EMP)-[:E$WORK_AT]->(y:N$DEPT) WHERE y.LOC = 3 AND x.EMP = y.MGR RETURN x.NAME AS XN
+
+
+========== FILE : literature/3.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (ITP:N$ITP) WHERE ITP.NP > 1000 WITH DISTINCT ITP.ITEMNO, ITP.NP MATCH (ITM:N$ITM) WHERE ITP.ITEMNO = ITM.ITEMNO RETURN ITP.NP, ITM.TYPE, ITM.ITEMNO
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n1:N$ITP) WHERE n1.NP > 1000 WITH DISTINCT n1.ITEMNO AS ITN, n1.NP AS NP MATCH (n2:N$ITM) WHERE n2.ITEMNO = ITN RETURN NP, n2.TYPE AS TYPE, n2.ITEMNO AS ITEMNO
+
+
+========== FILE : literature/40.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (I:N$INSTRUCTOR)-[T:E$TEACHES]->(C:N$COURSE)-[:E$BELONGS_TO]->(D:N$DEPARTMENT) WITH D.DEPT_NAME, AVG(I.SALARY) AS AVG_SALARY, COUNT(DISTINCT I.SALARY) AS NUM_SALARY WHERE AVG_SALARY>50000 AND NUM_SALARY=4 RETURN D.DEPT_NAME, AVG_SALARY
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (course:N$COURSE)-[:E$BELONGS_TO]->(department:N$DEPARTMENT), (instructor:N$INSTRUCTOR)-[:E$WORK_AT]->(department), (instructor)-[:E$TEACHES]->(course) WITH department.DEPT_NAME AS dept_name, AVG(instructor.SALARY) AS avg_salary, COUNT(DISTINCT instructor.SALARY) AS distinct_salaries WHERE avg_salary > 50000 AND distinct_salaries = 4 RETURN dept_name, avg_salary
+
+
+========== FILE : literature/41.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (COURSE:N$COURSE)-[:E$BELONGS_TO]->(DEPT:N$DEPARTMENT)<-[:E$STUDY_AT]-(STUDENT:N$STUDENT)-[TAKES:E$TAKES]->(SECTION:N$SECTION) WHERE COURSE.COURSE_ID = TAKES.COURSE_ID AND TAKES.YEAR = SECTION.YEAR AND DEPT.BUILDING = SECTION.BUILDING WITH STUDENT.ID, DEPT.DEPT_NAME, COUNT(DEPT.DEPT_NAME) AS NUM_DEPT WHERE NUM_DEPT > 1 RETURN STUDENT.ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (student:N$STUDENT)-[studies:E$STUDY_AT]->(dept:N$DEPARTMENT)<-[belongs:E$BELONGS_TO]-(course:N$COURSE), (student)-[takes:E$TAKES]->(section:N$SECTION) WITH student, dept, COUNT(dept.DEPT_NAME) AS deptCount WHERE deptCount > 1 RETURN student.ID
+
+
+========== FILE : literature/43.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$STUDENT)-[TAKES:E$TAKES]->(S:N$SECTION)  WITH TAKES.ID, S.TIME_SLOT_ID, S.YEAR, COUNT(S.TIME_SLOT_ID) AS TIME_SLOT_IDS WHERE TIME_SLOT_IDS > 1 MATCH (STUDENT:N$STUDENT) WHERE STUDENT.ID = TAKES.ID WITH STUDENT.ID, STUDENT.NAME, COUNT(DISTINCT STUDENT.ID) AS DISTINCT_STUDENT_IDS WHERE DISTINCT_STUDENT_IDS > 2 RETURN STUDENT.ID, STUDENT.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STUDENT)-[:E$TAKES]->(sec:N$SECTION) WITH s, sec.TIME_SLOT_ID, sec.YEAR, COUNT(sec.TIME_SLOT_ID) AS timeSlotCount WHERE timeSlotCount > 1 WITH s, COUNT(DISTINCT s.ID) AS studentCount WHERE studentCount > 2 RETURN s.ID, s.NAME
+
+
+========== FILE : literature/44.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$INSTRUCTOR)-[TEACHES:E$TEACHES]->(:N$COURSE) WITH TEACHES.YEAR AS T, TEACHES.COURSE_ID, COUNT(TEACHES.ID) AS NUM_ID WHERE NUM_ID > 4 WITH T, SUM(T) AS SU RETURN SU
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (i:N$INSTRUCTOR)-[t:E$TEACHES]->(c:N$COURSE) WITH t.YEAR AS T, t.COURSE_ID AS COURSE_ID, COUNT(i.ID) AS InstructorCount WHERE InstructorCount > 4 WITH T, SUM(T) AS SU RETURN SU ORDER BY T
+
+
+========== FILE : literature/45.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$STUDENT)-[TAKES:E$TAKES]->(SECTION:N$SECTION) WHERE TAKES.YEAR = SECTION.YEAR WITH TAKES.ID, SECTION.TIME_SLOT_ID, TAKES.YEAR, COUNT(SECTION.TIME_SLOT_ID) AS TIME_SLOT_IDS WHERE TIME_SLOT_IDS > 4 MATCH (STUDENT:N$STUDENT) WHERE STUDENT.ID = TAKES.ID RETURN STUDENT.ID, STUDENT.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STUDENT)-[t:E$TAKES]->(sec:N$SECTION) WITH s, sec.TIME_SLOT_ID AS timeSlotId, t.YEAR AS year, COUNT(sec.TIME_SLOT_ID) AS countTimeSlots WHERE countTimeSlots > 4 MATCH (s:N$STUDENT) RETURN DISTINCT s.ID AS ID, s.NAME AS NAME
+
+
+========== FILE : literature/5.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (ITP:N$ITP) WHERE EXISTS { MATCH (ITL:N$ITL) WHERE ITL.ITEMN = ITP.ITEMN AND ITL.WKCEN = 468 AND ITL.LOCAN = 0 } RETURN ITP.ITEMN, ITP.PONUM
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n1:N$ITP) WHERE EXISTS { MATCH (n2:N$ITL) WHERE n1.ITEMN = n2.ITEMN AND n2.WKCEN = 468 AND n2.LOCAN = 0 } RETURN n1.ITEMN AS ITEMN, n1.PONUM AS PONUM
+
+
+========== FILE : literature/50.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (A:N$FLIGHTS) WITH A.ORIGIN_CITY, MAX(A.ACTUAL_TIME) AS MAX_TIME MATCH (F:N$FLIGHTS) WHERE F.ORIGIN_CITY = A.ORIGIN_CITY AND F.ACTUAL_TIME = MAX_TIME RETURN DISTINCT F.ORIGIN_CITY, F.DEST_CITY, F.ACTUAL_TIME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (f:N$FLIGHTS) WITH f.ORIGIN_CITY AS origin_city, MAX(f.ACTUAL_TIME) AS max_time MATCH (f2:N$FLIGHTS) WHERE f2.ORIGIN_CITY = origin_city AND f2.ACTUAL_TIME = max_time RETURN DISTINCT f2.ORIGIN_CITY, f2.DEST_CITY, f2.ACTUAL_TIME
+
+
+========== FILE : literature/52.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (C:N$COURSE)-[:E$BELONGS_TO]->(D:N$DEPARTMENT)<-[:E$WORK_AT]-(I:N$INSTRUCTOR) WITH D.DEPT_NAME, SUM(I.SALARY) AS SUM_SALARY, MAX(I.SALARY) AS MAX_SALARY WHERE SUM_SALARY>100 AND MAX_SALARY<75 RETURN D.DEPT_NAME, SUM_SALARY
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COURSE)-[:E$BELONGS_TO]->(d:N$DEPARTMENT)<-[:E$WORK_AT]-(i:N$INSTRUCTOR) WITH d.DEPT_NAME AS deptName, SUM(i.SALARY) AS totalSalary, MAX(i.SALARY) AS maxSalary WHERE totalSalary > 100 AND maxSalary < 75 RETURN deptName, totalSalary
+
+
+========== FILE : literature/53.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$INSTRUCTOR)-[T:E$TEACHES]->(C:N$COURSE)-[:E$BELONGS_TO]->(D:N$DEPARTMENT) WITH D.DEPT_NAME, SUM(D.BUDGET) AS SUM_BUDGET, COUNT(D.BUDGET) AS NUM_BUDGET WHERE SUM_BUDGET>100000 AND NUM_BUDGET>10 RETURN D.DEPT_NAME, SUM_BUDGET
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (course:N$COURSE)-[:E$BELONGS_TO]->(department:N$DEPARTMENT), (instructor:N$INSTRUCTOR)-[:E$TEACHES]->(course) WITH department.DEPT_NAME AS deptName, SUM(department.BUDGET) AS totalBudget, COUNT(department.BUDGET) AS budgetCount WHERE totalBudget > 100000 AND budgetCount > 10 RETURN deptName, totalBudget
+
+
+========== FILE : literature/54.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (I:N$INSTRUCTOR)-[T:E$TEACHES]->(C:N$COURSE)-[:E$BELONGS_TO]->(D:N$DEPARTMENT) WITH D.DEPT_NAME, AVG(I.SALARY) AS AVG_SALARY, COUNT(DISTINCT I.SALARY) AS NUM_SALARY WHERE AVG_SALARY>50000 AND NUM_SALARY=4 RETURN D.DEPT_NAME, AVG_SALARY
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COURSE)-[:E$BELONGS_TO]->(d:N$DEPARTMENT), (i:N$INSTRUCTOR)-[:E$TEACHES]->(c), (i)-[:E$WORK_AT]->(d) WITH d.DEPT_NAME AS deptName, AVG(i.SALARY) AS avgSalary, COUNT(DISTINCT i.SALARY) AS salaryCount WHERE avgSalary > 50000 AND salaryCount = 4 RETURN deptName, avgSalary
+
+
+========== FILE : literature/55.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (C:N$COURSE)-[:E$BELONGS_TO]->(D:N$DEPARTMENT), (:N$INSTRUCTOR)-[T:E$TEACHES]->(:N$COURSE) WHERE D.BUDGET = T.YEAR + 4 WITH T.SEMESTER, SUM(C.CREDITS) AS SUM_CREDITS, AVG(C.CREDITS) AS AVG_CREDITS, COUNT(D.BUILDING) AS NUM_BUILDING WHERE AVG_CREDITS>2 AND NUM_BUILDING=2 RETURN T.SEMESTER, SUM_CREDITS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d:N$DEPARTMENT)<-[:E$BELONGS_TO]-(c:N$COURSE)<-[t:E$TEACHES]-(t:N$INSTRUCTOR) WHERE d.BUDGET = t.YEAR + 4 WITH t.SEMESTER AS semester, SUM(c.CREDITS) AS total_credits, AVG(c.CREDITS) AS avg_credits, COUNT(DISTINCT d.BUILDING) AS building_count WHERE avg_credits > 2 AND building_count = 2 RETURN semester, total_credits
+
+
+========== FILE : literature/56.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (D:N$DEPARTMENT)<-[:E$STUDY_AT]-(STUDENT:N$STUDENT)-[TAKES:E$TAKES]->(SECTION:N$SECTION) WHERE TAKES.YEAR = SECTION.YEAR WITH STUDENT.ID, D.DEPT_NAME, COUNT(D.DEPT_NAME) AS NUM_DEPT WHERE NUM_DEPT > 1 RETURN STUDENT.ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (course:N$COURSE)-[:E$BELONGS_TO]->(dept:N$DEPARTMENT), (student:N$STUDENT)-[:E$STUDY_AT]->(dept), (student)-[:E$TAKES]->(section:N$SECTION) WITH student.ID AS ID, dept.DEPT_NAME AS DEPT_NAME, COUNT(dept.DEPT_NAME) AS dept_count WHERE dept_count > 1 RETURN ID
+
+
+========== FILE : literature/58.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$STUDENT)-[TAKES:E$TAKES]->(S:N$SECTION) WITH TAKES.ID, S.TIME_SLOT_ID, S.YEAR, COUNT(S.TIME_SLOT_ID) AS NUM_TIME_SLOT_ID WHERE NUM_TIME_SLOT_ID > 1 MATCH (STUDENT:N$STUDENT) WHERE STUDENT.ID = TAKES.ID WITH STUDENT.ID, STUDENT.NAME, COUNT(DISTINCT STUDENT.ID) AS NUM_IDS WHERE NUM_IDS > 2 RETURN STUDENT.ID, STUDENT.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STUDENT)-[t:E$TAKES]->(sec:N$SECTION) WITH s, sec.TIME_SLOT_ID, sec.YEAR, COUNT(sec.TIME_SLOT_ID) AS time_slot_count WHERE time_slot_count > 1 WITH s, COUNT(DISTINCT s.ID) AS student_count WHERE student_count > 2 RETURN s.ID, s.NAME
+
+
+========== FILE : literature/63.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$STUDENT)-[TAKES:E$TAKES]->(SECTION:N$SECTION) WHERE TAKES.YEAR = SECTION.YEAR WITH TAKES.ID, SECTION.TIME_SLOT_ID, TAKES.YEAR, COUNT(DISTINCT SECTION.TIME_SLOT_ID) AS DISTINCT_TIME_SLOT_IDS WHERE DISTINCT_TIME_SLOT_IDS > 4 MATCH (STUDENT:N$STUDENT) WHERE STUDENT.ID = TAKES.ID RETURN DISTINCT STUDENT.ID, STUDENT.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (student:N$STUDENT)-[:E$TAKES]->(section:N$SECTION) WITH student, section.YEAR AS year, COUNT(DISTINCT section.TIME_SLOT_ID) AS time_slot_count WHERE time_slot_count > 4 MATCH (student)-[:E$STUDY_AT]->(department:N$DEPARTMENT) RETURN DISTINCT student.ID AS ID, student.NAME AS NAME
+
+
+========== FILE : literature/8.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (X:N$EMP)-[:E$WORK_AT]->(Y:N$DEPT) WHERE Y.LOC = 3 AND X.EMP = Y.MGR RETURN X.NAME AS XN
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (x:N$EMP)-[r:E$WORK_AT]->(d:N$DEPT {LOC: 3}) WHERE x.EMP = d.MGR RETURN x.NAME AS XN
+
+
+========== FILE : mediator/data/01_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$MEMBER {MNAME: '1'}) RETURN n.ADDRESS AS ADDRESS, n.CITY AS CITY, n.STATE AS STATE, n.ZIPCODE AS ZIPCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (m:N$MEMBER) WHERE m.MNAME = '1' RETURN m.ADDRESS, m.CITY, m.STATE, m.ZIPCODE
+
+
+========== FILE : mediator/data/01_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$MEMBER {MNAME: '1'})-[:E$MEMBER_ADDRESS]->(n:N$ADDRESS) RETURN n.ADDRESS AS ADDRESS, n.CITY AS CITY, n.STATE AS STATE, n.ZIPCODE AS ZIPCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (member:N$MEMBER {MNAME: '1'})-[:E$MEMBER_ADDRESS]->(address:N$ADDRESS) RETURN address.ADDRESS, address.CITY, address.STATE, address.ZIPCODE
+
+
+========== FILE : mediator/data/02_004.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMPLOYEE {EID: 1})-[:E$EMPLOYEE_EMAIL]->(n:N$EMAIL) RETURN n.WORK_EMAIL AS WORK_EMAIL, n.PERSONAL_EMAIL AS PERSONAL_EMAIL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EID: 1})-[:E$EMPLOYEE_EMAIL]->(email:N$EMAIL) RETURN email.WORK_EMAIL, email.PERSONAL_EMAIL
+
+
+========== FILE : mediator/data/02_004.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EID: 1}) RETURN n.WORK_EMAIL AS WORK_EMAIL, n.PERSONAL_EMAIL AS PERSONAL_EMAIL
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e1:N$EMPLOYEE {EID: 1}) RETURN e1.WORK_EMAIL, e1.PERSONAL_EMAIL
+
+
+========== FILE : mediator/data/02_007.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PROJECT {PNAME: '1'})-[:E$PROJ_EMP]->(n:N$EMPLOYEE) RETURN n.ENAME AS ENAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (project:N$PROJECT)-[:E$PROJ_EMP]->(employee:N$EMPLOYEE) WHERE project.PNAME = '1' RETURN employee.ENAME
+
+
+========== FILE : mediator/data/02_007.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PROJECT {PNAME: '1'})-[:E$PROJ_EMP]->(n:N$EMPLOYEE) RETURN n.ENAME AS ENAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (p:N$PROJECT {PNAME: '1'})-[:E$PROJ_EMP]->(e:N$EMPLOYEE) RETURN e.ENAME
+
+
+========== FILE : mediator/data/03_003.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.PHONENUMBER AS PHONENUMBER
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE)-[r:E$EMPLOYEE_EMPLOYEEIDENTIFICATION]->(id:N$EMPLOYEEIDENTIFICATION) WHERE e.EMPLOYEENUMBER = 1 RETURN e.PHONENUMBER
+
+
+========== FILE : mediator/data/03_003.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.PHONENUMBER AS PHONENUMBER
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN e.PHONENUMBER
+
+
+========== FILE : mediator/data/03_005.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMPLOYEE {EMPLOYEENUMBER: 1})-[:E$EMPLOYEE_EMPLOYEEIDENTIFICATION]->(n:N$EMPLOYEEIDENTIFICATION) RETURN n.VOICEPRINT AS VOICEPRINT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1})-[:E$EMPLOYEE_EMPLOYEEIDENTIFICATION]->(i:N$EMPLOYEEIDENTIFICATION) RETURN i.VOICEPRINT
+
+
+========== FILE : mediator/data/03_005.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.VOICEPRINT AS VOICEPRINT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN e.VOICEPRINT
+
+
+========== FILE : mediator/data/04_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN e.NAME
+
+
+========== FILE : mediator/data/04_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN e.NAME
+
+
+========== FILE : mediator/data/04_005.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN n.VOICEPRINT AS VOICEPRINT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1}) RETURN e.VOICEPRINT
+
+
+========== FILE : mediator/data/04_005.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMPLOYEE {EMPLOYEENUMBER: 1})-[:E$EMPLOYEE_EMPLOYEEIDENTIFICATION]->(n:N$EMPLOYEEIDENTIFICATION) RETURN n.VOICEPRINT AS VOICEPRINT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE {EMPLOYEENUMBER: 1})-[rel:E$EMPLOYEE_EMPLOYEEIDENTIFICATION]->(eid:N$EMPLOYEEIDENTIFICATION) RETURN eid.VOICEPRINT
+
+
+========== FILE : mediator/data/05_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {FIRSTNAME: '1'}) RETURN n.CUSTOMERID AS CUSTOMERID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER) WHERE c.FIRSTNAME = 1 RETURN c.CUSTOMERID
+
+
+========== FILE : mediator/data/05_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {FIRSTNAME: 1}) RETURN n.CUSTOMERID AS CUSTOMERID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {FIRSTNAME: 1})-[:E$HAS]->(a:N$ACCOUNT) RETURN c.CUSTOMERID
+
+
+========== FILE : mediator/data/05_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ACCOUNT {CUSTOMERID_FK: 1}) RETURN n.ACCOUNTID AS ACCOUNTID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {CUSTOMERID: 1})-[:E$HAS]->(a:N$ACCOUNT) RETURN a.ACCOUNTID
+
+
+========== FILE : mediator/data/05_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ACCOUNT {CUSTOMERID_FK: 1}) RETURN n.ACCOUNTID AS ACCOUNTID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {CUSTOMERID: 1})-[:E$HAS]->(a:N$ACCOUNT) RETURN a.ACCOUNTID
+
+
+========== FILE : mediator/data/05_003.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ACCOUNT {CUSTOMERID_FK: 1}) RETURN n.BALANCE AS BALANCE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (customer:N$CUSTOMER {CUSTOMERID: 1})-[has:E$HAS]->(account:N$ACCOUNT) RETURN account.BALANCE
+
+
+========== FILE : mediator/data/05_003.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {CUSTOMERID: 1}) RETURN n.BALANCE AS BALANCE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER)-[r:E$HAS]->(a:N$ACCOUNT) WHERE c.CUSTOMERID = 1 RETURN c.BALANCE AS BALANCE
+
+
+========== FILE : mediator/data/06_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {FIRSTNAME: 1}) RETURN n.CUSTOMERID AS CUSTOMERID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$CUSTOMER {FIRSTNAME: 1}) RETURN n.CUSTOMERID
+
+
+========== FILE : mediator/data/06_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {FNAME: 1}) RETURN n.CUSTOMERID AS CUSTOMERID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$CUSTOMER) WHERE n.FNAME = 1 RETURN n.CUSTOMERID
+
+
+========== FILE : mediator/data/06_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {CUSTOMERID: 1}) RETURN n.FIRSTNAME AS FIRSTNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$CUSTOMER {CUSTOMERID: 1}) RETURN n.FIRSTNAME
+
+
+========== FILE : mediator/data/06_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {CUSTOMERID: 1}) RETURN n.FNAME AS FNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$CUSTOMER {CUSTOMERID: 1}) RETURN n.FNAME AS FIRSTNAME
+
+
+========== FILE : mediator/data/07_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {NAME: 1}) RETURN n.CUSTOMERPOID AS CUSTOMERPOID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (customer:N$CUSTOMER {NAME: 1}) RETURN customer.CUSTOMERPOID
+
+
+========== FILE : mediator/data/07_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CUSTOMER {NAME: 1}) RETURN n.CUSTOMERPOID AS CUSTOMERPOID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (customer:N$CUSTOMER)-[holds:E$HOLDS]->(policy:N$POLICY) WHERE customer.NAME = 1 RETURN customer.CUSTOMERPOID
+
+
+========== FILE : mediator/data/07_003.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$CUSTOMER {NAME: 1})-[:E$HOLDS]->(n:N$POLICY) RETURN n.POLICYID AS POLICYID, n.AMOUNT AS AMOUNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {NAME: 1})-[:E$HOLDS]->(p:N$POLICY) RETURN p.POLICYID AS POLICYID, p.AMOUNT AS AMOUNT
+
+
+========== FILE : mediator/data/07_003.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$CUSTOMER {NAME: 1})-[:E$HOLDS]->(n:N$POLICY) RETURN n.POLICYID AS POLICYID, n.AMOUNT AS AMOUNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {NAME: 1})-[:E$HOLDS]->(p:N$POLICY) RETURN p.POLICYID, p.AMOUNT
+
+
+========== FILE : mediator/data/08_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$ADDRESS {AID: 1})-[:E$ADDRESS_STATE]->(n2:N$STATE) RETURN n1.STREET AS STREET, n1.CITY AS CITY, n2.NAME AS NAME, n1.COUNTRYCODE AS COUNTRYCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (a:N$ADDRESS)-[r:E$ADDRESS_STATE]->(s:N$STATE) WHERE a.AID = 1 RETURN a.STREET AS STREET, a.CITY AS CITY, s.NAME AS NAME, a.COUNTRYCODE AS COUNTRYCODE
+
+
+========== FILE : mediator/data/08_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$ADDRESS {AID: 1})-[:E$ADDRESS_STATE]->(n2:N$STATE) RETURN n1.STREET AS STREET, n1.CITY AS CITY, n2.NAME AS NAME, n1.COUNTRYCODE AS COUNTRYCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (a:N$ADDRESS {AID: 1})-[:E$ADDRESS_STATE]->(s:N$STATE) RETURN a.STREET, a.CITY, s.NAME, a.COUNTRYCODE
+
+
+========== FILE : mediator/data/08_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STATE {STATECODE: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STATE {STATECODE: 1}) RETURN s.NAME
+
+
+========== FILE : mediator/data/08_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STATE {STATECODE: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STATE {STATECODE: 1}) RETURN s.NAME
+
+
+========== FILE : mediator/data/09_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STATE {STATECODE: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$STATE {STATECODE: 1}) RETURN n.NAME
+
+
+========== FILE : mediator/data/09_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STATE {STATECODE: 1}) RETURN n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$STATE) WHERE s.STATECODE = 1 RETURN s.NAME
+
+
+========== FILE : mediator/data/09_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$ADDRESS {ADDRESSID: 1})-[:E$ADDRESS_STATE]->(n2:N$STATE) RETURN n1.STREET AS STREET, n1.CITY AS CITY, n2.NAME AS NAME, n1.ZIPCODE AS ZIPCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (a:N$ADDRESS {ADDRESSID: 1})-[:E$ADDRESS_STATE]->(s:N$STATE) RETURN a.STREET, a.CITY, s.NAME, a.ZIPCODE
+
+
+========== FILE : mediator/data/09_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$ADDRESS {ADDRESSID: 1})-[:E$ADDRESS_STATE]->(n2:N$STATE) RETURN n1.STREET AS STREET, n1.CITY AS CITY, n2.NAME AS NAME, n1.ZIPCODE AS ZIPCODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (a:N$ADDRESS {ADDRESSID: 1})-[:E$ADDRESS_STATE]->(s:N$STATE) RETURN a.STREET, a.CITY, s.NAME, a.ZIPCODE
+
+
+========== FILE : mediator/data/10_003.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$INVOICES {INVOICEID: 1})-[:E$INVOICES_CUSTOMERS]->(n:N$CUSTOMERS) RETURN n.CITYID AS CITYID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (i:N$INVOICES {INVOICEID: 1})-[:E$INVOICES_CUSTOMERS]->(c:N$CUSTOMERS) RETURN c.CITYID
+
+
+========== FILE : mediator/data/10_003.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$INVOICES {INVOICEID: 1})-[:E$INVOICES_CUSTOMERS]->(n:N$CUSTOMERS) RETURN n.CITYID AS CITYID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (i:N$INVOICES {INVOICEID: 1})-[:E$INVOICES_CUSTOMERS]->(c:N$CUSTOMERS) RETURN c.CITYID
+
+
+========== FILE : mediator/data/10_004.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$INVOICES {INVOICEID: 1}) RETURN n.INVOICEDATE AS INVOICEDATE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (i:N$INVOICES)-[e:E$INVOICES_CUSTOMERS]->(c:N$CUSTOMERS) WHERE i.INVOICEID = 1 RETURN i.INVOICEDATE
+
+
+========== FILE : mediator/data/10_004.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$INVOICES {INVOICEID: 1}) RETURN n.INVOICEDATE AS INVOICEDATE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n: N$INVOICES {INVOICEID: 1}) RETURN n.INVOICEDATE
+
+
+========== FILE : mediator/data/11_018.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$IDENTITIES {IDENTITIES_ID: 1}) RETURN n.IDENTITIES_USER_ID AS IDENTITIES_USER_ID, n.IDENTITIES_PROVIDER AS IDENTITIES_PROVIDER, n.IDENTITIES_TOKEN AS IDENTITIES_TOKEN
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (identity:N$IDENTITIES {IDENTITIES_ID: 1})-[rel:E$IDENTITIES2USERS]->(user:N$USERS) RETURN identity.IDENTITIES_USER_ID AS user_id, identity.IDENTITIES_PROVIDER AS provider, identity.IDENTITIES_TOKEN AS token
+
+
+========== FILE : mediator/data/11_018.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$IDENTITIES {IDENTITIES_ID: 1}) RETURN n.IDENTITIES_USER_ID AS IDENTITIES_USER_ID, n.IDENTITIES_PROVIDER AS IDENTITIES_PROVIDER, n.IDENTITIES_TOKEN AS IDENTITIES_TOKEN
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (identity:N$IDENTITIES {IDENTITIES_ID: 1})-[:E$IDENTITIES2USERS]->(user:N$USERS) RETURN identity.IDENTITIES_USER_ID AS IDENTITIES_USER_ID, identity.IDENTITIES_PROVIDER AS IDENTITIES_PROVIDER, identity.IDENTITIES_TOKEN AS IDENTITIES_TOKEN
+
+
+========== FILE : mediator/data/11_027.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$LABORATORIES {LABORATORIES_ID: 1}) RETURN n.LABORATORIES_UPDATED_AT AS LABORATORIES_UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (lab:N$LABORATORIES {LABORATORIES_ID: 1}) RETURN lab.LABORATORIES_UPDATED_AT
+
+
+========== FILE : mediator/data/11_027.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$LABORATORIES {LABORATORIES_ID: 1}) RETURN n.LABORATORIES_UPDATED_AT AS LABORATORIES_UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (lab:N$LABORATORIES {LABORATORIES_ID: 1}) RETURN lab.LABORATORIES_UPDATED_AT
+
+
+========== FILE : mediator/data/11_037.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$POLICIES {POLICIES_ID: 1}) RETURN n.POLICIES_USER_ID AS POLICIES_USER_ID, n.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, n.POLICIES_DEFINITION AS POLICIES_DEFINITION, n.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, n.POLICIES_NAME AS POLICIES_NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (policy:N$POLICIES {POLICIES_ID: 1}) MATCH (policy)-[:E$POLICIES2USERS1]->(user:N$USERS) MATCH (policy)-[:E$POLICIES2USERS2]->(granter:N$USERS) RETURN user.USERS_ID AS POLICIES_USER_ID, granter.USERS_ID AS POLICIES_GRANTER_ID, policy.POLICIES_DEFINITION AS POLICIES_DEFINITION, policy.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, policy.POLICIES_NAME AS POLICIES_NAME
+
+
+========== FILE : mediator/data/11_037.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$POLICIES {POLICIES_ID: 1}) RETURN n.POLICIES_USER_ID AS POLICIES_USER_ID, n.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, n.POLICIES_DEFINITION AS POLICIES_DEFINITION, n.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, n.POLICIES_NAME AS POLICIES_NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (p:N$POLICIES {POLICIES_ID: 1}) RETURN p.POLICIES_USER_ID AS POLICIES_USER_ID, p.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, p.POLICIES_DEFINITION AS POLICIES_DEFINITION, p.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, p.POLICIES_NAME AS POLICIES_NAME
+
+
+========== FILE : mediator/data/11_073.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$POLICIES)-[:E$POLICIES2USERS1]->(:N$USERS {USERS_ID: 1}) RETURN n.POLICIES_ID AS POLICIES_ID, n.POLICIES_USER_ID AS POLICIES_USER_ID, n.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, n.POLICIES_DEFINITION AS POLICIES_DEFINITION, n.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, n.POLICIES_NAME AS POLICIES_NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (p:N$POLICIES)-[:E$POLICIES2USERS1]->(u:N$USERS) WHERE u.USERS_ID = 1 RETURN p.POLICIES_ID AS POLICIES_ID, p.POLICIES_USER_ID AS POLICIES_USER_ID, p.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, p.POLICIES_DEFINITION AS POLICIES_DEFINITION, p.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, p.POLICIES_NAME AS POLICIES_NAME
+
+
+========== FILE : mediator/data/11_073.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$POLICIES)-[:E$POLICIES2USERS1]->(:N$USERS {USERS_ID: 1}) RETURN n.POLICIES_ID AS POLICIES_ID, n.POLICIES_USER_ID AS POLICIES_USER_ID, n.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, n.POLICIES_DEFINITION AS POLICIES_DEFINITION, n.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, n.POLICIES_NAME AS POLICIES_NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (p:N$POLICIES)-[e1:E$POLICIES2USERS1]->(u:N$USERS) WHERE u.USERS_ID = 1 RETURN p.POLICIES_ID AS POLICIES_ID, p.POLICIES_USER_ID AS POLICIES_USER_ID, p.POLICIES_GRANTER_ID AS POLICIES_GRANTER_ID, p.POLICIES_DEFINITION AS POLICIES_DEFINITION, p.POLICIES_DELEGABLE AS POLICIES_DELEGABLE, p.POLICIES_NAME AS POLICIES_NAME
+
+
+========== FILE : mediator/data/11_079.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$SUBSCRIBERS)-[:E$SUBSCRIBERS2USERS {TGT: 1}]->(n3:N$USERS)<-[:E$FILTERS2USERS]-(n2:N$FILTERS) RETURN n1.SUBSCRIBERS_ID AS SUBSCRIBERS_ID, n1.SUBSCRIBERS_USER_ID AS SUBSCRIBERS_USER_ID, n1.SUBSCRIBERS_NAME AS SUBSCRIBERS_NAME, n1.SUBSCRIBERS_URL AS SUBSCRIBERS_URL, n1.SUBSCRIBERS_FIELDS AS SUBSCRIBERS_FIELDS, n1.SUBSCRIBERS_LAST_RUN_AT AS SUBSCRIBERS_LAST_RUN_AT, n1.SUBSCRIBERS_URL_USER AS SUBSCRIBERS_URL_USER, n1.SUBSCRIBERS_URL_PASSWORD AS SUBSCRIBERS_URL_PASSWORD
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS {USERS_ID: 1})<-[:E$SUBSCRIBERS2USERS]-(s:N$SUBSCRIBERS) RETURN s.SUBSCRIBERS_ID, s.SUBSCRIBERS_USER_ID, s.SUBSCRIBERS_NAME, s.SUBSCRIBERS_URL, s.SUBSCRIBERS_FIELDS, s.SUBSCRIBERS_LAST_RUN_AT, s.SUBSCRIBERS_URL_USER, s.SUBSCRIBERS_URL_PASSWORD
+
+
+========== FILE : mediator/data/11_079.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$SUBSCRIBERS)-[:E$SUBSCRIBERS2USERS {TGT: 1}]->(:N$USERS) RETURN n.SUBSCRIBERS_ID AS SUBSCRIBERS_ID, n.SUBSCRIBERS_USER_ID AS SUBSCRIBERS_USER_ID, n.SUBSCRIBERS_NAME AS SUBSCRIBERS_NAME, n.SUBSCRIBERS_URL AS SUBSCRIBERS_URL, n.SUBSCRIBERS_FIELDS AS SUBSCRIBERS_FIELDS, n.SUBSCRIBERS_LAST_RUN_AT AS SUBSCRIBERS_LAST_RUN_AT, n.SUBSCRIBERS_URL_USER AS SUBSCRIBERS_URL_USER, n.SUBSCRIBERS_URL_PASSWORD AS SUBSCRIBERS_URL_PASSWORD
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (s:N$SUBSCRIBERS)-[:E$SUBSCRIBERS2USERS {TGT: 1}]->(u:N$USERS) RETURN s.SUBSCRIBERS_ID, s.SUBSCRIBERS_USER_ID, s.SUBSCRIBERS_NAME, s.SUBSCRIBERS_URL, s.SUBSCRIBERS_FIELDS, s.SUBSCRIBERS_LAST_RUN_AT, s.SUBSCRIBERS_URL_USER, s.SUBSCRIBERS_URL_PASSWORD
+
+
+========== FILE : mediator/data/12_001.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$COURSES {ID: 1})-[:E$COURSES_LOCATIONS]->(n2:N$LOCATIONS) RETURN n1.TITLE AS TITLE, n1.DESCRIPTION AS DESCRIPTION, n1.PRICE AS PRICE, n1.COACH_ID AS COACH_ID, n1.SPORT AS SPORT, n1.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n2.ADDRESS AS ADDRESS, n2.LATITUDE AS LATITUDE, n2.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (course:N$COURSES {ID: 1})  OPTIONAL MATCH (course)-[r1:E$COURSES_LOCATIONS]->(location:N$LOCATIONS) RETURN course.TITLE AS TITLE, course.DESCRIPTION AS DESCRIPTION, course.PRICE AS PRICE, course.COACH_ID AS COACH_ID, course.SPORT AS SPORT, course.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, location.ADDRESS AS ADDRESS, location.LATITUDE AS LATITUDE, location.LONGITUDE AS LONGITUDE
+
+
+========== FILE : mediator/data/12_001.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$COURSES {ID: 1}) RETURN n.TITLE AS TITLE, n.DESCRIPTION AS DESCRIPTION, n.PRICE AS PRICE, n.COACH_ID AS COACH_ID, n.SPORT AS SPORT, n.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n.ADDRESS AS ADDRESS, n.LATITUDE AS LATITUDE, n.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COURSES)-[:E$COURSES_USERS]->(u:N$USERS) WHERE c.ID = 1 RETURN c.TITLE AS Title, c.DESCRIPTION AS Description, c.PRICE AS Price, c.COACH_ID AS CoachId, c.SPORT AS Sport, c.MAX_PARTICIPANTS AS MaxParticipants, c.ADDRESS AS Address, c.LATITUDE AS Latitude, c.LONGITUDE AS Longitude
+
+
+========== FILE : mediator/data/12_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n2:N$LOCATIONS)<-[:E$COURSES_LOCATIONS]-(n1:N$COURSES)-[:E$COURSES_USERS]->(:N$USERS {ID: 1}) RETURN n1.TITLE AS TITLE, n1.DESCRIPTION AS DESCRIPTION, n1.PRICE AS PRICE, n1.SPORT AS SPORT, n1.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n2.ADDRESS AS ADDRESS, n2.LATITUDE AS LATITUDE, n2.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS {ID: 1})<-[:E$COURSES_USERS]-(c:N$COURSES) MATCH (c)-[:E$COURSES_LOCATIONS]->(loc:N$LOCATIONS) RETURN c.TITLE AS Title, c.DESCRIPTION AS Description, c.PRICE AS Price, c.SPORT AS Sport, c.MAX_PARTICIPANTS AS MaxParticipants, loc.ADDRESS AS Address, loc.LATITUDE AS Latitude, loc.LONGITUDE AS Longitude
+
+
+========== FILE : mediator/data/12_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$COURSES)-[:E$COURSES_USERS]->(:N$USERS {ID: 1}) RETURN n.TITLE AS TITLE, n.DESCRIPTION AS DESCRIPTION, n.PRICE AS PRICE, n.SPORT AS SPORT, n.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n.ADDRESS AS ADDRESS, n.LATITUDE AS LATITUDE, n.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COURSES)-[e:E$COURSES_USERS]->(u:N$USERS) WHERE u.ID = 1 RETURN c.TITLE, c.DESCRIPTION, c.PRICE, c.SPORT, c.MAX_PARTICIPANTS, c.ADDRESS AS ADDRESS, c.LATITUDE AS LATITUDE, c.LONGITUDE AS LONGITUDE
+
+
+========== FILE : mediator/data/12_019.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n2:N$LOCATIONS)<-[:E$COURSES_LOCATIONS]-(n1:N$COURSES)-[:E$COURSES_USERS]->(:N$USERS {ID: 1}) RETURN n1.ID AS ID, n1.TITLE AS TITLE, n1.DESCRIPTION AS DESCRIPTION, n1.PRICE AS PRICE, n1.COACH_ID AS COACH_ID, n1.SPORT AS SPORT, n1.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n2.ADDRESS AS ADDRESS, n2.LATITUDE AS LATITUDE, n2.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS {ID: 1})<-[:E$COURSES_USERS]-(c:N$COURSES) MATCH (c)-[:E$COURSES_LOCATIONS]->(l:N$LOCATIONS) RETURN c.ID, c.TITLE, c.DESCRIPTION, c.PRICE, c.COACH_ID, c.SPORT, c.MAX_PARTICIPANTS, c.LOCATION_ID AS ADDRESS, l.LATITUDE AS LATITUDE, l.LONGITUDE AS LONGITUDE
+
+
+========== FILE : mediator/data/12_019.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$COURSES)-[:E$COURSES_USERS]->(:N$USERS {ID: 1}) RETURN n.ID AS ID, n.TITLE AS TITLE, n.DESCRIPTION AS DESCRIPTION, n.PRICE AS PRICE, n.COACH_ID AS COACH_ID, n.SPORT AS SPORT, n.MAX_PARTICIPANTS AS MAX_PARTICIPANTS, n.ADDRESS AS ADDRESS, n.LATITUDE AS LATITUDE, n.LONGITUDE AS LONGITUDE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COURSES)-[e1:E$COURSES_USERS]->(u:N$USERS {ID: 1}) RETURN c.ID AS CourseID, c.TITLE AS Title, c.DESCRIPTION AS Description, c.PRICE AS Price, c.COACH_ID AS CoachID, c.SPORT AS Sport, c.MAX_PARTICIPANTS AS MaxParticipants, c.ADDRESS AS Address, c.LATITUDE AS Latitude, c.LONGITUDE AS Longitude
+
+
+========== FILE : mediator/data/13_031.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$REGISTRATIONS {ID: 1}) RETURN n.USER_ID AS USER_ID, n.EMAIL AS EMAIL, n.FIRST_NAME AS FIRST_NAME, n.LAST_NAME AS LAST_NAME, n.ADDRESS AS ADDRESS, n.ADDRESS2 AS ADDRESS2, n.CITY AS CITY, n.STATE AS STATE, n.ZIP AS ZIP, n.PHONE_NUMBER AS PHONE_NUMBER, n.PROFESSION AS PROFESSION, n.EMPLOYER AS EMPLOYER, n.EDUCATION AS EDUCATION, n.ABOUT2030 AS ABOUT2030
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (r:N$REGISTRATIONS {ID: 1})-[e:E$REGISTRATIONS2USERS]->(u:N$USERS) RETURN r.USER_ID AS USER_ID, r.EMAIL AS EMAIL, r.FIRST_NAME AS FIRST_NAME, r.LAST_NAME AS LAST_NAME, r.ADDRESS AS ADDRESS, r.ADDRESS2 AS ADDRESS2, r.CITY AS CITY, r.STATE AS STATE, r.ZIP AS ZIP, r.PHONE_NUMBER AS PHONE_NUMBER, r.PROFESSION AS PROFESSION, r.EMPLOYER AS EMPLOYER, r.EDUCATION AS EDUCATION, r.ABOUT2030 AS ABOUT2030
+
+
+========== FILE : mediator/data/13_031.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$REGISTRATIONS {ID: 1}) RETURN n.USER_ID AS USER_ID, n.EMAIL AS EMAIL, n.FIRST_NAME AS FIRST_NAME, n.LAST_NAME AS LAST_NAME, n.ADDRESS AS ADDRESS, n.ADDRESS2 AS ADDRESS2, n.CITY AS CITY, n.STATE AS STATE, n.ZIP AS ZIP, n.PHONE_NUMBER AS PHONE_NUMBER, n.PROFESSION AS PROFESSION, n.EMPLOYER AS EMPLOYER, n.EDUCATION AS EDUCATION, n.ABOUT2030 AS ABOUT2030
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (reg:N$REGISTRATIONS {ID: 1})-[:E$REGISTRATIONS2USERS]->(user:N$USERS) RETURN reg.USER_ID AS USER_ID, reg.EMAIL AS EMAIL, reg.FIRST_NAME AS FIRST_NAME, reg.LAST_NAME AS LAST_NAME, reg.ADDRESS AS ADDRESS, reg.ADDRESS2 AS ADDRESS2, reg.CITY AS CITY, reg.STATE AS STATE, reg.ZIP AS ZIP, reg.PHONE_NUMBER AS PHONE_NUMBER, reg.PROFESSION AS PROFESSION, reg.EMPLOYER AS EMPLOYER, reg.EDUCATION AS EDUCATION, reg.ABOUT2030 AS ABOUT2030
+
+
+========== FILE : mediator/data/13_037.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USER_ADDRESSES {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (ua:N$USER_ADDRESSES {ID: 1})-[:E$USER_ADDRESSES2USERS]->(u:N$USERS) RETURN ua.UPDATED_AT
+
+
+========== FILE : mediator/data/13_037.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USER_ADDRESSES {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (ua:N$USER_ADDRESSES {ID: 1}) RETURN ua.UPDATED_AT
+
+
+========== FILE : mediator/data/13_050.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMAIL_ADDRESSES {ID: 1})-[:E$EMAIL_ADDRESSES2USERS]->(n:N$USERS) RETURN n.ID AS ID, n.FIRST_NAME AS FIRST_NAME, n.LAST_NAME AS LAST_NAME, n.URL_FRIENDLY AS URL_FRIENDLY, n.EMAIL AS EMAIL, n.CRYPTED_PASSWORD AS CRYPTED_PASSWORD, n.PASSWORD_SALT AS PASSWORD_SALT, n.PERSISTENCE_TOKEN AS PERSISTENCE_TOKEN, n.SINGLE_ACCESS_TOKEN AS SINGLE_ACCESS_TOKEN, n.PERISHABLE_TOKEN AS PERISHABLE_TOKEN, n.LOGIN_COUNT AS LOGIN_COUNT, n.FAILED_LOGIN_COUNT AS FAILED_LOGIN_COUNT, n.LAST_REQUEST_AT AS LAST_REQUEST_AT, n.CURRENT_LOGIN_AT AS CURRENT_LOGIN_AT, n.LAST_LOGIN_AT AS LAST_LOGIN_AT, n.CURRENT_LOGIN_IP AS CURRENT_LOGIN_IP, n.LAST_LOGIN_IP AS LAST_LOGIN_IP, n.JOINED_AT AS JOINED_AT, n.EXPIRED_AT AS EXPIRED_AT, n.ACTIVATED_AT AS ACTIVATED_AT, n.ACTIVE AS ACTIVE, n.ACTIVATED AS ACTIVATED
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (ea:N$EMAIL_ADDRESSES)-[rel:E$EMAIL_ADDRESSES2USERS]->(u:N$USERS) WHERE ea.ID = 1 RETURN u.ID, u.FIRST_NAME, u.LAST_NAME, u.URL_FRIENDLY, u.EMAIL, u.CRYPTED_PASSWORD, u.PASSWORD_SALT, u.PERSISTENCE_TOKEN, u.SINGLE_ACCESS_TOKEN, u.PERISHABLE_TOKEN, u.LOGIN_COUNT, u.FAILED_LOGIN_COUNT, u.LAST_REQUEST_AT, u.CURRENT_LOGIN_AT, u.LAST_LOGIN_AT, u.CURRENT_LOGIN_IP, u.LAST_LOGIN_IP, u.JOINED_AT, u.EXPIRED_AT, u.ACTIVATED_AT, u.ACTIVE, u.ACTIVATED
+
+
+========== FILE : mediator/data/13_050.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$EMAIL_ADDRESSES {ID: 1})-[:E$EMAIL_ADDRESSES2USERS]->(n:N$USERS) RETURN n.ID AS ID, n.FIRST_NAME AS FIRST_NAME, n.LAST_NAME AS LAST_NAME, n.URL_FRIENDLY AS URL_FRIENDLY, n.EMAIL AS EMAIL, n.CRYPTED_PASSWORD AS CRYPTED_PASSWORD, n.PASSWORD_SALT AS PASSWORD_SALT, n.PERSISTENCE_TOKEN AS PERSISTENCE_TOKEN, n.SINGLE_ACCESS_TOKEN AS SINGLE_ACCESS_TOKEN, n.PERISHABLE_TOKEN AS PERISHABLE_TOKEN, n.LOGIN_COUNT AS LOGIN_COUNT, n.FAILED_LOGIN_COUNT AS FAILED_LOGIN_COUNT, n.LAST_REQUEST_AT AS LAST_REQUEST_AT, n.CURRENT_LOGIN_AT AS CURRENT_LOGIN_AT, n.LAST_LOGIN_AT AS LAST_LOGIN_AT, n.CURRENT_LOGIN_IP AS CURRENT_LOGIN_IP, n.LAST_LOGIN_IP AS LAST_LOGIN_IP, n.JOINED_AT AS JOINED_AT, n.EXPIRED_AT AS EXPIRED_AT, n.ACTIVATED_AT AS ACTIVATED_AT, n.ACTIVE AS ACTIVE, n.ACTIVATED AS ACTIVATED
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (ea:N$EMAIL_ADDRESSES)-[r:E$EMAIL_ADDRESSES2USERS]->(u:N$USERS) WHERE ea.ID = 1 RETURN u.ID, u.FIRST_NAME, u.LAST_NAME, u.URL_FRIENDLY, u.EMAIL, u.CRYPTED_PASSWORD, u.PASSWORD_SALT, u.PERSISTENCE_TOKEN, u.SINGLE_ACCESS_TOKEN, u.PERISHABLE_TOKEN, u.LOGIN_COUNT, u.FAILED_LOGIN_COUNT, u.LAST_REQUEST_AT, u.CURRENT_LOGIN_AT, u.LAST_LOGIN_AT, u.CURRENT_LOGIN_IP, u.LAST_LOGIN_IP, u.JOINED_AT, u.EXPIRED_AT, u.ACTIVATED_AT, u.ACTIVE, u.ACTIVATED
+
+
+========== FILE : mediator/data/14_006.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ADMIN_USERS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (n:N$ADMIN_USERS {ID: 1}) RETURN n.CREATED_AT
+
+
+========== FILE : mediator/data/14_006.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ADMIN_USERS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (admin_user:N$ADMIN_USERS {ID: 1}) RETURN admin_user.CREATED_AT
+
+
+========== FILE : mediator/data/14_007.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ADMIN_USERS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (admin:N$ADMIN_USERS {ID: 1}) RETURN admin.UPDATED_AT
+
+
+========== FILE : mediator/data/14_007.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$ADMIN_USERS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (adminUser:N$ADMIN_USERS {ID: 1}) RETURN adminUser.UPDATED_AT
+
+
+========== FILE : mediator/data/15_048.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$VIDEOS {ID: 1}) RETURN n.USER_ID AS USER_ID, n.TITLE AS TITLE, n.VENDOR AS VENDOR, n.UID AS UID, n.URL AS URL, n.PUBLIC AS PUBLIC, n.LOCATION AS LOCATION, n.MAKER AS MAKER, n.PLAYERS AS PLAYERS, n.FOR_FEEDBACK AS FOR_FEEDBACK, n.FEED_ID AS FEED_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (v:N$VIDEOS {ID: 1})-[:E$VIDEOS2USERS]->(u:N$USERS) OPTIONAL MATCH (v)-[:E$VIDEOS2FEEDS]->(f:N$FEEDS) RETURN u.ID AS USER_ID, v.TITLE AS TITLE, v.VENDOR AS VENDOR, v.UID AS UID, v.URL AS URL, v.PUBLIC AS PUBLIC, v.LOCATION AS LOCATION, v.MAKER AS MAKER, v.PLAYERS AS PLAYERS, v.FOR_FEEDBACK AS FOR_FEEDBACK, f.ID AS FEED_ID
+
+
+========== FILE : mediator/data/15_048.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$VIDEOS {ID: 1}) RETURN n.USER_ID AS USER_ID, n.TITLE AS TITLE, n.VENDOR AS VENDOR, n.UID AS UID, n.URL AS URL, n.PUBLIC AS PUBLIC, n.LOCATION AS LOCATION, n.MAKER AS MAKER, n.PLAYERS AS PLAYERS, n.FOR_FEEDBACK AS FOR_FEEDBACK, n.FEED_ID AS FEED_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (v:N$VIDEOS {ID: 1})-[:E$VIDEOS2USERS]->(u:N$USERS), (v)-[:E$VIDEOS2FEEDS]->(f:N$FEEDS) RETURN u.ID AS USER_ID, v.TITLE AS TITLE, v.VENDOR AS VENDOR, v.UID AS UID, v.URL AS URL, v.PUBLIC AS PUBLIC, v.LOCATION AS LOCATION, v.MAKER AS MAKER, v.PLAYERS AS PLAYERS, v.FOR_FEEDBACK AS FOR_FEEDBACK, f.ID AS FEED_ID
+
+
+========== FILE : mediator/data/15_081.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$TAGGINGS {ID: 1})-[:E$TAGGINGS2TAGS]->(n:N$TAGS) RETURN n.ID AS ID, n.NAME AS NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (t1:N$TAGGINGS)-[:E$TAGGINGS2TAGS]->(t2:N$TAGS) WHERE t1.ID = 1 RETURN t2.ID, t2.NAME
+
+
+========== FILE : mediator/data/15_081.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$VIDEOS {ID: 1}) RETURN n.USER_ID AS USER_ID, n.TITLE AS TITLE, n.VENDOR AS VENDOR, n.UID AS UID, n.URL AS URL, n.PUBLIC AS PUBLIC, n.LOCATION AS LOCATION, n.MAKER AS MAKER, n.PLAYERS AS PLAYERS, n.FOR_FEEDBACK AS FOR_FEEDBACK, n.FEED_ID AS FEED_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (video:N$VIDEOS)-[:E$VIDEOS2USERS]->(user:N$USERS), (video)-[:E$VIDEOS2FEEDS]->(feed:N$FEEDS) WHERE video.ID = 1 RETURN user.ID AS USER_ID, video.TITLE AS TITLE, video.VENDOR AS VENDOR, video.UID AS UID, video.URL AS URL, video.PUBLIC AS PUBLIC, video.LOCATION AS LOCATION, video.MAKER AS MAKER, video.PLAYERS AS PLAYERS, video.FOR_FEEDBACK AS FOR_FEEDBACK, feed.ID AS FEED_ID
+
+
+========== FILE : mediator/data/16_007.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n1:N$PROBLEM_LEVELS {ID: 1})-[:E$PROBLEM_LEVELS2MATH_PROBLEM_TEMPLATES]->(n2:N$MATH_PROBLEM_TEMPLATES) RETURN n2.LESSON_ID AS LESSON_ID, n2.INSTRUCTION_ID AS INSTRUCTION_ID, n1.DIFFICULTY AS DIFFICULTY, n2.DISPLAY_MODE AS DISPLAY_MODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (mpt:N$MATH_PROBLEM_TEMPLATES {ID: 1}) OPTIONAL MATCH (pl:N$PROBLEM_LEVELS)-[:E$PROBLEM_LEVELS2MATH_PROBLEM_TEMPLATES]->(mpt) RETURN mpt.LESSON_ID AS LESSON_ID, mpt.INSTRUCTION_ID AS INSTRUCTION_ID, pl.DIFFICULTY AS DIFFICULTY, mpt.DISPLAY_MODE AS DISPLAY_MODE
+
+
+========== FILE : mediator/data/16_007.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$MATH_PROBLEM_TEMPLATES {ID: 1}) RETURN n.LESSON_ID AS LESSON_ID, n.INSTRUCTION_ID AS INSTRUCTION_ID, n.DIFFICULTY AS DIFFICULTY, n.DISPLAY_MODE AS DISPLAY_MODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (t1:N$MATH_PROBLEMS {ID: 1})-[:E$MATH_PROBLEMS2MATH_PROBLEM_TEMPLATES]->(t2:N$MATH_PROBLEM_TEMPLATES) RETURN t2.LESSON_ID, t2.INSTRUCTION_ID, t2.DIFFICULTY, t2.DISPLAY_MODE;
+
+
+========== FILE : mediator/data/16_020.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$WORKSHEETS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (w:N$WORKSHEETS) WHERE w.ID = 1 RETURN w.CREATED_AT
+
+
+========== FILE : mediator/data/16_020.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$WORKSHEETS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (w:N$WORKSHEETS {ID: 1}) RETURN w.CREATED_AT
+
+
+========== FILE : mediator/data/16_021.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$WORKSHEETS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (w:N$WORKSHEETS) WHERE w.ID = 1 RETURN w.UPDATED_AT
+
+
+========== FILE : mediator/data/16_021.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$WORKSHEETS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (w:N$WORKSHEETS) WHERE w.ID = 1 RETURN w.UPDATED_AT
+
+
+========== FILE : mediator/data/16_029.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$MATH_PROBLEMS)-[:E$MATH_PROBLEMS2PROBLEM_LEVELS]->(:N$PROBLEM_LEVELS {ID: 1}) RETURN n.ID AS ID, n.PROBLEM_LEVEL_ID AS PROBLEM_LEVEL_ID, n.QUESTION_MARKUP AS QUESTION_MARKUP, n.ANSWER_MARKUP AS ANSWER_MARKUP
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (mp:N$MATH_PROBLEMS)-[e:E$MATH_PROBLEMS2PROBLEM_LEVELS]->(pl:N$PROBLEM_LEVELS)-[e2:E$PROBLEM_LEVELS2MATH_PROBLEM_TEMPLATES]->(mpt:N$MATH_PROBLEM_TEMPLATES) WHERE mpt.ID = 1 RETURN mp.ID AS ID, mpt.ID AS MATH_PROBLEM_TEMPLATE_ID, mp.QUESTION_MARKUP AS QUESTION_MARKUP, mp.ANSWER_MARKUP AS ANSWER_MARKUP
+
+
+========== FILE : mediator/data/16_029.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$MATH_PROBLEMS)-[:E$MATH_PROBLEMS2MATH_PROBLEM_TEMPLATES]->(:N$MATH_PROBLEM_TEMPLATES {ID: 1}) RETURN n.ID AS ID, n.MATH_PROBLEM_TEMPLATE_ID AS MATH_PROBLEM_TEMPLATE_ID, n.QUESTION_MARKUP AS QUESTION_MARKUP, n.ANSWER_MARKUP AS ANSWER_MARKUP
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (mp:N$MATH_PROBLEMS)-[e:E$MATH_PROBLEMS2MATH_PROBLEM_TEMPLATES]->(mpt:N$MATH_PROBLEM_TEMPLATES) WHERE mpt.ID = 1 RETURN mp.ID, mp.MATH_PROBLEM_TEMPLATE_ID AS PROBLEM_LEVEL_ID, mp.QUESTION_MARKUP, mp.ANSWER_MARKUP
+
+
+========== FILE : mediator/data/17_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CARTS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$CARTS) WHERE c.ID = 1 RETURN c.CREATED_AT
+
+
+========== FILE : mediator/data/17_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$CARTS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (cart:N$CARTS) WHERE cart.ID = 1 RETURN cart.CREATED_AT
+
+
+========== FILE : mediator/data/17_019.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USERS {ID: 1}) RETURN n.NAME AS NAME, n.PASSWORD_DIGEST AS PASSWORD_DIGEST, n.ADMIN AS ADMIN, n.USERNAME AS USERNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS) WHERE u.ID = 1 RETURN u.NAME, u.PASSWORD_DIGEST, u.ADMIN, u.USERNAME
+
+
+========== FILE : mediator/data/17_019.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USERS {ID: 1}) RETURN n.NAME AS NAME, n.PASSWORD_DIGEST AS PASSWORD_DIGEST, n.ADMIN AS ADMIN, n.USERNAME AS USERNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS) WHERE u.ID = 1 RETURN u.NAME, u.PASSWORD_DIGEST, u.ADMIN, u.USERNAME
+
+
+========== FILE : mediator/data/18_002.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$COMMENTS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COMMENTS) WHERE c.ID = 1 RETURN c.CREATED_AT
+
+
+========== FILE : mediator/data/18_002.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$COMMENTS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (c:N$COMMENTS) WHERE c.ID = 1 RETURN c.CREATED_AT
+
+
+========== FILE : mediator/data/18_004.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJ_GENRES {ID: 1}) RETURN n.DJ_ID AS DJ_ID, n.GENRE_ID AS GENRE_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (dj_genre:N$DJ_GENRES) WHERE dj_genre.ID = 1 RETURN dj_genre.DJ_ID AS DJ_ID, dj_genre.GENRE_ID AS GENRE_ID
+
+
+========== FILE : mediator/data/18_004.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJ_GENRES {ID: 1}) RETURN n.DJ_ID AS DJ_ID, n.GENRE_ID AS GENRE_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (dj_genre:N$DJ_GENRES) WHERE dj_genre.ID = 1 RETURN dj_genre.DJ_ID AS DJ_ID, dj_genre.GENRE_ID AS GENRE_ID
+
+
+========== FILE : mediator/data/18_008.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d:N$DJS) WHERE d.ID = 1 RETURN d.CREATED_AT
+
+
+========== FILE : mediator/data/18_008.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (dj:N$DJS) WHERE dj.ID = 1 RETURN dj.CREATED_AT
+
+
+========== FILE : mediator/data/18_027.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJ_GENRES)-[:E$DJ_GENRES2GENRES]->(:N$GENRES {ID: 1}) RETURN n.ID AS ID, n.DJ_ID AS DJ_ID, n.GENRE_ID AS GENRE_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (d: N$DJ_GENRES)-[e: E$DJ_GENRES2GENRES]->(g: N$GENRES) WHERE g.ID = 1 RETURN d.ID, d.DJ_ID, d.GENRE_ID
+
+
+========== FILE : mediator/data/18_027.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$DJ_GENRES)-[:E$DJ_GENRES2GENRES]->(:N$GENRES {ID: 1}) RETURN n.ID AS ID, n.DJ_ID AS DJ_ID, n.GENRE_ID AS GENRE_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (dj_genre:N$DJ_GENRES)-[e: E$DJ_GENRES2GENRES]->(genre:N$GENRES) WHERE genre.ID = 1  RETURN dj_genre.ID AS ID, dj_genre.DJ_ID AS DJ_ID, dj_genre.GENRE_ID AS GENRE_ID
+
+
+========== FILE : mediator/data/19_059.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STORAGE_CHARGES {ID: 1}) RETURN n.BOX_ID AS BOX_ID, n.CHARGE_ID AS CHARGE_ID, n.START_DATE AS START_DATE, n.END_DATE AS END_DATE, n.STORAGE_CHARGE_PROCESSING_RECORD_ID AS STORAGE_CHARGE_PROCESSING_RECORD_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (sc: N$STORAGE_CHARGES) WHERE sc.ID = 1 RETURN sc.BOX_ID, sc.CHARGE_ID, sc.START_DATE, sc.END_DATE, sc.STORAGE_CHARGE_PROCESSING_RECORD_ID
+
+
+========== FILE : mediator/data/19_059.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$STORAGE_CHARGES {ID: 1}) RETURN n.BOX_ID AS BOX_ID, n.CHARGE_ID AS CHARGE_ID, n.START_DATE AS START_DATE, n.END_DATE AS END_DATE, n.STORAGE_CHARGE_PROCESSING_RECORD_ID AS STORAGE_CHARGE_PROCESSING_RECORD_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (sc:N$STORAGE_CHARGES {ID: 1}) RETURN sc.BOX_ID AS BOX_ID, sc.CHARGE_ID AS CHARGE_ID, sc.START_DATE AS START_DATE, sc.END_DATE AS END_DATE, sc.STORAGE_CHARGE_PROCESSING_RECORD_ID AS STORAGE_CHARGE_PROCESSING_RECORD_ID
+
+
+========== FILE : mediator/data/19_128.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$ORDERS {ID: 1})-[:E$ORDERS2CARTS]->(n:N$CARTS) RETURN n.ID AS ID, n.USER_ID AS USER_ID, n.ORDERED_AT AS ORDERED_AT, n.STATUS AS STATUS, n.QUOTED_SHIPPING_COST AS QUOTED_SHIPPING_COST, n.QUOTED_SHIPPING_COST_SUCCESS AS QUOTED_SHIPPING_COST_SUCCESS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (O:N$ORDERS)-[R:E$ORDERS2CARTS]->(C:N$CARTS) WHERE O.ID = 1 RETURN C.ID AS cartId, C.USER_ID AS userId, C.ORDERED_AT AS orderedAt, C.STATUS AS status, C.QUOTED_SHIPPING_COST AS quotedShippingCost, C.QUOTED_SHIPPING_COST_SUCCESS AS quotedShippingCostSuccess
+
+
+========== FILE : mediator/data/19_128.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$ORDERS {ID: 1})-[:E$ORDERS2CARTS]->(n:N$CARTS) RETURN n.ID AS ID, n.USER_ID AS USER_ID, n.ORDERED_AT AS ORDERED_AT, n.STATUS AS STATUS, n.QUOTED_SHIPPING_COST AS QUOTED_SHIPPING_COST, n.QUOTED_SHIPPING_COST_SUCCESS AS QUOTED_SHIPPING_COST_SUCCESS
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (o:N$ORDERS)-[:E$ORDERS2CARTS]->(c:N$CARTS) WHERE o.ID = 1 RETURN c.ID AS cartId, c.USER_ID AS userId, c.ORDERED_AT AS orderedAt, c.STATUS AS status, c.QUOTED_SHIPPING_COST AS quotedShippingCost, c.QUOTED_SHIPPING_COST_SUCCESS AS quotedShippingCostSuccess
+
+
+========== FILE : mediator/data/19_150.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$RENTAL_AGREEMENT_VERSIONS_USERS {ID: 1})-[:E$RENTAL_AGREEMENT_VERSIONS_USERS2RENTAL_AGREEMENT_VERSIONS]->(n:N$RENTAL_AGREEMENT_VERSIONS) RETURN n.ID AS ID, n.AGREEMENT_TEXT AS AGREEMENT_TEXT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (T1:N$RENTAL_AGREEMENT_VERSIONS_USERS)-[:E$RENTAL_AGREEMENT_VERSIONS_USERS2RENTAL_AGREEMENT_VERSIONS]->(T2:N$RENTAL_AGREEMENT_VERSIONS) WHERE T1.ID = 1 RETURN T2.ID, T2.AGREEMENT_TEXT
+
+
+========== FILE : mediator/data/19_150.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$RENTAL_AGREEMENT_VERSIONS_USERS {ID: 1})-[:E$RENTAL_AGREEMENT_VERSIONS_USERS2RENTAL_AGREEMENT_VERSIONS]->(n:N$RENTAL_AGREEMENT_VERSIONS) RETURN n.ID AS ID, n.AGREEMENT_TEXT AS AGREEMENT_TEXT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (T1:N$RENTAL_AGREEMENT_VERSIONS_USERS)-[:E$RENTAL_AGREEMENT_VERSIONS_USERS2RENTAL_AGREEMENT_VERSIONS]->(T2:N$RENTAL_AGREEMENT_VERSIONS) WHERE T1.ID = 1 RETURN T2.ID, T2.AGREEMENT_TEXT
+
+
+========== FILE : mediator/data/21_008.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$GROUPS_PERMISSIONS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (gp:N$GROUPS_PERMISSIONS) WHERE gp.ID = 1 RETURN gp.CREATED_AT
+
+
+========== FILE : mediator/data/21_008.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$GROUPS_PERMISSIONS {ID: 1}) RETURN n.CREATED_AT AS CREATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (gp:N$GROUPS_PERMISSIONS {ID: 1}) RETURN gp.CREATED_AT
+
+
+========== FILE : mediator/data/21_030.src.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USERS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (u:N$USERS {ID: 1}) RETURN u.UPDATED_AT
+
+
+========== FILE : mediator/data/21_030.tgt.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (n:N$USERS {ID: 1}) RETURN n.UPDATED_AT AS UPDATED_AT
+
+---------- QUERY : 2 (index=1 | method=chatgpt4o) ----------
+MATCH (user:N$USERS) WHERE user.ID = 1 RETURN user.UPDATED_AT
+
+
+========== FILE : stackoverflow/1.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P1:N$PERSON)-[:E$WORKSAT]->()<-[:E$WORKSAT]-(P2:N$PERSON) WHERE NOT (P1)-[:E$FRIENDSWITH]->(P2) AND NOT (P1)<-[:E$FRIENDSWITH]-(P2) AND ABS(P1.BORN-P2.BORN) < 5 RETURN P1.PERSID, P1.NAME, P1.BORN, P2.PERSID, P2.NAME, P2.BORN
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P1:N$PERSON)-[:E$WORKSAT]->(W:N$WORKPLACE)<-[:E$WORKSAT]-(P2:N$PERSON) WHERE ABS(P1.BORN - P2.BORN) < 5 AND NOT EXISTS { MATCH (P1)-[:E$FRIENDSWITH]->(F:N$PERSON)<-[:E$FRIENDSWITH]-(P2) RETURN F } RETURN P1.PERSID, P1.NAME, P1.BORN, P2.PERSID, P2.NAME, P2.BORN
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P1:N$PERSON)-[:E$WORKSAT]->(W:N$WORKPLACE)<-[:E$WORKSAT]-(P2:N$PERSON) WHERE P1.PERSID < P2.PERSID AND NOT EXISTS { MATCH (P1)<-[:E$FRIENDSWITH]-(P2) } AND NOT EXISTS { MATCH (P1)-[:E$FRIENDSWITH]->(P2) } AND ABS(P1.BORN - P2.BORN) < 5 RETURN P1.PERSID, P1.NAME, P1.BORN, P2.PERSID, P2.NAME, P2.BORN
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p1:N$PERSON)-[:E$WORKSAT]->(w:N$WORKPLACE)<-[:E$WORKSAT]-(p2:N$PERSON) WHERE NOT EXISTS { MATCH (p1)-[:E$FRIENDSWITH]->(p2) } AND NOT EXISTS { MATCH (p1)<-[:E$FRIENDSWITH]-(p2) } AND ABS(p1.BORN.year - p2.BORN.year) < 5 RETURN p1.PERSID, p1.NAME, p1.BORN, p2.PERSID, p2.NAME, p2.BORN
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p1:N$PERSON)-[:E$WORKSAT]->(wp:N$WORKPLACE)<-[:E$WORKSAT]-(p2:N$PERSON) WHERE NOT (p1)<-[:E$FRIENDSWITH]-(p2) AND NOT (p1)-[:E$FRIENDSWITH]->(p2) AND ABS(p1.BORN - p2.BORN) < 5 RETURN p1.PERSID, p1.NAME, p1.BORN, p2.PERSID, p2.NAME, p2.BORN
+
+
+========== FILE : stackoverflow/10.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (B:N$PRODUCTDATA {RESULT_ID: 1 }) WITH B MATCH (B)<-[:E$CREATES_PRODUCTDATA]-(A:N$FACT) RETURN DISTINCT B.RESULT_ID AS RESULT_ID, A.HSHLD_ID AS HSHLD_ID, B.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (FACT:N$FACT)-[CREATES:E$CREATES_PRODUCTDATA]->(PRODUCTDATA:N$PRODUCTDATA) WHERE PRODUCTDATA.RESULT_ID = 1 RETURN PRODUCTDATA.RESULT_ID AS RESULT_ID, FACT.HSHLD_ID AS HSHLD_ID, PRODUCTDATA.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (F:N$FACT)-[R:E$CREATES_PRODUCTDATA]->(P:N$PRODUCTDATA) WHERE P.RESULT_ID = 1 RETURN P.RESULT_ID, F.HSHLD_ID, P.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (fact:N$FACT)-[creates:E$CREATES_PRODUCTDATA]->(productdata:N$PRODUCTDATA) WHERE productdata.RESULT_ID = 1 AND fact.PRODUCT_ID = productdata.BARCODE RETURN productdata.RESULT_ID, fact.HSHLD_ID, productdata.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (a:N$FACT)-[r:E$CREATES_PRODUCTDATA]->(b:N$PRODUCTDATA) WHERE b.RESULT_ID = 1 AND a.PRODUCT_ID = b.BARCODE RETURN b.RESULT_ID, a.HSHLD_ID, b.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (A:FACT)<-[:BARCODE]-(B:PRODUCTDATA) WHERE B.RESULT_ID = 1 RETURN B.RESULT_ID, A.HSHLD_ID, B.CLUSTER_ID AS PRODUCT_ID
+
+
+========== FILE : stackoverflow/11.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PLANEAIR)-[:E$RELATION]->(N:N$TIMETAB) RETURN N.ENGINETYPE, N.ROCKET20, N.YEAR, N.DISTANCE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PLANEAIR)-[R:E$RELATION]->(N:N$TIMETAB) RETURN N.ENGINETYPE, N.ROCKET20, N.YEAR, N.DISTANCE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PLANEAIR)-[R:E$RELATION]->(T:N$TIMETAB) RETURN T.ENGINETYPE AS ENGINETYPE, T.ROCKET20 AS ROCKET20, T.YEAR AS YEARLONG, T.DISTANCE AS DISTANCEON
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PLANEAIR)-[:E$RELATION]->(n:N$TIMETAB) RETURN n.ENGINETYPE AS ENGINETYPE, n.ROCKET20 AS ROCKET20, n.YEAR AS YEARLONG, n.DISTANCE AS DISTANCEON
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$PLANEAIR)-[:E$RELATION]->(t:N$TIMETAB) WHERE n.TAILNUM = t.TAILNUM RETURN t.ENGINETYPE AS ENGINETYPE, t.ROCKET20 AS ROCKET20, t.YEAR AS YEARLONG, t.DISTANCE AS DISTANCEON
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (N:TIMETAB)<-[:TAILNUM]-(P:PLANEAIR) RETURN N.ENGINETYPE, N.ROCKET20, N.YEARLONG, N.DISTANCEON
+
+
+========== FILE : stackoverflow/12.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (S:N$STORE) WITH COLLECT(S.STORE_ID) AS STORE_IDS MATCH (E:N$FACT) WITH STORE_IDS, E.PID AS E_PID, COUNT(DISTINCT E.TICKET_ID) AS TICKET_ID_CNT ORDER BY TICKET_ID_CNT DESC LIMIT 3 WITH STORE_IDS, COLLECT(E_PID) AS PRODUCT_IDS MATCH (B:N$PRODUCT) WHERE B.PRODUCT_ID IN PRODUCT_IDS WITH B, STORE_IDS MATCH (A:N$FACT) WHERE A.STORE_ID IN STORE_IDS AND A.PID = B.PRODUCT_ID WITH A, B RETURN A.TICKET_ID AS TICKET_ID, B.PRODUCT_ID AS PRODUCT_ID, B.PRODUCT_DESC AS PRODUCT_DESC, A.PROMOTION_FLAG AS PROMOTION_FLAG, SUM(A.QUANTITY) AS SUM_UNITS, SUM(A.SALES) AS SUM_SALES
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (F:N$FACT)-[:E$HAS_STORE]->(S:N$STORE), (F)-[:E$HAS_PRODUCT]->(P:N$PRODUCT) WITH F, S, P MATCH (STORE:N$STORE) WHERE S.STORE_ID = STORE.STORE_ID WITH F, P, COUNT(DISTINCT F.TICKET_ID) AS TICKET_COUNT ORDER BY TICKET_COUNT DESC LIMIT 3 WITH COLLECT(P.PRODUCT_ID) AS TOP_PRODUCT_IDS MATCH (F)-[:E$HAS_PRODUCT]->(TOP_PRODUCT:N$PRODUCT) WHERE TOP_PRODUCT.PRODUCT_ID IN TOP_PRODUCT_IDS WITH F.TICKET_ID AS TICKET_ID, TOP_PRODUCT.PRODUCT_ID AS PRODUCT_ID, TOP_PRODUCT.PRODUCT_DESC AS PRODUCT_DESC, F.PROMOTION_FLAG AS PROMO_FLAG, SUM(F.QUANTITY) AS SUM_UNITS, SUM(F.SALES) AS SUM_SALES RETURN TICKET_ID, PRODUCT_ID, PRODUCT_DESC, PROMO_FLAG, SUM_UNITS, SUM_SALES
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (F:N$FACT)-[:E$HAS_PRODUCT]->(P:N$PRODUCT) WITH P.PRODUCT_ID AS PRODUCTID, COUNT(DISTINCT F.TICKET_ID) AS TICKETCOUNT ORDER BY TICKETCOUNT DESC LIMIT 3 WITH COLLECT(PRODUCTID) AS TOPPRODUCTS MATCH (F:N$FACT)-[:E$HAS_PRODUCT]->(P:N$PRODUCT), (F)-[:E$HAS_STORE]->(S:N$STORE) WHERE P.PRODUCT_ID IN TOPPRODUCTS WITH F.TICKET_ID AS TICKET_ID, P.PRODUCT_ID AS PRODUCT_ID, P.PRODUCT_DESC AS PRODUCT_DESC, F.PROMOTION_FLAG AS PROMO_FLAG, F.QUANTITY AS QUANTITY, F.SALES AS SALES RETURN TICKET_ID, PRODUCT_ID, PRODUCT_DESC, PROMO_FLAG, SUM(QUANTITY) AS SUM_UNITS, SUM(SALES) AS SUM_SALES
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (f:N$FACT)-[:E$HAS_PRODUCT]->(p:N$PRODUCT), (f)-[:E$HAS_STORE]->(s:N$STORE) WITH p, f, s WHERE s.STORE_ID IS NOT NULL WITH p, f, s, COUNT(DISTINCT f.TICKET_ID) AS ticket_count ORDER BY ticket_count DESC LIMIT 3 WITH COLLECT(p.PRODUCT_ID) AS top_products MATCH (f:N$FACT)-[:E$HAS_PRODUCT]->(p:N$PRODUCT), (f)-[:E$HAS_STORE]->(s:N$STORE) WHERE p.PRODUCT_ID IN top_products RETURN f.TICKET_ID AS TICKET_ID, p.PRODUCT_ID AS PRODUCT_ID, p.PRODUCT_DESC AS PRODUCT_DESC, f.PROMOTION_FLAG AS PROMO_FLAG, SUM(f.QUANTITY) AS SUM_UNITS, SUM(f.SALES) AS SUM_SALES
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (f:N$FACT)-[:E$HAS_PRODUCT]->(p:N$PRODUCT) WITH p.PRODUCT_ID AS ProductID, COUNT(DISTINCT f.TICKET_ID) AS TicketCount ORDER BY TicketCount DESC LIMIT 3 WITH COLLECT(ProductID) AS TopProducts MATCH (f:N$FACT)-[:E$HAS_PRODUCT]->(p:N$PRODUCT) WHERE p.PRODUCT_ID IN TopProducts WITH f.TICKET_ID AS TicketID, p.PRODUCT_ID AS ProductID, p.PRODUCT_DESC AS ProductDesc, f.PROMOTION_FLAG AS PromoFlag, f.QUANTITY AS Quantity, f.SALES AS Sales RETURN TicketID, ProductID, ProductDesc, PromoFlag, SUM(Quantity) AS SumUnits, SUM(Sales) AS SumSales
+
+
+========== FILE : stackoverflow/2.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (N:N$NODE) WHERE [N.ID, N.CODE] IN [[1234,'PQR'], [4567, 'ABC']] RETURN N.ID, N.CODE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (N:N$NODE) WHERE (N.ID = 1234 AND N.CODE = 'PQR') OR (N.ID = 4567 AND N.CODE = 'ABC') RETURN N.ID, N.CODE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (N:N$NODE) WHERE (N.ID = 1234 AND N.CODE = 'PQR') OR (N.ID = 4567 AND N.CODE = 'ABC') RETURN N.ID, N.CODE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (n:N$NODE) WHERE (n.ID = 1234 AND n.CODE = 'PQR') OR (n.ID = 4567 AND n.CODE = 'ABC') RETURN n.ID, n.CODE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$NODE) WHERE (n.ID = 1234 AND n.CODE = 'PQR') OR (n.ID = 4567 AND n.CODE = 'ABC') RETURN n.ID, n.CODE
+
+
+========== FILE : stackoverflow/3.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (C:N$CUSTOMER)-[:E$HAS_ORDER]->(O:N$SORDER) WHERE O.STATUS = 'DELIVERED' RETURN C.ID, O.ID, O.STATUS
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (CUSTOMER:N$CUSTOMER)-[HAS_ORDER:E$HAS_ORDER]->(O:N$SORDER) WHERE O.STATUS = 'DELIVERED' RETURN CUSTOMER.ID AS CUST_ID, O.ID, O.STATUS
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (CUSTOMER:N$CUSTOMER)-[ORDERREL:E$HAS_ORDER]->(O:N$SORDER) WHERE O.STATUS = 'DELIVERED' RETURN CUSTOMER.ID AS CUSTOMERID, O.ID AS ORDERID, O.STATUS AS ORDERSTATUS
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER)-[r:E$HAS_ORDER]->(o:N$SORDER) WHERE o.STATUS = 'DELIVERED' RETURN c.ID AS CUST_ID, o.ID AS ORDER_ID, o.STATUS
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (c:N$CUSTOMER)-[r:E$HAS_ORDER]->(o:N$SORDER) WHERE o.STATUS = 'DELIVERED' RETURN c.ID, o.ID, o.STATUS
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (SORDER:SORDER)-[:CUST_ID]->(CUSTOMER:CUSTOMER) WHERE SORDER.STATUS = 'DELIVERED' RETURN CUSTOMER.CUST_ID, SORDER.ID, SORDER.STATUS
+
+
+========== FILE : stackoverflow/4.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (M:N$MYTABLE) WHERE M.COUNTRY IN ['NIGERIA', 'SWEDEN']  WITH M.COUNTRY AS COUNTRY, M.NAME AS NAME, COUNT(M.COUNTRY) AS COUNTRYCOUNT RETURN NAME, COUNTRYCOUNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (N:N$MYTABLE) WHERE N.COUNTRY IN ['NIGERIA', 'SWEDEN'] WITH N.NAME AS NAME, N.COUNTRY AS COUNTRY RETURN NAME, COUNTRY
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (N:N$MYTABLE) WHERE N.COUNTRY IN ['NIGERIA', 'SWEDEN'] WITH N.NAME, N.COUNTRY, COUNT(*) AS COUNTRY_COUNT RETURN N.NAME, COUNTRY_COUNT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (n:N$MYTABLE) WHERE n.COUNTRY IN ['NIGERIA', 'SWEDEN'] WITH n.NAME, n.COUNTRY, COUNT(n.COUNTRY) AS count RETURN n.NAME, count
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$MYTABLE) WHERE n.COUNTRY IN ['NIGERIA', 'SWEDEN'] WITH n.NAME, n.COUNTRY, COUNT(n.COUNTRY) RETURN n.NAME, n.COUNTRY
+
+
+========== FILE : stackoverflow/5.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (M:N$MOVIE) WHERE M.BADMOVIE = FALSE RETURN M.ID, M.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (M:N$MOVIE) WHERE M.BADMOVIE = FALSE RETURN M.ID, M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (M:N$MOVIE) WHERE M.BADMOVIE = FALSE RETURN M.ID, M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (m:N$MOVIE) WHERE m.BADMOVIE = FALSE RETURN m.ID, m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (m:N$MOVIE) WHERE m.BADMOVIE = FALSE RETURN m.ID, m.TITLE
+
+
+========== FILE : stackoverflow/6.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (U {USERID: 1})-[:E$SUBSCRIBES_TO]->(C)<-[B:E$BELONGS_TO]-(T) RETURN T.TEXTID, T.TEXT
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (U:N$U)-[:E$SUBSCRIBES_TO]->(C:N$C)<-[:E$BELONGS_TO]-(T:N$T) WHERE U.USERID = 1 WITH T RETURN T.TEXTID, T.TEXT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (U:N$U {USERID: 1})-[:E$SUBSCRIBES_TO]->(C:N$C)<-[:E$BELONGS_TO]-(T:N$T) RETURN T.TEXTID, T.TEXT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (u:N$U {USERID: 1})-[:E$SUBSCRIBES_TO]->(c:N$C)<-[:E$BELONGS_TO]-(t:N$T) RETURN t.TEXTID, t.TEXT
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (nU:N$U {USERID: 1})-[eS:E$SUBSCRIBES_TO]->(nC:N$C) MATCH (nT:N$T)-[eB:E$BELONGS_TO]->(nC) RETURN nT.TEXTID, nT.TEXT
+
+
+========== FILE : stackoverflow/7.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$DATE)<-[:E$ORDERDATE]-(S1:N$SALES)-[:E$CUSTOMER]->(C1:N$CUSTOMER) WHERE S1.SHIPDATE > S1.DUEDATE WITH S1.ORDERDATEKEY AS ODK, C1.CUSTOMERKEY AS CUSTOMERKEY OPTIONAL MATCH (S2:N$SALES)-[:E$CUSTOMER]->(C2:N$CUSTOMER) WHERE S2.ORDERDATEKEY=ODK AND C2.CUSTOMERKEY<>CUSTOMERKEY AND C2 IS NULL WITH CUSTOMERKEY RETURN DISTINCT CUSTOMERKEY
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (C:N$CUSTOMER)<-[EC:E$CUSTOMER]-(S:N$SALES)-[EO:E$ORDERDATE]->(D:N$DATE) WHERE S.SHIPDATE > S.DUEDATE AND NOT EXISTS { MATCH (S)-[:E$CUSTOMER]->(OTHERCUSTOMER:N$CUSTOMER) WHERE OTHERCUSTOMER.CUSTOMERKEY <> C.CUSTOMERKEY } RETURN C.CUSTOMERKEY
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (C:N$CUSTOMER)<-[EC:E$CUSTOMER]-(S:N$SALES)-[EO:E$ORDERDATE]->(D:N$DATE) WHERE S.SHIPDATE > S.DUEDATE AND NOT EXISTS { MATCH (S2:N$SALES)-[:E$ORDERDATE]->(D) WHERE S.ORDERDATEKEY = S2.ORDERDATEKEY AND S2.CUSTOMERKEY <> S.CUSTOMERKEY } RETURN DISTINCT C.CUSTOMERKEY
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER)<-[:E$CUSTOMER]-(s1:N$SALES)-[:E$ORDERDATE]->(d:N$DATE) WHERE s1.SHIPDATE > s1.DUEDATE AND NOT EXISTS { MATCH (s2:N$SALES) WHERE s2.ORDERDATEKEY = s1.ORDERDATEKEY AND s2.CUSTOMERKEY <> s1.CUSTOMERKEY } RETURN c.CUSTOMERKEY
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (c:N$CUSTOMER)<-[ec:E$CUSTOMER]-(s1:N$SALES)-[eo:E$ORDERDATE]->(d:N$DATE) WHERE s1.SHIPDATE > s1.DUEDATE AND NOT EXISTS { MATCH (s2:N$SALES)-[:E$ORDERDATE]->(d) WHERE s2.ORDERDATEKEY = s1.ORDERDATEKEY AND s2.CUSTOMERKEY <> s1.CUSTOMERKEY } RETURN DISTINCT c.CUSTOMERKEY
+
+
+========== FILE : stackoverflow/8.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (A:N$ABC {ID: 1234}) OPTIONAL MATCH (A)-[B:E$XYZ]->(:N$ABC) RETURN COUNT(DISTINCT B.D_ID)
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (A:N$ABC {ID: 1234}) OPTIONAL MATCH (A)-[:E$XYZ]->(B:N$ABC) RETURN COUNT(DISTINCT B)
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (ancestor:N$ABC)-[:E$XYZ]->(descendant:N$ABC) WHERE ancestor.ID = 1234 RETURN COUNT(DISTINCT descendant)
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (a:N$ABC {ID: 1234})-[:E$XYZ]->(d:N$ABC) RETURN COUNT(DISTINCT d.ID)
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (a:N$ABC) WHERE a.ID = 1234 OPTIONAL MATCH (a)-[r:E$XYZ]->(b:N$ABC) RETURN COUNT(DISTINCT b.ID)
+
+
+========== FILE : stackoverflow/9.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (B:N$PRODUCTDATA {RESULT_ID: 1 }) WITH B MATCH (B)<-[:E$CREATES_PRODUCTDATA]-(A:N$FACT) RETURN DISTINCT B.RESULT_ID AS RESULT_ID, A.HSHLD_ID AS HSHLD_ID, B.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (F:N$FACT)-[R:E$CREATES_PRODUCTDATA]->(P:N$PRODUCTDATA) WHERE P.RESULT_ID = 1 RETURN DISTINCT P.RESULT_ID AS RESULT_ID, F.HSHLD_ID AS HSHLD_ID, P.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (F:N$FACT)-[R:E$CREATES_PRODUCTDATA]->(P:N$PRODUCTDATA) WHERE P.RESULT_ID = 1 AND F.PRODUCT_ID = P.BARCODE RETURN DISTINCT P.RESULT_ID, F.HSHLD_ID, P.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (fact:N$FACT)-[r:E$CREATES_PRODUCTDATA]->(productdata:N$PRODUCTDATA) WHERE productdata.RESULT_ID = 1 AND fact.PRODUCT_ID = productdata.BARCODE RETURN DISTINCT productdata.RESULT_ID AS RESULT_ID, fact.HSHLD_ID AS HSHLD_ID, productdata.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n1:N$FACT)-[e:E$CREATES_PRODUCTDATA]->(n2:N$PRODUCTDATA) WHERE n2.RESULT_ID = 1 AND e.PRODUCT_ID = n2.BARCODE RETURN DISTINCT n2.RESULT_ID, n1.HSHLD_ID, n2.CLUSTER_ID AS PRODUCT_ID
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (A:FACT)<-[:BARCODE]-(B:PRODUCTDATA) WHERE B.RESULT_ID = 1 RETURN B.RESULT_ID, A.HSHLD_ID, B.CLUSTER_ID AS PRODUCT_ID
+
+
+========== FILE : tutorial/1.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PERSON { NAME:'HOMER FLINSTONE' }) RETURN P.ID, P.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON {NAME: 'HOMER FLINSTONE'}) RETURN P.ID, P.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON) WHERE P.NAME = 'HOMER FLINSTONE' RETURN P.ID, P.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (n:N$PERSON) WHERE n.NAME = 'HOMER FLINSTONE' RETURN n.ID, n.NAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$PERSON) WHERE n.NAME = 'HOMER FLINSTONE' RETURN n.ID, n.NAME
+
+
+========== FILE : tutorial/10.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PERSON {NAME: 'TOM HANKS'})-[:E$DIRECTED]->(M:N$MOVIE) RETURN M.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON {NAME: 'TOM HANKS'})-[D:E$DIRECTED]->(M:N$MOVIE) MATCH (P)-[A:E$ACTED_IN]->(M) WHERE M.TITLE = 'DIRECTOR' RETURN M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON)-[:E$DIRECTED]->(M:N$MOVIE) WHERE P.NAME = 'TOM HANKS' RETURN M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PERSON {NAME: 'TOM HANKS'})-[:E$DIRECTED]->(m:N$MOVIE) RETURN m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON)-[:E$DIRECTED]->(m:N$MOVIE) WHERE p.NAME = 'TOM HANKS' RETURN m.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (MOVIE:MOVIE)-[:MOVIE_ID]->(PERSON_MOVIE:PERSON_MOVIE)-[:PERSON]->(INVOLVEMENT:INVOLVEMENT) WHERE (PERSON.NAME = 'TOM HANKS' AND INVOLVEMENT.TITLE = 'DIRECTOR') RETURN MOVIE.TITLE
+
+
+========== FILE : tutorial/11.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PERSON {NAME: 'TOM HANKS'})-->(:N$MOVIE)<-[:E$ACTED_IN]-(COACTOR:N$PERSON) RETURN COACTOR.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (ACTOR:N$PERSON {NAME: 'TOM HANKS'})-[:E$ACTED_IN]->(MOVIE:N$MOVIE)<-[:E$ACTED_IN]-(CO_ACTOR:N$PERSON)-[:E$ACTED_IN]->(OTHER_MOVIE:N$MOVIE) WHERE MOVIE.TITLE = 'ACTOR' AND CO_ACTOR <> ACTOR RETURN DISTINCT CO_ACTOR.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (TOM:N$PERSON {NAME: 'TOM HANKS'})-[:E$ACTED_IN]->(M:N$MOVIE)<-[:E$ACTED_IN]-(CO_ACTOR:N$PERSON) RETURN DISTINCT CO_ACTOR.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (tom:N$PERSON {NAME: 'TOM HANKS'})-[:E$ACTED_IN]->(movie:N$MOVIE)<-[:E$ACTED_IN]-(coactor:N$PERSON) MATCH (coactor)-[acted:E$ACTED_IN]->(movie) WHERE movie.TITLE = 'ACTOR' RETURN DISTINCT coactor.NAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON {NAME: 'TOM HANKS'})-[:E$ACTED_IN]->(m:N$MOVIE) WITH m MATCH (other:N$PERSON)-[r:E$ACTED_IN]->(m) WHERE r.ROLE = 'ACTOR' RETURN DISTINCT other.NAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (PERSON:PERSON)-[:MOVIE_ID]->(PERSON_MOVIE:PERSON_MOVIE)-[:PERSON]->(INVOLVEMENT:INVOLVEMENT) WHERE INVOLVEMENT.TITLE = 'ACTOR' RETURN PERSON.NAME
+
+
+========== FILE : tutorial/12.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTID, P.PRODUCTNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTID AS PRODUCTID, P.PRODUCTNAME AS PRODUCTNAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTID, P.PRODUCTNAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) RETURN p.PRODUCTID, p.PRODUCTNAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT) RETURN p.PRODUCTID, p.PRODUCTNAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (P:PRODUCTS) RETURN P
+
+
+========== FILE : tutorial/13.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTNAME, P.UNITPRICE ORDER BY P.UNITPRICE DESC LIMIT 3
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTNAME, P.UNITPRICE ORDER BY P.UNITPRICE DESC LIMIT 3
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PRODUCT) RETURN P.PRODUCTNAME AS PRODUCTNAME, P.UNITPRICE AS UNITPRICE ORDER BY P.UNITPRICE DESC LIMIT 3
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) RETURN p.PRODUCTNAME, p.UNITPRICE ORDER BY p.UNITPRICE DESC LIMIT 3
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT) RETURN p.PRODUCTNAME, p.UNITPRICE ORDER BY p.UNITPRICE DESC LIMIT 3
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (P:PRODUCTS) RETURN P.PRODUCTNAME, P.UNITPRICE ORDER BY P.UNITPRICE DESC LIMIT 3
+
+
+========== FILE : tutorial/14.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PRODUCT {PRODUCTNAME: 'CHOCOLADE'}) RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) WHERE p.PRODUCTNAME = 'CHOCOLADE' RETURN p.PRODUCTNAME, p.UNITPRICE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT) WHERE p.PRODUCTNAME = 'CHOCOLADE' RETURN p.PRODUCTNAME, p.UNITPRICE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (P:PRODUCTS) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN P.PRODUCTNAME, P.UNITPRICE
+
+
+========== FILE : tutorial/15.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT {PRODUCTNAME:'CHOCOLADE'}) RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PRODUCT {PRODUCTNAME: 'CHOCOLADE'}) RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT {PRODUCTNAME: 'CHOCOLADE'}) RETURN p.PRODUCTNAME, p.UNITPRICE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT) WHERE p.PRODUCTNAME = 'CHOCOLADE' RETURN p.PRODUCTNAME, p.UNITPRICE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (P:PRODUCTS) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN P.PRODUCTNAME, P.UNITPRICE
+
+
+========== FILE : tutorial/16.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME IN ['CHOCOLADE','CHAI'] RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME IN ['CHOCOLADE', 'CHAI'] RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PRODUCT) WHERE P.PRODUCTNAME IN ['CHOCOLADE', 'CHAI'] RETURN P.PRODUCTNAME, P.UNITPRICE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT) WHERE p.PRODUCTNAME IN ['CHOCOLADE', 'CHAI'] RETURN p.PRODUCTNAME, p.UNITPRICE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT) WHERE p.PRODUCTNAME IN ['CHOCOLADE', 'CHAI'] RETURN p.PRODUCTNAME, p.UNITPRICE
+
+
+========== FILE : tutorial/17.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PRODUCT {PRODUCTNAME:'CHOCOLADE'})<-[:E$ORDERS]-(:N$ORDER)<-[:E$PURCHASED]-(C:N$CUSTOMER) RETURN DISTINCT C.COMPANYNAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (C:N$CUSTOMER)-[:E$PURCHASED]->(O:N$ORDER)-[:E$ORDERS]->(P:N$PRODUCT) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN DISTINCT C.COMPANYNAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (C:N$CUSTOMER)-[:E$PURCHASED]->(O:N$ORDER)-[:E$ORDERS]->(P:N$PRODUCT) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN DISTINCT C.COMPANYNAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PRODUCT {PRODUCTNAME: 'CHOCOLADE'})<-[:E$ORDERS]-(o:N$ORDER)<-[:E$PURCHASED]-(c:N$CUSTOMER) RETURN DISTINCT c.COMPANYNAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PRODUCT)<-[:E$ORDERS]-(o:N$ORDER)<-[:E$PURCHASED]-(c:N$CUSTOMER) WHERE p.PRODUCTNAME = 'CHOCOLADE' RETURN DISTINCT c.COMPANYNAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (C:CUSTOMERS)<-[:CUSTOMERID]-(O:ORDERS)<-[OD:ORDER_DETAILS]-(P:PRODUCTS) WHERE P.PRODUCTNAME = 'CHOCOLADE' RETURN C.COMPANYNAME
+
+
+========== FILE : tutorial/18.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (C:N$CUSTOMER {COMPANYNAME:'DRACHENBLUT DELIKATESSEN'}) OPTIONAL MATCH (P:N$PRODUCT)<-[PU:E$ORDERS]-(:N$ORDER)<-[:E$PURCHASED]-(C) RETURN P.PRODUCTNAME, SUM(PU.UNITPRICE * PU.QUANTITY) AS VOLUME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (C:N$CUSTOMER)-[:E$PURCHASED]->(O:N$ORDER)-[P:E$ORDERS]->(PROD:N$PRODUCT) WHERE C.COMPANYNAME = 'DRACHENBLUT DELIKATESSEN' WITH PROD.PRODUCTNAME AS PRODUCTNAME, SUM(P.UNITPRICE * P.QUANTITY) AS VOLUME RETURN PRODUCTNAME, VOLUME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (C:N$CUSTOMER {COMPANYNAME: 'DRACHENBLUT DELIKATESSEN'}) OPTIONAL MATCH (C)-[P:E$PURCHASED]->(O:N$ORDER) OPTIONAL MATCH (O)-[R:E$ORDERS]->(N:N$PRODUCT) WITH N.PRODUCTNAME AS PRODUCTNAME, SUM(R.UNITPRICE * R.QUANTITY) AS VOLUME RETURN PRODUCTNAME, VOLUME ORDER BY VOLUME DESC
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (c:N$CUSTOMER {COMPANYNAME: 'DRACHENBLUT DELIKATESSEN'}) OPTIONAL MATCH (c)-[:E$PURCHASED]->(o:N$ORDER) OPTIONAL MATCH (o)-[ord:E$ORDERS]->(p:N$PRODUCT) RETURN p.PRODUCTNAME, SUM(ord.UNITPRICE * ord.QUANTITY) AS VOLUME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (c:N$CUSTOMER) WHERE c.COMPANYNAME = 'DRACHENBLUT DELIKATESSEN' OPTIONAL MATCH (c)-[:E$PURCHASED]->(o:N$ORDER) OPTIONAL MATCH (o)-[od:E$ORDERS]->(p:N$PRODUCT) WITH p.PRODUCTNAME AS ProductName, SUM(od.UNITPRICE * od.QUANTITY) AS VOLUME RETURN ProductName, VOLUME
+
+
+========== FILE : tutorial/19.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$ORDER)<-[:E$SOLD]-(E:N$EMPLOYEE) RETURN E.EMPLOYEEID, COUNT(*) AS CNT
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (EMPLOYEE:N$EMPLOYEE)-[SOLD:E$SOLD]->(O:N$ORDER) WITH EMPLOYEE.EMPLOYEEID AS EMPLOYEEID, COUNT(*) AS COUNT RETURN EMPLOYEEID, COUNT
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (EMPLOYEE:N$EMPLOYEE)-[SOLD:E$SOLD]->(O:N$ORDER) WITH EMPLOYEE.EMPLOYEEID AS EMPLOYEEID, COUNT(*) AS COUNT RETURN EMPLOYEEID, COUNT
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE)-[:E$SOLD]->(o:N$ORDER) RETURN e.EMPLOYEEID AS EMPLOYEEID, COUNT(o) AS COUNT
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (e:N$EMPLOYEE)-[:E$SOLD]->(o:N$ORDER) RETURN e.EMPLOYEEID AS EmployeeID, COUNT(o) AS OrderCount
+
+
+========== FILE : tutorial/2.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (MOVIE:N$MOVIE) WHERE MOVIE.RATING > 7 RETURN MOVIE.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (M:N$MOVIE) WHERE M.RATING > 7 RETURN M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (M:N$MOVIE) WHERE M.RATING > 7 RETURN M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (m:N$MOVIE) WHERE m.RATING > 7 RETURN m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$MOVIE) WHERE n.RATING > 7 RETURN n.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (MOVIE:MOVIE) WHERE MOVIE.RATING > 7 RETURN MOVIE.TITLE
+
+
+========== FILE : tutorial/20.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (T:N$TERRITORY)<-[:E$IN_TERRITORY]-(E:N$EMPLOYEE) RETURN E.LASTNAME, T.TERRITORYDESCRIPTION
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (E:N$EMPLOYEE)-[:E$IN_TERRITORY]->(T:N$TERRITORY) RETURN E.LASTNAME, T.TERRITORYDESCRIPTION
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (E:N$EMPLOYEE)-[ET:E$IN_TERRITORY]->(T:N$TERRITORY) RETURN E.LASTNAME, T.TERRITORYDESCRIPTION
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (e:N$EMPLOYEE)-[r:E$IN_TERRITORY]->(t:N$TERRITORY) RETURN e.LASTNAME, t.TERRITORYDESCRIPTION
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (e:N$EMPLOYEE)-[et:E$IN_TERRITORY]->(t:N$TERRITORY) RETURN e.LASTNAME AS LastName, t.TERRITORYDESCRIPTION AS TerritoryDescription
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (E:EMPLOYEE)<-[ET:EMPLOYEETERRITORY]-(T:TERRITORY) RETURN E.LASTNAME, T.TERRITORYDESCRIPTION
+
+
+========== FILE : tutorial/21.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (MOVIE:N$MOVIE) RETURN MOVIE.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (M:N$MOVIE) RETURN M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (M:N$MOVIE) RETURN M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (m:N$MOVIE) RETURN m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (m:N$MOVIE) RETURN m.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (MOVIE:MOVIE) RETURN MOVIE.TITLE
+
+
+========== FILE : tutorial/22.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (MOVIE:N$MOVIE) WHERE MOVIE.RELEASED > 1998 RETURN MOVIE.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (M:N$MOVIE) WHERE M.RELEASED > 1998 RETURN M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (MOVIE:N$MOVIE) WHERE MOVIE.RELEASED > 1998 RETURN MOVIE.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (m:N$MOVIE) WHERE m.RELEASED > 1998 RETURN m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$MOVIE) WHERE n.RELEASED > 1998 RETURN n.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (MOVIE:MOVIE) WHERE MOVIE.RELEASED > 1998 RETURN MOVIE.TITLE
+
+
+========== FILE : tutorial/23.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (PERSON:N$PERSON)-[:E$ACTED_IN]->(MOVIE:N$MOVIE) RETURN PERSON.NAME, MOVIE.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON)-[A:E$ACTED_IN]->(M:N$MOVIE) RETURN P.NAME, M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON)-[A:E$ACTED_IN]->(M:N$MOVIE) RETURN P.NAME, M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (person:N$PERSON)-[acted_in:E$ACTED_IN]->(movie:N$MOVIE) RETURN person.NAME, movie.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON)-[:E$ACTED_IN]->(m:N$MOVIE) RETURN p.NAME, m.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (PERSON:PERSON)-[ACTED_IN:ACTED_IN]->(MOVIE:MOVIE) RETURN PERSON.NAME, MOVIE.TITLE
+
+
+========== FILE : tutorial/24.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (KEANU:N$PERSON)-[:E$ACTED_IN]->(MOVIE:N$MOVIE), (COACTOR:N$PERSON)-[:E$ACTED_IN]->(MOVIE) WHERE KEANU.NAME = 'KEANU REEVES' RETURN DISTINCT COACTOR.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (KEANU:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(MOVIE:N$MOVIE)<-[:E$ACTED_IN]-(CO_ACTOR:N$PERSON) WHERE CO_ACTOR <> KEANU RETURN DISTINCT CO_ACTOR.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (KEANU:N$PERSON)-[:E$ACTED_IN]->(MOVIE:N$MOVIE)<-[:E$ACTED_IN]-(CO_ACTOR:N$PERSON) WHERE KEANU.NAME = 'KEANU REEVES' AND CO_ACTOR.ID <> KEANU.ID RETURN DISTINCT CO_ACTOR.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (keanu:N$PERSON)-[:E$ACTED_IN]->(movie:N$MOVIE)<-[:E$ACTED_IN]-(coActor:N$PERSON) WHERE keanu.NAME = 'KEANU REEVES' AND coActor.ID <> keanu.ID RETURN DISTINCT coActor.NAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (keanu:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(m:N$MOVIE)<-[:E$ACTED_IN]-(co_actor:N$PERSON) WHERE co_actor.ID <> keanu.ID RETURN DISTINCT co_actor.NAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (JOIN:JOIN) WHERE KEANU.NAME = 'KEANU REEVES' RETURN CO_ACTOR.NAME
+
+
+========== FILE : tutorial/25.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (PERSON:N$PERSON) WHERE (PERSON)-[:E$ACTED_IN]->() AND (PERSON)-[:E$PRODUCED]->() RETURN PERSON.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON)-[:E$ACTED_IN]->(M:N$MOVIE), (P)-[:E$PRODUCED]->(M) RETURN P.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON)-[:E$ACTED_IN]->(M:N$MOVIE) MATCH (P)-[:E$PRODUCED]->(M) RETURN P.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PERSON)-[:E$ACTED_IN]->(m:N$MOVIE) MATCH (p)-[:E$PRODUCED]->(m) RETURN p.NAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n1:N$PERSON)-[:E$ACTED_IN]->(m1:N$MOVIE), (n1:N$PERSON)-[:E$PRODUCED]->(m2:N$MOVIE) RETURN n1.NAME
+
+
+========== FILE : tutorial/26.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (KEANU:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(MOVIE:N$MOVIE), (DIRECTOR:N$PERSON)-[:E$DIRECTED]->(MOVIE) RETURN DIRECTOR.NAME, COUNT(*) DESC
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (KEANU:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(M:N$MOVIE)<-[:E$DIRECTED]-(DIRECTOR:N$PERSON) RETURN DIRECTOR.NAME AS DIRECTOR, COUNT(*) AS MOVIESDIRECTED ORDER BY MOVIESDIRECTED DESC
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (KEANU:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(MOVIE:N$MOVIE)<-[:E$DIRECTED]-(DIRECTOR:N$PERSON) RETURN DIRECTOR.NAME, COUNT(*) AS MOVIE_COUNT ORDER BY MOVIE_COUNT DESC
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (keanu:N$PERSON {NAME: 'KEANU REEVES'})-[:E$ACTED_IN]->(movie:N$MOVIE)<-[:E$DIRECTED]-(director:N$PERSON) RETURN director.NAME, COUNT(*)
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (keanu:N$PERSON)-[:E$ACTED_IN]->(movie:N$MOVIE)<-[:E$DIRECTED]-(director:N$PERSON) WHERE keanu.NAME = 'KEANU REEVES' RETURN director.NAME, COUNT(*) AS moviesDirected
+
+
+========== FILE : tutorial/3.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (ACTOR:N$ACTOR)-[:E$ACTED_IN]->(MOVIE:N$MOVIE {TITLE: 'THE MATRIX'}) RETURN ACTOR.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (A:N$ACTOR)-[R:E$ACTED_IN]->(M:N$MOVIE) WHERE M.TITLE = 'THE MATRIX' RETURN A.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (A:N$ACTOR)-[R:E$ACTED_IN]->(M:N$MOVIE) WHERE M.TITLE = 'THE MATRIX' RETURN A.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (a:N$ACTOR)-[:E$ACTED_IN]->(m:N$MOVIE) WHERE m.TITLE = 'THE MATRIX' RETURN a.NAME
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n1:N$ACTOR) OPTIONAL MATCH (n1)-[:E$ACTED_IN]->(n2:N$MOVIE) WHERE n2.TITLE = 'THE MATRIX' RETURN n1.NAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (JOIN:JOIN) WHERE MOVIES.TITLE = 'THE MATRIX' RETURN ACTORS.NAME
+
+
+========== FILE : tutorial/4.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (N:N$PERSON) WITH N.ZIPCODE AS ZIP, COUNT(*) AS POPULATION WHERE POPULATION > 3 RETURN ZIP, POPULATION
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON) WITH P.ZIPCODE AS ZIPCODE, COUNT(*) AS POPULATION WHERE POPULATION > 3 RETURN ZIPCODE, POPULATION
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON) WITH P.ZIPCODE AS ZIPCODE, COUNT(P) AS POPULATION WHERE POPULATION > 3 RETURN ZIPCODE, POPULATION
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (n:N$PERSON) WITH n.ZIPCODE AS ZIPCODE, COUNT(n) AS POPULATION WHERE POPULATION > 3 RETURN ZIPCODE, POPULATION
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON) WITH p.ZIPCODE AS ZIPCODE, COUNT(p) AS POPULATION WHERE POPULATION > 3 RETURN ZIPCODE, POPULATION
+
+
+========== FILE : tutorial/5.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PERSON)<-[:E$EMPLOYEE]-(D:N$DEPARTMENT) WHERE D.NAME =  'IT DEPARTMENT' RETURN P.NAME
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (D:N$DEPARTMENT {NAME: 'IT DEPARTMENT'})-[E:E$EMPLOYEE]->(P:N$PERSON) RETURN P.NAME
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (DEPT:N$DEPARTMENT)-[:E$EMPLOYEE]->(PERSON:N$PERSON) WHERE DEPT.NAME = 'IT DEPARTMENT' RETURN PERSON.NAME
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (d:N$DEPARTMENT)-[e:E$EMPLOYEE]->(p:N$PERSON) WHERE d.NAME = 'IT DEPARTMENT' RETURN p.NAME;
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (dep:N$DEPARTMENT)-[emp:E$EMPLOYEE]->(per:N$PERSON) WHERE dep.NAME = 'IT DEPARTMENT' RETURN per.NAME
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (JOIN:JOIN) WHERE DEPARTMENT.NAME = 'IT DEPARTMENT' RETURN PERSON.NAME
+
+
+========== FILE : tutorial/6.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (U:N$CUSTOMER {CUSTOMER_ID:1})-[:E$BOUGHT]->(P:N$PRODUCT)<-[:E$BOUGHT]-(PEER:N$CUSTOMER)-[:E$BOUGHT]->(RECO:N$PRODUCT) WHERE NOT (U)-[:E$BOUGHT]->(RECO) RETURN RECO.PRODUCT_NAME AS RECOMMENDATION, COUNT(*) AS FREQUENCY
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (C:N$CUSTOMER {CUSTOMER_ID: 1})-[:E$BOUGHT]->(P:N$PRODUCT)<-[:E$BOUGHT]-(OTHER_CUSTOMER:N$CUSTOMER)-[:E$BOUGHT]->(RECOMMENDED_PRODUCT:N$PRODUCT) WHERE NOT EXISTS { MATCH (C)-[:E$BOUGHT]->(BOUGHT_PRODUCT:N$PRODUCT) WHERE RECOMMENDED_PRODUCT.PRODUCT_ID = BOUGHT_PRODUCT.PRODUCT_ID } RETURN RECOMMENDED_PRODUCT.PRODUCT_NAME AS RECOMMENDATION, COUNT(*) AS FREQUENCY
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (CUSTOMER: N$CUSTOMER {CUSTOMER_ID: 1})-[:E$BOUGHT]->(PRODUCT: N$PRODUCT) MATCH (PRODUCT)<-[:E$BOUGHT]-(OTHER_CUSTOMER: N$CUSTOMER) WHERE OTHER_CUSTOMER.CUSTOMER_ID <> 1 MATCH (OTHER_CUSTOMER)-[:E$BOUGHT]->(RECOMMENDED_PRODUCT: N$PRODUCT) WHERE NOT (CUSTOMER)-[:E$BOUGHT]->(RECOMMENDED_PRODUCT) RETURN RECOMMENDED_PRODUCT.PRODUCT_NAME AS RECOMMENDATION, COUNT(*) AS FREQUENCY ORDER BY FREQUENCY DESC
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (c1:N$CUSTOMER {CUSTOMER_ID: 1})-[:E$BOUGHT]->(p:N$PRODUCT)<-[:E$BOUGHT]-(c2:N$CUSTOMER)-[:E$BOUGHT]->(rec:N$PRODUCT) WHERE NOT (c1)-[:E$BOUGHT]->(rec) WITH rec, COUNT(DISTINCT c2) AS frequency RETURN rec.PRODUCT_NAME AS RECOMMENDATION, frequency ORDER BY frequency DESC
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (c1:N$CUSTOMER {CUSTOMER_ID: 1})-[:E$BOUGHT]->(p:N$PRODUCT) WITH COLLECT(p.PRODUCT_ID) AS OwnedProductIDs MATCH (p:N$PRODUCT)<-[:E$BOUGHT]-(c2:N$CUSTOMER) WHERE p.PRODUCT_ID IN OwnedProductIDs AND NOT c2.CUSTOMER_ID = 1 WITH c2, OwnedProductIDs MATCH (c2)-[:E$BOUGHT]->(p2:N$PRODUCT) WHERE NOT p2.PRODUCT_ID IN OwnedProductIDs WITH p2 RETURN p2.PRODUCT_NAME AS RECOMMENDATION, COUNT(*) AS FREQUENCY ORDER BY FREQUENCY DESC
+
+
+========== FILE : tutorial/7.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (N: N$PERSON)-[:E$HAS_PARENT]->(P: N$PERSON)-[:E$LIVES_IN]->(C: N$CITY) RETURN P.NAME AS NAME, C.NAME AS PARENTSCITY
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (N:N$PERSON)-[:E$HAS_PARENT]->(P:N$PERSON)-[:E$LIVES_IN]->(C:N$CITY) RETURN N.NAME AS NAME, C.NAME AS PARENTSCITY
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (CHILD:N$PERSON)-[:E$HAS_PARENT]->(PARENT:N$PERSON)-[:E$LIVES_IN]->(CITY:N$CITY) RETURN CHILD.NAME AS NAME, CITY.NAME AS PARENTSCITY
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (n:N$PERSON)-[:E$HAS_PARENT]->(p:N$PERSON)-[:E$LIVES_IN]->(c:N$CITY) RETURN n.NAME AS NAME, c.NAME AS PARENTSCITY
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (n:N$PERSON)-[:E$HAS_PARENT]->(p:N$PERSON) MATCH (p)-[:E$LIVES_IN]->(c:N$CITY) RETURN n.NAME AS NAME, c.NAME AS PARENTSCITY
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (N:PERSONS)<-[P:PERSONS]-(C:CITIES) RETURN N.NAME AS NAME, C.NAME AS PARENTSCITY
+
+
+========== FILE : tutorial/8.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (P:N$PERSON {NAME: 'TOM HANKS'}) RETURN P.PERSON_ID, P.NAME, P.B_YEAR
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON) WHERE P.NAME = 'TOM HANKS' RETURN P.PERSON_ID, P.NAME, P.B_YEAR
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON) WHERE P.NAME = 'TOM HANKS' RETURN P.PERSON_ID, P.NAME, P.B_YEAR
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PERSON) WHERE p.NAME = 'TOM HANKS' RETURN p.PERSON_ID, p.NAME, p.B_YEAR
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON) WHERE p.NAME = 'TOM HANKS' RETURN p.PERSON_ID, p.NAME, p.B_YEAR
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (PERSON:PERSON) WHERE PERSON.NAME = 'TOM HANKS' RETURN *
+
+
+========== FILE : tutorial/9.json ==========
+
+---------- QUERY : 1 (index=0 | method=human) ----------
+MATCH (:N$PERSON {NAME: 'TOM HANKS'})-->(M:N$MOVIE) RETURN M.TITLE
+
+---------- QUERY : 2 (index=1 | method=chatgpt3) ----------
+MATCH (P:N$PERSON)-[:E$ACTED_IN]->(M:N$MOVIE) WHERE P.NAME = 'TOM HANKS' RETURN M.TITLE
+
+---------- QUERY : 3 (index=2 | method=chatgpt4) ----------
+MATCH (P:N$PERSON {NAME: 'TOM_HANKS'})-[R]->(M:N$MOVIE) RETURN M.TITLE
+
+---------- QUERY : 4 (index=3 | method=chatgpt4o) ----------
+MATCH (p:N$PERSON {NAME: 'TOM HANKS'})-[:E$ACTED_IN|E$DIRECTED|E$WROTE|E$PRODUCED|E$REVIEWED]->(m:N$MOVIE) RETURN m.TITLE
+
+---------- QUERY : 5 (index=4 | method=cot) ----------
+MATCH (p:N$PERSON)-[:E$ACTED_IN]->(m:N$MOVIE) WHERE p.NAME = 'TOM HANKS' RETURN m.TITLE
+
+---------- QUERY : 6 (index=5 | method=neo4j-sql2cypher) ----------
+MATCH (MOVIE:MOVIE)-[:PERSON_MOVIE]->(PERSON:PERSON) WHERE PERSON.NAME = 'TOM HANKS' RETURN MOVIE.TITLE
+
+

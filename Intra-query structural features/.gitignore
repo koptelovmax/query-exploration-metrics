@@ -1,0 +1,20 @@
+# Local Python / IDE files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+__MACOSX/
+# Regenerated experiments and extraction cache
+/cache_extractions/
+/experiences_dolap/
+/resultats_finale
+/.catalogue.lock
+**/.catalogue.lock
+/.publication-*
+/reference_results/Heatmaps_personnalisees/
+/figures_generated/

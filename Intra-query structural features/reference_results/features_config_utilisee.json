@@ -1,0 +1,146 @@
+
+{
+  "version": 1,
+  "features": {
+    "filter_count": true,
+    "post_filter_count": true,
+    "filter_operators.equality": true,
+    "filter_operators.inequality": true,
+    "filter_operators.ordering": true,
+    "filter_operators.membership": true,
+    "filter_operators.text": true,
+    "filter_operators.presence": true,
+    "filter_operators.existence": true,
+    "filter_operators.other": true,
+    "post_filter_operators.equality": true,
+    "post_filter_operators.inequality": true,
+    "post_filter_operators.ordering": true,
+    "post_filter_operators.membership": true,
+    "post_filter_operators.text": true,
+    "post_filter_operators.presence": true,
+    "post_filter_operators.existence": true,
+    "post_filter_operators.other": true,
+    "filtered_attribute_count": true,
+    "filtered_attributes_by_literal_type.text": true,
+    "filtered_attributes_by_literal_type.integer": true,
+    "filtered_attributes_by_literal_type.decimal_float": true,
+    "filtered_attributes_by_literal_type.temporal": true,
+    "filtered_attributes_by_literal_type.boolean": true,
+    "observed_literal_type_count": true,
+    "filtered_attributes_without_literal_type": true,
+    "projection_width": true,
+    "aggregation": true,
+    "aggregation_blocks.global": true,
+    "aggregation_blocks.grouped": true,
+    "string_literal_count": true,
+    "explicit_filter_block_count": true,
+    "total_projection_width": true,
+    "projection_block_count": true,
+    "projection_literal_count": true,
+    "filter_literal_count": true,
+    "projection_reference_count": true,
+    "max_pattern_path_length": true,
+    "total_pattern_length": true
+  },
+  "fusions": [
+    {
+      "nom": "total_filter_count",
+      "membres": [
+        "filter_count",
+        "post_filter_count"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_equality_filter_count",
+      "membres": [
+        "filter_operators.equality",
+        "post_filter_operators.equality"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_inequality_filter_count",
+      "membres": [
+        "filter_operators.inequality",
+        "post_filter_operators.inequality"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_ordering_filter_count",
+      "membres": [
+        "filter_operators.ordering",
+        "post_filter_operators.ordering"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_membership_filter_count",
+      "membres": [
+        "filter_operators.membership",
+        "post_filter_operators.membership"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_text_filter_count",
+      "membres": [
+        "filter_operators.text",
+        "post_filter_operators.text"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_presence_filter_count",
+      "membres": [
+        "filter_operators.presence",
+        "post_filter_operators.presence"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_existence_filter_count",
+      "membres": [
+        "filter_operators.existence",
+        "post_filter_operators.existence"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_other_filter_count",
+      "membres": [
+        "filter_operators.other",
+        "post_filter_operators.other"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "numeric_literal_filter_count",
+      "membres": [
+        "filtered_attributes_by_literal_type.integer",
+        "filtered_attributes_by_literal_type.decimal_float"
+      ],
+      "operation": "sum",
+      "activer": true
+    },
+    {
+      "nom": "total_aggregation_block_count",
+      "membres": [
+        "aggregation_blocks.global",
+        "aggregation_blocks.grouped"
+      ],
+      "operation": "sum",
+      "activer": true
+    }
+  ]
+}

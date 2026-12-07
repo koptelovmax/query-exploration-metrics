@@ -1,0 +1,3123 @@
+
+========== SESSION : session01 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/entity/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/entity/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+LIMIT 1000000
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+LIMIT 500000
+
+
+========== SESSION : session02 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT DISTINCT(  SAMPLE ( COALESCE (  ?var1Label , ?var2Label  )  ) AS  ?var3  ) ?var4 
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var1Label .
+ FILTER (  ( (  LANG (  ?var1Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P306>  ?var5 .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P275>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var4 
+ORDER BY ASC( ?var7Label )
+
+---------- QUERY : query02.rq ----------
+SELECT DISTINCT(  SAMPLE ( COALESCE (  ?var1Label , ?var2Label  )  ) AS  ?var3  ) ?var4 (  SAMPLE ( ?var5Label  ) AS  ?var6  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var1Label .
+ FILTER (  ( (  LANG (  ?var1Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P306>  ?var6 .
+  ?var6  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P275>  ?var7 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var4 
+ORDER BY ASC( ?var8Label )
+
+---------- QUERY : query03.rq ----------
+SELECT DISTINCT(  SAMPLE ( COALESCE (  ?var1Label , ?var2Label  )  ) AS  ?var3  ) ?var4 (  SAMPLE ( ?var5Label  ) AS  ?var6  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var1Label .
+ FILTER (  ( (  LANG (  ?var1Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P306>  ?var6 .
+  ?var6  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P275>  ?var7 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var4 
+ORDER BY ASC( ?var3 )
+
+---------- QUERY : query04.rq ----------
+SELECT DISTINCT(  SAMPLE ( COALESCE (  ?var1Label , ?var2Label  )  ) AS  ?var3  ) ?var4 (  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var1Label .
+ FILTER (  ( (  LANG (  ?var1Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P306>  ?var6 .
+  ?var6  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P275>  ?var7 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var4 
+ORDER BY ASC( ?var3 )
+
+---------- QUERY : query05.rq ----------
+SELECT DISTINCT(  SAMPLE ( COALESCE (  ?var1Label , ?var2Label  )  ) AS  ?var3  ) ?var4 (  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var1Label .
+ FILTER (  ( (  LANG (  ?var1Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P306>  ?var9 .
+  ?var9  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var4  <http://www.wikidata.org/prop/direct/P275>  ?var10 .
+  ?var10  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var4 
+ORDER BY ASC( ?var3 )
+
+---------- QUERY : query06.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var9 .
+  ?var9  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var10 .
+  ?var10  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query07.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var9 .
+  ?var9  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var10 .
+  ?var10  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+
+========== SESSION : session03 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+LIMIT 50
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/entity/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/entity/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+LIMIT 50
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+ }
+}
+LIMIT 50
+
+
+========== SESSION : session04 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  SAMPLE ( COALESCE (  ?var5Label , ?var6Label  )  ) AS  ?var7  )(  GROUP_CONCAT (  DISTINCT  ?var8Label ; SEPARATOR =  ", " )  AS  ?var9  )(  GROUP_CONCAT (  DISTINCT  ?var10Label ; SEPARATOR =  ", " )  AS  ?var11  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var7 .
+ OPTIONAL {
+  ?var7  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var7  <http://www.w3.org/2000/01/rdf-schema#label>  ?var6Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var8Label .
+ FILTER (  ( (  LANG (  ?var8Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var10Label .
+ FILTER (  ( (  LANG (  ?var10Label  )  =  "en" ) ) 
+) .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query02.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1
+
+---------- QUERY : query03.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query04.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q7397> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query05.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q7397> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1
+
+---------- QUERY : query06.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query07.rq ----------
+SELECT DISTINCT ?var1 (  SAMPLE ( COALESCE (  ?var2Label , ?var3Label  )  ) AS  ?var4  )(  GROUP_CONCAT (  DISTINCT  ?var5Label ; SEPARATOR =  ", " )  AS  ?var6  )(  GROUP_CONCAT (  DISTINCT  ?var7Label ; SEPARATOR =  ", " )  AS  ?var8  )(  GROUP_CONCAT (  DISTINCT  ?var9Label ; SEPARATOR =  ", " )  AS  ?var10  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q341> .
+  ?var1 ( <http://www.wikidata.org/prop/P31> / <http://www.wikidata.org/prop/statement/P31> ) ?var11 .
+ OPTIONAL {
+  ?var11  <http://www.w3.org/2000/01/rdf-schema#label>  ?var5Label .
+ FILTER (  ( (  LANG (  ?var5Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+ FILTER (  ( (  LANG (  ?var2Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var3Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P275>  ?var12 .
+  ?var12  <http://www.w3.org/2000/01/rdf-schema#label>  ?var7Label .
+ FILTER (  ( (  LANG (  ?var7Label  )  =  "en" ) ) 
+) .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P306>  ?var13 .
+  ?var13  <http://www.w3.org/2000/01/rdf-schema#label>  ?var9Label .
+ FILTER (  ( (  LANG (  ?var9Label  )  =  "en" ) ) 
+) .
+ }
+}
+GROUP BY  ?var1 
+ORDER BY ASC( ?var4 )
+
+
+========== SESSION : session05 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q146> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P218>  ?var2 .
+ FILTER (  (  REGEX (  ?var2 , "string1" )  ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q23442> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q23442> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 100
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q23442> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P131>  ?var2 .
+ }
+}
+LIMIT 100
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q23442> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+  ?var1  <http://www.wikidata.org/prop/direct/P131>  <http://www.wikidata.org/entity/Q252> .
+}
+LIMIT 100
+
+
+========== SESSION : session06 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 ( COUNT ( DISTINCT  ?var2  ) AS  ?var3  )
+WHERE {
+  ?var2  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q247073> .
+  ?var2  <http://www.wikidata.org/prop/direct/P131>  ?var4 .
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q150093> .
+  ?var2  ?var1  ?var5 .
+}
+GROUP BY  ?var1
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label  ?var3 ( COUNT ( DISTINCT  ?var4  ) AS  ?var5  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q247073> .
+  ?var4  <http://www.wikidata.org/prop/direct/P131>  ?var6 .
+  ?var6  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q150093> .
+  ?var4  ?var1  ?var7 .
+}
+GROUP BY  ?var1  ?var1Label  ?var2Label  ?var3
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label  ?var3 ( COUNT ( DISTINCT  ?var4  ) AS  ?var5  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q247073> .
+  ?var4  <http://www.wikidata.org/prop/direct/P131>  ?var6 .
+  ?var6  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q150093> .
+  ?var4  ?var1  ?var7 .
+  ?var1Label  ?var2Label  ?var3 .
+}
+GROUP BY  ?var1  ?var1Label  ?var2Label  ?var3
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label  ?var3 ( COUNT ( DISTINCT  ?var4  ) AS  ?var5  )
+WHERE {
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q247073> .
+  ?var4  <http://www.wikidata.org/prop/direct/P131>  ?var6 .
+  ?var6  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q150093> .
+  ?var4  ?var1  ?var7 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+GROUP BY  ?var1  ?var1Label  ?var2Label  ?var3
+
+
+========== SESSION : session07 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q34442> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1427>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1444>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "fr,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q34442> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1427>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1444>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "fr,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label  ?var4  ?var4Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q34442> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1427>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1444>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P609>  ?var4 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "fr,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label  ?var4  ?var4Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q34442> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1427>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1444>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P609>  ?var4 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "fr,en,de,es,it,pt,nl,da,pl,cs,sk,hu,ro,nb,sv,fi,el,ru".
+  }
+}
+
+
+========== SESSION : session08 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 (  SAMPLE ( ?var2  ) AS  ?var3  )(  GROUP_CONCAT (  DISTINCT  ?var4 ; SEPARATOR =  ", " )  AS  ?var5  )
+WHERE {
+ SELECT DISTINCT ?var1  ?var1Label (  ?var6  AS  ?var7  ) ?var8Label (  YEAR (  ?var9  )  AS  ?var10  ) ?var11Label  ?var12Label  ?var13  ?var14  ?var15Label  ?var16Label  ?var17Label 
+ WHERE  {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+   ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+  OPTIONAL {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P170> | <http://www.wikidata.org/prop/direct/P84> ) ?var8 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var9 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var18Label .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var11 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P195>  ?var12 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P2048>  ?var13 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P2049>  ?var14 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var15 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P136>  ?var16 .
+  }
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var17 .
+  }
+  SERVICE  <http://wikiba.se/ontology#label>    {
+     <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+   }
+ }
+ ORDER BY ASC( ?var9 )
+}
+GROUP BY  ?var1
+
+---------- QUERY : query02.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  ) ?var4Label (  YEAR (  ?var5  )  AS  ?var6  ) ?var7Label  ?var8Label  ?var9  ?var10  ?var11Label  ?var12Label  ?var13Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P170> | <http://www.wikidata.org/prop/direct/P84> ) ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var14Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var7 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P195>  ?var8 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2048>  ?var9 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2049>  ?var10 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var11 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P136>  ?var12 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var13 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var5 )
+
+---------- QUERY : query03.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  ) ?var4Label (  YEAR (  ?var5  )  AS  ?var6  ) ?var7Label  ?var8Label  ?var9  ?var10  ?var11Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P170> | <http://www.wikidata.org/prop/direct/P84> ) ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var12Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var7 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P195>  ?var8 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2048>  ?var9 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2049>  ?var10 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var11 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var5 )
+
+---------- QUERY : query04.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  ) ?var4Label (  YEAR (  ?var5  )  AS  ?var6  ) ?var7Label  ?var8  ?var9  ?var10Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P170> | <http://www.wikidata.org/prop/direct/P84> ) ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var11Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var7 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2048>  ?var8 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2049>  ?var9 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var10 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var5 )
+
+---------- QUERY : query05.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )(  YEAR (  ?var4  )  AS  ?var5  ) ?var6Label  ?var7  ?var8  ?var9Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var10Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2048>  ?var7 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2049>  ?var8 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var9 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query06.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )(  YEAR (  ?var4  )  AS  ?var5  ) ?var6Label  ?var7Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var8Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P276>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var7 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query07.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )(  YEAR (  ?var4  )  AS  ?var5  ) ?var6Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var7Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var4 )
+
+---------- QUERY : query08.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )(  YEAR (  ?var4  )  AS  ?var5  ) ?var6Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var7Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var1Label )
+
+---------- QUERY : query09.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )(  YEAR (  ?var4  )  AS  ?var5  ) ?var6Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var7Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var1 )
+
+---------- QUERY : query10.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  ) ?var4Label 
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var6Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var4 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var1 )
+
+---------- QUERY : query11.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P571>  ?var4 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var5Label .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1071>  ?var6 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var1 )
+
+---------- QUERY : query12.rq ----------
+SELECT DISTINCT ?var1  ?var1Label (  ?var2  AS  ?var3  )
+WHERE {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P84> | <http://www.wikidata.org/prop/direct/P170> ) <http://www.wikidata.org/entity/Q762> .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P1705>  ?var4Label .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+ORDER BY ASC( ?var1 )
+
+
+========== SESSION : session09 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q858036> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var2 ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 1000
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var3Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q858036> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P50>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var2 ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+ FILTER (  ( (  ?var2  !=  <http://www.wikidata.org/entity/Q7187>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 1000
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var2 ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 1000
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q858036> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P50>  ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query07.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q858036> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P50>  ?var2 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P577>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query08.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P179>  <http://www.wikidata.org/entity/Q858036> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P50>  ?var2 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P577>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+
+========== SESSION : session10 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P21>  <http://www.wikidata.org/entity/Q6581072> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( (  ?var5  >=  "1970-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>  ) ) 
+) .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( (  ?var5  >=  "1970-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>  ) ) 
+) .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query07.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+  ?var1  <http://www.wikidata.org/prop/direct/P495>  <http://www.wikidata.org/entity/Q96> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query08.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+  ?var1  <http://www.wikidata.org/prop/direct/P495>  <http://www.wikidata.org/entity/Q96> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var3  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var2 )
+LIMIT 50
+
+---------- QUERY : query09.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var3  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var2 )
+LIMIT 50
+
+
+========== SESSION : session11 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q43229> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+}
+
+---------- QUERY : query02.rq ----------
+SELECT DISTINCT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q43229> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q43229> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "hr" ) ) 
+) .
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q43229> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "hr" ) ) 
+) .
+}
+ORDER BY ASC( ?var2 )
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q43229> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+}
+ORDER BY ASC( ?var2 )
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q783794> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+}
+ORDER BY ASC( ?var2 )
+
+---------- QUERY : query07.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q783794> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "hr" ) ) 
+) .
+}
+ORDER BY ASC( ?var2 )
+
+---------- QUERY : query08.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  ?var3 .
+  ?var3  <http://www.wikidata.org/prop/direct/P279> * <http://www.wikidata.org/entity/Q783794> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q224> .
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "en" ) ) 
+) .
+}
+ORDER BY ASC( ?var2 )
+
+
+========== SESSION : session12 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1Label ( COUNT (* ) AS  ?var2  )
+WHERE {
+  ?var3 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q36774> .
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  ?var3  <http://www.wikidata.org/prop/direct/P169>  ?var4 .
+  ?var4  <http://www.wikidata.org/prop/direct/P69>  ?var1 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+GROUP BY  ?var1Label 
+ORDER BY  DESC( ?var2 )
+LIMIT 100
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1Label ( COUNT (* ) AS  ?var2  )
+WHERE {
+  ?var3 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q36774> .
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  ?var3  <http://www.wikidata.org/prop/direct/P112>  ?var4 .
+  ?var4  <http://www.wikidata.org/prop/direct/P69>  ?var1 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+GROUP BY  ?var1Label 
+ORDER BY  DESC( ?var2 )
+LIMIT 10
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1Label ( COUNT (* ) AS  ?var2  )
+WHERE {
+  ?var3 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> .
+  ?var4  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  ?var3  <http://www.wikidata.org/prop/direct/P169>  ?var4 .
+  ?var4  <http://www.wikidata.org/prop/direct/P1066>  ?var1 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+GROUP BY  ?var1Label 
+ORDER BY  DESC( ?var2 )
+LIMIT 10
+
+
+========== SESSION : session13 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4  ?var5  ?var6  ?var7 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> ;
+ <http://www.wikidata.org/prop/direct/P570>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P2949>  ?var8 .
+ FILTER (  ( (  ?var4  >=  (  NOW (  ) - "P12M"^^<http://www.w3.org/2001/XMLSchema#duration>  )  ) ) 
+) .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var9 .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P20> / <http://www.wikidata.org/prop/direct/P625> ) ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P535>  ?var10 .
+ }
+  BIND (  IRI (  CONCAT (  "string1", ?var8  )  )  AS  ?var6 ).
+  BIND (  IRI (  CONCAT (  "string2", ?var10  )  )  AS  ?var7 ).
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var4 )
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4  ?var5  ?var6  ?var7 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> ;
+ <http://www.wikidata.org/prop/direct/P570>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P2949>  ?var8 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1902>  ?var9 .
+ FILTER (  ( (  ?var4  >=  (  NOW (  ) - "P12M"^^<http://www.w3.org/2001/XMLSchema#duration>  )  ) ) 
+) .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var10 .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P20> / <http://www.wikidata.org/prop/direct/P625> ) ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P535>  ?var11 .
+ }
+  BIND (  IRI (  CONCAT (  "string1", ?var8  )  )  AS  ?var6 ).
+  BIND (  IRI (  CONCAT (  "string2", ?var11  )  )  AS  ?var7 ).
+  BIND (  IRI (  CONCAT (  "string3", ?var9  )  )  AS  ?var12 ).
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var4 )
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4  ?var5  ?var6  ?var7 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> ;
+ <http://www.wikidata.org/prop/direct/P570>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P2949>  ?var8 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1902>  ?var9 .
+ FILTER (  ( (  ?var4  >=  (  NOW (  ) - "P120M"^^<http://www.w3.org/2001/XMLSchema#duration>  )  ) ) 
+) .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var10 .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P20> / <http://www.wikidata.org/prop/direct/P625> ) ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P535>  ?var11 .
+ }
+  BIND (  IRI (  CONCAT (  "string1", ?var8  )  )  AS  ?var6 ).
+  BIND (  IRI (  CONCAT (  "string2", ?var11  )  )  AS  ?var7 ).
+  BIND (  IRI (  CONCAT (  "string3", ?var9  )  )  AS  ?var12 ).
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var4 )
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4  ?var5  ?var6  ?var7 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> ;
+ <http://www.wikidata.org/prop/direct/P570>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P2949>  ?var8 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1902>  ?var9 .
+ FILTER (  ( (  ?var4  >=  (  NOW (  ) - "P1200M"^^<http://www.w3.org/2001/XMLSchema#duration>  )  ) ) 
+) .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var10 .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P20> / <http://www.wikidata.org/prop/direct/P625> ) ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P535>  ?var11 .
+ }
+  BIND (  IRI (  CONCAT (  "string1", ?var8  )  )  AS  ?var6 ).
+  BIND (  IRI (  CONCAT (  "string2", ?var11  )  )  AS  ?var7 ).
+  BIND (  IRI (  CONCAT (  "string3", ?var9  )  )  AS  ?var12 ).
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var4 )
+
+
+========== SESSION : session14 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1Label  ?var2Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q18844224> .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,nl,en".
+  }
+}
+LIMIT 100
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1Label  ?var2Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q18844224> .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var2 .
+  ?var2  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q145> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,nl,en".
+  }
+}
+LIMIT 100
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1Label  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q18844224> .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var2 .
+  ?var2  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q145> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var3 .
+ FILTER (  ( (  ?var3  >=  "01-01-1900" ) )
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,nl,en".
+  }
+}
+LIMIT 100
+
+
+========== SESSION : session15 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q3231690> ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q3231690> ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+  ?var2  <http://www.wikidata.org/prop/direct/P279>  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q3231690> ;
+ <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+ OPTIONAL {
+  ?var2  <http://www.wikidata.org/prop/direct/P279>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var2Label  ?var3  ?var3Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q3231690> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  ?var2 .
+ }
+ OPTIONAL {
+  ?var2  <http://www.wikidata.org/prop/direct/P279>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de,en".
+  }
+}
+
+
+========== SESSION : session16 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P69>  <http://www.wikidata.org/entity/Q319239> .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+  ?var5  <http://www.wikidata.org/prop/direct/P625>  ?var3 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "he,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P69>  <http://www.wikidata.org/entity/Q319239> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var6 .
+  ?var7  <http://www.wikidata.org/prop/direct/P625>  ?var3 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "he,en".
+  }
+}
+ORDER BY  DESC( ?var4 )
+LIMIT 10
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P69>  <http://www.wikidata.org/entity/Q319239> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var2 .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+  ?var5  <http://www.wikidata.org/prop/direct/P625>  ?var6 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "he,en".
+  }
+}
+ORDER BY  DESC( ?var7 )
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var4Label  ?var5
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P69>  <http://www.wikidata.org/entity/Q319239> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var2 .
+  ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+  ?var6  <http://www.wikidata.org/prop/direct/P625>  ?var5 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "he,en".
+  }
+}
+ORDER BY  DESC( ?var7 )
+LIMIT 10
+
+
+========== SESSION : session17 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q515> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1249>  ?var3 .
+}
+ORDER BY ASC( ?var3 )
+LIMIT 100
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q515> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1249>  ?var2 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1448>  ?var3 .
+}
+ORDER BY ASC( ?var2 )
+LIMIT 1
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q515> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1249>  ?var2 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1448>  ?var3 .
+}
+ORDER BY ASC( ?var2 )
+LIMIT 10
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q515> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1249>  ?var2 .
+  ?var1  <http://www.wikidata.org/prop/direct/P1448>  ?var3 .
+}
+ORDER BY ASC( ?var2 )
+LIMIT 10
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q515> .
+  ?var1  <http://www.wikidata.org/prop/direct/P1249>  ?var2 .
+}
+ORDER BY ASC( ?var2 )
+LIMIT 10
+
+
+========== SESSION : session18 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P21>  <http://www.wikidata.org/entity/Q6581072> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( (  ?var5  >=  "1970-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>  ) ) 
+) .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( (  ?var5  >=  "1970-01-01T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime>  ) ) 
+) .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q2095> .
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var6 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var6  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query07.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q207965> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query08.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q622512> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query09.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q521179> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query10.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5643837> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query11.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q5643837> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query12.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query13.rq ----------
+SELECT ?var1  ?var2 ( COUNT ( DISTINCT  ?var3  ) AS  ?var4  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+  ?var1  <http://www.wikidata.org/prop/direct/P495>  <http://www.wikidata.org/entity/Q96> .
+  ?var3  <http://schema.org/about>  ?var1 .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var5  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var4 )
+LIMIT 50
+
+---------- QUERY : query14.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+  ?var1  <http://www.wikidata.org/prop/direct/P495>  <http://www.wikidata.org/entity/Q96> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var3  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var2 )
+LIMIT 50
+
+---------- QUERY : query15.rq ----------
+SELECT ?var1  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q2095> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+ OPTIONAL {
+  ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2 .
+ FILTER (  ( (  LANG (  ?var2  )  =  "es" ) ) 
+) .
+ }
+ FILTER (  ( !( BOUND (  ?var3  ) ) ) 
+) .
+}
+GROUP BY  ?var1  ?var2 
+ORDER BY  DESC( ?var2 )
+LIMIT 50
+
+
+========== SESSION : session19 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 ( COUNT ( DISTINCT  ?var2  ) AS  ?var3  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  <http://www.wikidata.org/entity/Q36> .
+ }
+  UNION
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+   ?var4  <http://www.wikidata.org/prop/direct/P131> * <http://www.wikidata.org/entity/Q36> .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+ FILTER (  ( (  YEAR (  ?var5  )  > "1900"^^<http://www.w3.org/2001/XMLSchema#integer>  ) ) 
+) .
+ FILTER (  ( (  YEAR (  ?var5  )  > "1910"^^<http://www.w3.org/2001/XMLSchema#integer>  ) ) 
+) .
+ OPTIONAL {
+  ?var2  <http://schema.org/about>  ?var1 .
+  ?var2  <http://schema.org/inLanguage>  ?var6 .
+ }
+ FILTER (  (  NOT EXISTS  {
+   ?var7  <http://schema.org/about>  ?var1 .
+   ?var7  <http://schema.org/inLanguage>  "pl".
+ }
+ ) 
+) .
+}
+GROUP BY  ?var1 
+ORDER BY  DESC( ?var3 )
+LIMIT 10
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1 ( COUNT ( DISTINCT  ?var2  ) AS  ?var3  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  <http://www.wikidata.org/entity/Q36> .
+ }
+  UNION
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+   ?var4  <http://www.wikidata.org/prop/direct/P131> * <http://www.wikidata.org/entity/Q36> .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+ FILTER (  ( (  YEAR (  ?var5  )  > "1900"^^<http://www.w3.org/2001/XMLSchema#integer>  ) ) 
+) .
+ OPTIONAL {
+  ?var2  <http://schema.org/about>  ?var1 .
+  ?var2  <http://schema.org/inLanguage>  ?var6 .
+ }
+ FILTER (  (  NOT EXISTS  {
+   ?var7  <http://schema.org/about>  ?var1 .
+   ?var7  <http://schema.org/inLanguage>  "pl".
+ }
+ ) 
+) .
+}
+GROUP BY  ?var1 
+ORDER BY  DESC( ?var3 )
+LIMIT 10
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1 ( COUNT ( DISTINCT  ?var2  ) AS  ?var3  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  <http://www.wikidata.org/entity/Q46> .
+ }
+  UNION
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+   ?var4  <http://www.wikidata.org/prop/direct/P131> * <http://www.wikidata.org/entity/Q46> .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+ FILTER (  ( (  YEAR (  ?var5  )  > "1900"^^<http://www.w3.org/2001/XMLSchema#integer>  ) ) 
+) .
+ OPTIONAL {
+  ?var2  <http://schema.org/about>  ?var1 .
+  ?var2  <http://schema.org/inLanguage>  ?var6 .
+ }
+ FILTER (  (  NOT EXISTS  {
+   ?var7  <http://schema.org/about>  ?var1 .
+   ?var7  <http://schema.org/inLanguage>  "pl".
+ }
+ ) 
+) .
+}
+GROUP BY  ?var1 
+ORDER BY  DESC( ?var3 )
+LIMIT 10
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1 ( COUNT ( DISTINCT  ?var2  ) AS  ?var3  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  <http://www.wikidata.org/entity/Q46> .
+ }
+  UNION
+ {
+   ?var1  <http://www.wikidata.org/prop/direct/P19>  ?var4 .
+   ?var4  <http://www.wikidata.org/prop/direct/P30> * <http://www.wikidata.org/entity/Q46> .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P569>  ?var5 .
+ FILTER (  ( (  YEAR (  ?var5  )  > "1900"^^<http://www.w3.org/2001/XMLSchema#integer>  ) ) 
+) .
+ OPTIONAL {
+  ?var2  <http://schema.org/about>  ?var1 .
+  ?var2  <http://schema.org/inLanguage>  ?var6 .
+ }
+ FILTER (  (  NOT EXISTS  {
+   ?var7  <http://schema.org/about>  ?var1 .
+   ?var7  <http://schema.org/inLanguage>  "pl".
+ }
+ ) 
+) .
+}
+GROUP BY  ?var1 
+ORDER BY  DESC( ?var3 )
+LIMIT 10
+
+
+========== SESSION : session20 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P131> + <http://www.wikidata.org/entity/Q1198> .
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q387917> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+ {
+   ?var2  <http://www.wikidata.org/prop/direct/P150> * ?var1 .
+   ?var2  <http://www.wikidata.org/prop/direct/P131> + <http://www.wikidata.org/entity/Q1198> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q387917> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P131> + <http://www.wikidata.org/entity/Q1198> .
+  ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q387917> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P131>  <http://www.wikidata.org/entity/Q1198> ;
+( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q387917> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de".
+  }
+}
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P131> * <http://www.wikidata.org/entity/Q1198> ;
+( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q387917> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "de".
+  }
+}
+
+
+========== SESSION : session21 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh-cn".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+
+---------- QUERY : query05.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+ OPTIONAL {
+  ?var1 ( <http://www.wikidata.org/prop/direct/P159> | <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+
+---------- QUERY : query06.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P159> | <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh".
+  }
+}
+
+---------- QUERY : query07.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1  <http://www.wikidata.org/prop/direct/P159>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh".
+  }
+}
+
+---------- QUERY : query08.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P159> | <http://www.wikidata.org/prop/direct/P131> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh-cn".
+  }
+}
+
+---------- QUERY : query09.rq ----------
+SELECT DISTINCT ?var1  ?var1Label  ?var2Label
+WHERE {
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q4830453> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  UNION
+ {
+   ?var1 ( <http://www.wikidata.org/prop/direct/P31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q783794> ;
+ <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q148> .
+ }
+  ?var1 ( <http://www.wikidata.org/prop/direct/P159> | <http://www.wikidata.org/prop/direct/P969> | <http://www.wikidata.org/prop/direct/P740> ) ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "zh-cn".
+  }
+}
+
+
+========== SESSION : session22 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q39614> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q39614> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q34> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 1000
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q39614> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q34> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+ORDER BY ASC( ?var1 )
+LIMIT 1000
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2Label  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q39614> .
+  ?var1  <http://www.wikidata.org/prop/direct/P17>  <http://www.wikidata.org/entity/Q34> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+ORDER BY ASC( ?var2Label )
+LIMIT 1000
+
+
+========== SESSION : session23 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P2611>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P2611>  ?var3 .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P2611>  ?var3 .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 10
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1 ( COUNT ( ?var1  ) AS  ?var2  )
+WHERE {
+  ?var3  <http://www.wikidata.org/prop/direct/P2611>  ?var4 .
+  ?var3  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+  ?var3  <http://www.wikidata.org/prop/direct/P21>  ?var1 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var1
+LIMIT 10
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1Label ( COUNT ( ?var1Label  ) AS  ?var2  )
+WHERE {
+  ?var3  <http://www.wikidata.org/prop/direct/P2611>  ?var4 .
+  ?var3  <http://www.wikidata.org/prop/direct/P18>  ?var5 .
+  ?var3  <http://www.wikidata.org/prop/direct/P21>  ?var1 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+GROUP BY  ?var1Label
+LIMIT 10
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P2611>  ?var4 .
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var2 .
+  ?var1 ( <http://www.wikidata.org/prop/direct/P19> / <http://www.wikidata.org/prop/direct/P625> ) ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+
+========== SESSION : session24 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/5> .
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q639669> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q639669> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+
+========== SESSION : session25 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var3Label 
+WHERE {
+ {
+  SELECT ?var1 ( COUNT ( ?var4  ) AS  ?var2  )(  SAMPLE ( ?var4  ) AS  ?var3  )
+  WHERE   {
+    ?var4  <http://www.wikidata.org/prop/direct/P138>  ?var1 .
+    ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  }
+  GROUP BY  ?var1 
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var2 )
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var3Label 
+WHERE {
+ {
+  SELECT ?var1 ( COUNT ( ?var4  ) AS  ?var2  )(  SAMPLE ( ?var4  ) AS  ?var3  )
+  WHERE   {
+    ?var4  <http://www.wikidata.org/prop/direct/P138>  ?var1 .
+    ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  }
+  GROUP BY  ?var1 
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en".
+  }
+}
+ORDER BY  DESC( ?var2 )
+LIMIT 200
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var3Label 
+WHERE {
+ {
+  SELECT ?var1 ( COUNT ( ?var4  ) AS  ?var2  )(  SAMPLE ( ?var4  ) AS  ?var3  )
+  WHERE   {
+    ?var4  <http://www.wikidata.org/prop/direct/P138>  ?var1 .
+    ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  }
+  GROUP BY  ?var1 
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,de,nl,fr,es".
+  }
+}
+ORDER BY  DESC( ?var2 )
+LIMIT 200
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2  ?var3  ?var3Label 
+WHERE {
+ {
+  SELECT ?var1 ( COUNT ( ?var4  ) AS  ?var2  )(  SAMPLE ( ?var4  ) AS  ?var3  )
+  WHERE   {
+    ?var4  <http://www.wikidata.org/prop/direct/P138>  ?var1 .
+    ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  }
+  GROUP BY  ?var1 
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,de,nl,fr,es,pl,ru,bg".
+  }
+}
+ORDER BY  DESC( ?var2 )
+LIMIT 200
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+ {
+  SELECT ?var1 ( COUNT ( ?var3  ) AS  ?var2  )
+  WHERE   {
+    ?var3  <http://www.wikidata.org/prop/direct/P138>  ?var1 .
+    ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q5> .
+  }
+  GROUP BY  ?var1 
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,de,nl,fr,es,pl,ru,bg".
+  }
+}
+ORDER BY  DESC( ?var2 )
+LIMIT 200
+
+
+========== SESSION : session26 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q13100073> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "nl".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q1281618> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q1281618> .
+  ?var1  <http://www.wikidata.org/prop/direct/P27>  <http://www.wikidata.org/entity/Q34> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2Label  ?var3 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q1281618> .
+  ?var1  <http://www.wikidata.org/prop/direct/P27>  <http://www.wikidata.org/entity/Q34> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100000
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2Label  ?var3  ?var4 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P106>  <http://www.wikidata.org/entity/Q1281618> .
+  ?var1  <http://www.wikidata.org/prop/direct/P27>  <http://www.wikidata.org/entity/Q34> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P2949>  ?var4 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "sv".
+    ?var1  <http://www.w3.org/2000/01/rdf-schema#label>  ?var2Label .
+  }
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P18>  ?var3 .
+ }
+}
+LIMIT 100000
+
+
+========== SESSION : session27 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1 (  SAMPLE ( ?var1Label  ) AS  ?var2  )(  GROUP_CONCAT (  DISTINCT  ?var3Label ; SEPARATOR =  ", " )  AS  ?var4  )
+WHERE {
+ SELECT ?var1  ?var1Label  ?var3 
+ WHERE  {
+   ?var1  <http://www.wikidata.org/prop/direct/P170>  <http://www.wikidata.org/entity/Q762> .
+  OPTIONAL {
+   ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var3 .
+  }
+  SERVICE  <http://wikiba.se/ontology#label>    {
+     <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+   }
+ }
+}
+GROUP BY  ?var1
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1 (  GROUP_CONCAT (  DISTINCT  ?var2Label ; SEPARATOR =  ", " )  AS  ?var3  )
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P170>  <http://www.wikidata.org/entity/Q762> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+GROUP BY  ?var1
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P170>  <http://www.wikidata.org/entity/Q762> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P170>  <http://www.wikidata.org/entity/Q762> .
+ OPTIONAL {
+  ?var1  <http://www.wikidata.org/prop/direct/P186>  ?var2 .
+ }
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,it,fr,de,es".
+  }
+}
+
+
+========== SESSION : session28 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q146> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q16521> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var1Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q16521> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 20
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var1Label  ?var2 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q16521> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+LIMIT 20
+
+
+========== SESSION : session29 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var1 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P1066>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var1 .
+  ?var1  ?var2  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var1 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P802>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var1 .
+  ?var1  ?var2  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query05.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P1066>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query06.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var2Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query07.rq ----------
+SELECT ?var1  ?var2  ?var3 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query08.rq ----------
+SELECT ?var1  ?var2  ?var3 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P1066>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query09.rq ----------
+SELECT ?var1  ?var2  ?var3 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P802>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query10.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P802>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query11.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P802>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query12.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ FILTER (  ( (  ?var2  =  <http://www.wikidata.org/prop/direct/P802>  ) ) 
+) .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query13.rq ----------
+SELECT ?var1  ?var2  ?var3  ?var1Label  ?var3Label 
+WHERE {
+  <http://www.wikidata.org/entity/Q7604>  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  <http://www.wikidata.org/prop/direct/P802> + ?var3 .
+  ?var1  ?var2  ?var3 .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+
+========== SESSION : session30 ==========
+
+---------- QUERY : query01.rq ----------
+SELECT ?var1Label  ?var2  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q6256> .
+  ?var1  <http://www.wikidata.org/prop/direct/P37>  ?var2 .
+  ?var2 ( <http://www.wikidata.org/prop/direct/p31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q33742> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query02.rq ----------
+SELECT ?var1Label  ?var2  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q6256> .
+  ?var1  <http://www.wikidata.org/prop/direct/P37>  ?var2 .
+  ?var2 ( <http://www.wikidata.org/prop/direct/p31> / <http://www.wikidata.org/prop/direct/P279> *) <http://www.wikidata.org/entity/Q25295> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query03.rq ----------
+SELECT ?var1Label  ?var2  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q6256> .
+  ?var1  <http://www.wikidata.org/prop/direct/P37>  ?var2 .
+  ?var2 ( <http://www.wikidata.org/prop/direct/p31> / <http://www.wikidata.org/prop/direct/P279> ) <http://www.wikidata.org/entity/Q34770> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
+---------- QUERY : query04.rq ----------
+SELECT ?var1Label  ?var2  ?var2Label 
+WHERE {
+  ?var1  <http://www.wikidata.org/prop/direct/P31>  <http://www.wikidata.org/entity/Q6256> .
+  ?var1  <http://www.wikidata.org/prop/direct/P37>  ?var2 .
+  ?var2  <http://www.wikidata.org/prop/direct/P279>  <http://www.wikidata.org/entity/Q34770> .
+ SERVICE  <http://wikiba.se/ontology#label>   {
+    <http://www.bigdata.com/rdf#serviceParam>  <http://wikiba.se/ontology#language>  "en,en".
+  }
+}
+
