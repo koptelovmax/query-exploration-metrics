@@ -96,5 +96,3 @@ Expected optimal feature for both measures: **12 (Text-filtered attributes)**.
 - `query_features/`: SQL, SPARQL and Cypher extractors. Other Python modules are internal pipeline components; use the entry points above.
 
 For a subset S, B is the mean between-group dissimilarity, and W_E and W_N are the two mean within-group dissimilarities. The hybrid score is `M(S) = B - (W_E + W_N)/4 - max(W_E, W_N)/2`. Optimization uses base-2 JS divergence or the absolute difference of normalized frequency Gini coefficients, averaged across features. JS heatmaps display the square root of that average. Unknown feature values are excluded from each empirical distribution, not counted as zero; coverage is reported separately.
-
-
