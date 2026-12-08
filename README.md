@@ -1,80 +1,38 @@
 # Query exploration metrics
 
-Code supporting our submission **Empirical Characterization of Exploratory
-Workloads** to the DOLAP 2027 workshop.
+Code supporting our submission **Empirical Characterization of Exploratory Workloads** to the DOLAP 2027 workshop.
 
-This repository provides methods for characterizing and comparing
-exploratory query workloads across SQL, SPARQL and Cypher.
+This repository provides methods for characterizing and comparing exploratory query workloads across SQL, SPARQL and Cypher.
 
-## Structure of the code
+## Structure of the repository
 
-### Intra-query and strucutral features (`intraquery/`)
+### Intra-query and semantic features (`intraquery/`)
 
-Implementation of intra-query and semantic descriptors for
-characterizing individual queries.
+Implementation of 28 structural and semantic descriptors for characterizing individual queries, and comparison of corpora using Jensen–Shannon divergence, Gini coefficients and a hybrid discrimination score.
 
-<!-- Detailed file descriptions to be added. -->
+See the [intra-query README](intraquery/README.md) for installation and instructions to reproduce the experiments.
 
 ### Inter-query features and exploratory behavior (`interquery/`)
 
-Jupyter notebooks:
+Implementation of indicators describing exploratory behavior, inter-query similarity and corpus-level clustering properties.
 
-- **workload_analysis.ipynb** -- computation of exploratory behavior
-  indicators: Incremental Query Modification Rate (IQMR),
-  Longest Incremental Modification (LIM), detected sessions,
-  Output-to-Input Continuity (OIC) and Query Extension Rate (QER).
+See the [inter-query README](interquery/README.md) for the code structure, installation and instructions to reproduce the experiments.
 
-- **interquery_features.ipynb** -- computation of inter-query distances,
-  including Jaccard distances on constants and combined Jaccard
-  distances on constants, attributes and names; hierarchical clustering
-  and computation of Cluster Concentration (CC) and Nontrivial Cluster
-  Proportion (NCP).
+### Data (`data/`)
 
-- **plot_results.ipynb** -- visualization of the results obtained
-  using exploratory behavior and inter-query similarity descriptors.
+The `data/` directory contains the 14 query corpora used in our experiments, collected from publicly available sources and preprocessed for our analysis. The preprocessing scripts are available in `intraquery/`.
 
-Python modules required to run the notebooks:
+See the [data README](data/README.md) for the original sources and bibliographic references.
 
-- **interqueryFeatures.py** -- utility functions for extracting
-  and computing inter-query features.
+## To reproduce the experiments
 
-- **queryGraphExtension.py** -- graph-pattern extraction and
-  extension analysis for Cypher queries.
+Copy the corpus files from `data/` to the corresponding input directory:
 
-- **sparqlExtension.py** -- graph-pattern extraction for SPARQL queries.
+| Experiments | Destination |
+| --- | --- |
+| Intra-query and semantic features | `intraquery/corpusExistant/` |
+| Inter-query features and exploratory behavior | `interquery/data/corpusExistant/` |
 
-- **sqlExtension.py** -- graph-pattern extraction for SQL queries.
+Create the destination directories if necessary. Preserve the corpus filenames and any subdirectory structure. Copy only the corpus data, not `data/README.md`.
 
-## Installation
-
-Install the Python dependencies:
-
-`pip install -r requirements.txt`
-
-## To reconstruct the experiments
-
-### Intra-query and semantic features
-
-<!-- Instructions to be added. -->
-
-### Inter-query features and exploratory behavior
-
-Ensure that the input query corpora are available at the paths
-specified in the notebooks.
-
-Launch Jupyter Notebook from the `interquery/` directory:
-
-`cd interquery`
-
-`jupyter notebook`
-
-Run all cells in the following notebooks, in order:
-
-1. `workload_analysis.ipynb` -- compute exploratory behavior indicators.
-
-2. `interquery_features.ipynb` -- compute inter-query distances
-   and clustering indicators.
-
-3. `plot_results.ipynb` -- visualize the experimental results.
-
-Keep the supporting Python modules in the same directory as the notebooks.
+Then follow the instructions in the [intraquery/](intraquery/README.md) and [interquery/](interquery/README.md) READMEs. Each part can be run independently.
