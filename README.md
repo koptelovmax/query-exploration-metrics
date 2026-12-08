@@ -33,6 +33,6 @@ Copy the corpus files from `data/` to the corresponding input directory:
 | Intra-query and semantic features | `intraquery/corpusExistant/` |
 | Inter-query features and exploratory behavior | `interquery/data/corpusExistant/` |
 
-Preserve the corpus filenames and any subdirectory structure. Copy only the corpus data, not `data/README.md`.
+Preserve the corpus filenames and any subdirectory structure.
 
 Then follow the instructions in the [intraquery/](intraquery/README.md) and [interquery/](interquery/README.md) READMEs. Each part can be run independently.
