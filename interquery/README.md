@@ -27,7 +27,7 @@ python -m pip install -r ../requirements.txt
 
 ## Data preparation
 
-Copy the 14 preprocessed corpora from the repository's [`data/`](../data/) directory to `data/corpusExistant/` within this directory (i.e., `interquery/data/corpusExistant/` relative to the repository root). Create the destination directory if necessary and preserve the original corpus filenames and any subdirectory structure. Do not copy the data README.
+Copy the 14 preprocessed corpora from the repository's [`data/`](../data/) directory to `data/corpusExistant/` within this directory (i.e., `interquery/data/corpusExistant/` relative to the repository root). Preserve the original corpus filenames.
 
 See the [data README](../data/README.md) for corpus sources. The preprocessing scripts are available in [`intraquery/`](../intraquery/).
 
